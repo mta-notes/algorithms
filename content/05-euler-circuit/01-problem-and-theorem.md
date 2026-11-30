@@ -4,7 +4,7 @@ group: "מעגל אוילר"
 topic: 5
 ---
 
-## 1.1 הגשרים של קניגסברג
+## 16.1 הגשרים של קניגסברג
 
 בעיר קניגסברג היו ארבעה איים, נקרא להם $A$, $B$, $C$ ו־$D$, ושבעה גשרים שחיברו ביניהם. תושבי העיר תהו אם הם יכולים לעשות טיול שבו:
 
@@ -33,7 +33,7 @@ topic: 5
 
 אבל קודם, בואו נגדיר במדויק מה אנחנו מחפשים.
 
-## 1.2 מעגל אוילר וגרף אוילריאני
+## 16.2 מעגל אוילר וגרף אוילריאני
 
 > [!הגדרה] מעגל אוילר
 > יהי $G$ גרף (מכוון או לא מכוון). סדרת קודקודים תיקרא **מעגל אוילר (Euler Tour)** אם היא:
@@ -48,9 +48,9 @@ topic: 5
 
 אז מתי גרף הוא אוילריאני? על זה בפרק הבא.
 
-## 1.3 המשפט: מתי גרף הוא אוילריאני?
+## 16.3 המשפט: מתי גרף הוא אוילריאני?
 
-[[#1.2 מעגל אוילר וגרף אוילריאני|בפרק הקודם]] הגדרנו מעגל אוילר. עכשיו המשפט של אוילר, שאומר בדיוק מתי יש כזה. נתחיל מגרף **לא מכוון**.
+[[#16.2 מעגל אוילר וגרף אוילריאני|בפרק הקודם]] הגדרנו מעגל אוילר. עכשיו המשפט של אוילר, שאומר בדיוק מתי יש כזה. נתחיל מגרף **לא מכוון**.
 
 קודם כול, אם הגרף לא קשיר, ברור שאי־אפשר לצייר אותו בלי להרים את היד מהדף, כי אני חייבת לעבור בין רכיבי הקשירות. ולכן מדובר רק על גרף קשיר.
 
@@ -77,7 +77,7 @@ topic: 5
 ---
 
 [!שאלה]
-האם הגרף הלא מכוון הבא אוילריאני? (זה הגרף של קניגסברג [[#1.1 הגשרים של קניגסברג|מפרק 1.1]]).
+האם הגרף הלא מכוון הבא אוילריאני? (זה הגרף של קניגסברג [[#16.1 הגשרים של קניגסברג|מפרק 16.1]]).
 
 <figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="202" viewBox="-27 -27 206 202" role="img"><style>.sk{--fg:var(--sk-fg,#1f1f1f);--bg:var(--sk-bg,#fff);--muted:var(--sk-muted,#6e6e6e);--line:var(--sk-line,var(--fg));--surface:var(--sk-surface,#f3f3f3);--surface-alt:var(--sk-surface-alt,#e6e6e6);--border:var(--sk-border,#8a8a8a);--accent:var(--sk-accent,#5b7bd5);--critical:var(--sk-critical,#e45756);--series:var(--sk-series-1,#4c78a8);--w:var(--sk-weight,1);--accent-2:var(--sk-accent-2,#d9731a);--accent-3:var(--sk-accent-3,#3f9a52);--accent-4:var(--sk-accent-4,#a55fb3);direction:ltr;font-family:var(--sk-font,ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace)}.sk .node{fill:var(--surface);stroke:var(--border);stroke-width:calc(1.5px*var(--w))}.sk .node.filled{fill:var(--accent);fill-opacity:.28;stroke:var(--accent)}.sk .node.bold,.sk .edge.bold,.sk .ann.bold{stroke-width:calc(2.8px*var(--w))}.sk .dashed{stroke-dasharray:5 3.5}.sk .label{fill:var(--fg);font-size:14px}.sk .edge{fill:none;stroke:var(--line);stroke-width:calc(1.4px*var(--w))}.sk .head{fill:var(--line)}.sk .ah{fill:var(--accent)}.sk .elabel,.sk .note{fill:var(--fg);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}.sk .note{fill:var(--muted)}.sk .faded{opacity:.28}.sk .hl{fill:var(--accent);fill-opacity:.2;stroke:none}.sk .hls{fill:none;stroke:var(--accent);stroke-opacity:.2;stroke-linecap:round;stroke-linejoin:round}.sk .group{fill:none;stroke:var(--accent);stroke-width:calc(1.2px*var(--w));stroke-dasharray:5 4}.sk .group.solid{stroke-dasharray:none}.sk .ptrbox{fill:var(--surface-alt);stroke:var(--accent);stroke-width:calc(1.2px*var(--w))}.sk .ptrbox.bold{stroke-width:calc(2.4px*var(--w))}.sk .ptrtext{fill:var(--fg);font-size:12px}.sk .ptrtext.bold{font-weight:700}.sk .ann{fill:none;stroke:var(--accent);stroke-width:calc(1.3px*var(--w))}.sk .flow{fill:none;stroke:var(--accent);stroke-width:calc(1.3px*var(--w));stroke-dasharray:4 3}.sk .flow.solid{stroke-dasharray:none}.sk .flow.bold{stroke-width:calc(2.6px*var(--w))}.sk .cross{stroke:var(--critical);stroke-width:calc(2.6px*var(--w));stroke-linecap:round}.sk .cross.bold{stroke-width:calc(4px*var(--w))}.sk .cross.col{stroke:var(--accent)}.sk .leader{stroke:var(--muted);stroke-width:calc(1.2px*var(--w));stroke-dasharray:1.5 3}.sk .title{fill:var(--fg);font-size:13px;font-weight:600}.sk .label.bold{font-weight:700}.sk .label.ul{text-decoration:underline}.sk .node.red{fill:var(--critical);stroke:var(--critical)}.sk .node.black{fill:var(--fg);stroke:var(--fg)}.sk .label.inv{fill:var(--bg)}.sk .node.red.filled,.sk .node.black.filled{fill-opacity:1;stroke:var(--accent);stroke-width:calc(3.2px*var(--w))}.sk .node.opaque.lit{stroke-width:calc(3.2px*var(--w))}.sk .label.ink-dark{fill:#1f1f1f}.sk .label.ink-light{fill:#ffffff}.sk .cellfill{fill:var(--accent);fill-opacity:.22}.sk .hatchline{stroke:var(--accent);stroke-width:1.1;opacity:.7}.sk .k2{--accent:var(--accent-2)}.sk .hatchline.h2{stroke:var(--accent-2)}.sk .k3{--accent:var(--accent-3)}.sk .hatchline.h3{stroke:var(--accent-3)}.sk .k4{--accent:var(--accent-4)}.sk .hatchline.h4{stroke:var(--accent-4)}.sk .k5{--accent:var(--critical)}.sk .k6{--accent:var(--fg)}.sk .k1 .note,.sk .k2 .note,.sk .k3 .note,.sk .k4 .note,.sk .k5 .note,.sk .k6 .note,.sk .kx .note{fill:var(--accent)}.sk .k1 .notebox,.sk .k2 .notebox,.sk .k3 .notebox,.sk .k4 .notebox,.sk .kx .notebox{stroke:var(--accent)}.sk .edge.col{stroke:var(--accent)}.sk .head.col{fill:var(--accent)}.sk .label.tc{fill:var(--accent)}.sk .grid{fill:none;stroke:var(--border);stroke-width:calc(1.1px*var(--w))}.sk .sep{fill:none;stroke:var(--border);stroke-width:calc(1.1px*var(--w))}.sk .sep.bold{stroke-width:calc(2.2px*var(--w))}.sk .frame{fill:none;stroke:var(--line);stroke-width:calc(2.2px*var(--w))}.sk .hdr{fill:var(--surface-alt);fill-opacity:.7;stroke:none}.sk .tabbg{fill:var(--bg);stroke:none}.sk .act{fill:var(--surface-alt);stroke:var(--border);stroke-width:calc(1.5px*var(--w))}.sk .seg{fill:none;stroke:var(--border);stroke-width:calc(1.5px*var(--w))}.sk .dbl{fill:none;stroke:var(--border);stroke-width:calc(1.5px*var(--w))}.sk .cap{fill:var(--line);stroke:var(--line);stroke-width:calc(1.5px*var(--w))}.sk .cap.open{fill:var(--bg)}.sk .label.bl{font-size:11px}.sk .group.bold{stroke-width:calc(2.6px*var(--w))}.sk .notebox{fill:var(--bg);stroke:var(--border);stroke-width:calc(1.1px*var(--w));stroke-dasharray:4 3}.sk .idx{fill:var(--muted);font-size:10px}.sk .axis{fill:none;stroke:var(--line);stroke-width:calc(1.3px*var(--w))}.sk .dot{fill:var(--series)}.sk .dot.pt{fill:var(--fg)}.sk .k1 .dot,.sk .k2 .dot,.sk .k3 .dot,.sk .k4 .dot,.sk .k5 .dot,.sk .k6 .dot,.sk .kx .dot{fill:var(--accent)}.sk .label.pl{font-size:12px}.sk .cv{fill:none;stroke:var(--accent);stroke-width:calc(2.2px*var(--w));stroke-linejoin:round;stroke-linecap:round}.sk .legend{fill:var(--bg);stroke:var(--border);stroke-width:calc(1px*var(--w))}.sk .shp{fill:none;stroke:var(--line);stroke-width:calc(1.5px*var(--w));stroke-linejoin:round}.sk .shpf{fill:var(--series);fill-opacity:.18;stroke:none}.sk .k1 .shp,.sk .k2 .shp,.sk .k3 .shp,.sk .k4 .shp,.sk .kx .shp{stroke:var(--accent)}.sk .k1 .shpf,.sk .k2 .shpf,.sk .k3 .shpf,.sk .k4 .shpf,.sk .kx .shpf{fill:var(--accent)}.sk .gl{fill:none;stroke:var(--border);stroke-opacity:.45;stroke-width:calc(1px*var(--w))}.sk .vline{fill:none;stroke:var(--accent);stroke-width:calc(1.8px*var(--w))}.sk .node.bar{fill:var(--series);fill-opacity:.4;stroke:var(--series)}.sk .node.bar.filled{fill:var(--accent);fill-opacity:.4;stroke:var(--accent)}.sk .node.hatched{fill-opacity:1}.sk .edge.series{stroke:var(--series);stroke-width:calc(2px*var(--w))}.sk .ofill{fill:var(--surface)}.sk .ofill.filled{fill:var(--accent);fill-opacity:.22}.sk .node.oline{fill:none}.sk .head.hollow{fill:var(--bg);stroke:var(--line);stroke-width:calc(1.4px*var(--w));stroke-linejoin:round}.sk .head.open{fill:none;stroke:var(--line);stroke-width:calc(1.4px*var(--w));stroke-linejoin:round;stroke-linecap:round}.sk .head.hollow.col,.sk .head.open.col{stroke:var(--accent)}.sk .head.hollow.col{fill:var(--bg)}.sk .pdot{fill:var(--line)}.sk .pdot.col{fill:var(--accent)}.sk .label.it{font-style:italic}.sk .label.sm{font-size:13px}.sk .label.xs{font-size:11px}.sk .ty{fill:var(--accent-4)}.sk .mu{fill:var(--muted)}.sk .vp{fill:var(--accent-3)}.sk .vm{fill:var(--critical)}.sk .vh{fill:var(--accent-2)}.sk .otype{fill:var(--accent-4);font-size:10px}.sk .otitle{fill:var(--fg);font-size:12px;font-weight:600}.sk .fname{fill:var(--muted);font-size:12px}.sk .vname{fill:var(--fg);font-size:13px}.sk .old{fill:var(--muted);text-decoration:line-through}.sk .divider{fill:none;stroke:var(--border);stroke-width:calc(1px*var(--w));stroke-dasharray:3 3}.sk .region{fill:var(--fg);font-size:13px;font-weight:700}.sk .marker{fill:var(--accent-4);fill-opacity:.28}.sk .sep{fill:none;stroke:var(--border);stroke-width:calc(1.2px*var(--w))}.sk .sframe{fill:none;stroke:var(--border);stroke-width:calc(1.1px*var(--w));stroke-dasharray:5 4}</style><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M17.9,67.5Q54.7,54.2 69.1,17.7"/><path class="edge" d="M6.9,56.3Q21.3,19.8 58.1,6.5"/><path class="edge" d="M13.6,87.3L62.4,134.7"/><path class="edge" d="M145.1,56.3Q130.7,19.8 93.9,6.5"/><path class="edge" d="M134.1,67.5Q97.3,54.2 82.9,17.7"/><path class="edge" d="M138.4,87.3L89.6,134.7"/><path class="edge" d="M76,19L76,129"/></g><g class="sk-node"><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">A</text><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">C</text><circle class="node" cx="76" cy="148" r="17"/><text class="label" x="76" y="148" dy=".35em" text-anchor="middle">D</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">B</text></g><g class="sk-fg"></g></svg></figure>
 
@@ -111,13 +111,14 @@ topic: 5
 > 	- גרף לא מכוון וקשיר הוא אוילריאני אמ"ם כל הדרגות זוגיות. 
 > 	- גרף מכוון וקשיר חזק הוא אוילריאני אמ"ם $d_{in}(v) = d_{out}(v)$ לכל קודקוד.
 
-## 1.4 מעגל אוילר לעומת מעגל פשוט
+## 16.4 מעגל אוילר לעומת מעגל פשוט
 
 [!שאלה]
 מתי מעגל אוילר הוא מעגל פשוט? ומתי לא?
 
 [!תשובה]
-קודם כל, תזכורת: מעגל פשוט הוא מעגל שחוץ מהקודקוד הראשון והאחרון אין בו חזרות על קודקודים (למדנו את זה [[03-graph-concepts/02-paths-cycles-connectivity#2.2 מעגלים|בנושא 3, בפרק 2.2]]).
+> [!פלשבק] פלשבק
+> מעגל פשוט הוא מעגל שחוץ מהקודקוד הראשון והאחרון אין בו חזרות על קודקודים (למדנו את זה [[03-graph-concepts/02-paths-cycles-connectivity#8.2 מעגלים|בנושא 3, בפרק 8.2]]).
 
 **מתי כן?** רק במקרה פרטי־פרטי־פרטי: כשהגרף עצמו הוא מעגל פשוט, כלומר כל הקודקודים שלו בדרגה 2 (בגרף מכוון: בכל קודקוד נכנסת קשת אחת ויוצאת קשת אחת). אז מעגל אוילר הוא פשוט המעגל הזה עצמו, ואין בו שום חזרה על קודקוד.
 
@@ -135,9 +136,9 @@ topic: 5
 
 (ומה עם הקודקוד שהמעגל מתחיל בו? בסדרה שמתארת את המעגל הוא כתוב פעמיים, בהתחלה ובסוף, ובכל מקום כזה יש לו רק קשת אחת: יוצאת בהתחלה, ונכנסת בסוף. אבל המעגל סגור, ולכן שתי הכתיבות האלה יחד הן הופעה אחת, שבה נכנסים לקודקוד בסוף ויוצאים ממנו בהתחלה. למשל, אם הדרגה שלו 6, הוא מופיע פעמיים באמצע המעגל, עם שתי קשתות בכל פעם, ועוד פעם אחת בהתחלה ובסוף, שגם בה יש שתי קשתות. בסך הכול 3 הופעות ו־6 קשתות. בסדרה עצמה הקודקוד כתוב 4 פעמים, אבל ההתחלה והסוף נחשבים יחד להופעה אחת.)
 
-## 1.5 הכיוון הקל: מגרף אוילריאני לדרגות
+## 16.5 הכיוון הקל: מגרף אוילריאני לדרגות
 
-[[#1.4 מעגל אוילר לעומת מעגל פשוט|בפרק הקודם]] ראינו שמעגל אוילר חוזר על קודקודים. עכשיו נוכיח את המשפט [[#1.3 המשפט: מתי גרף הוא אוילריאני?|מפרק 1.3]]. יש בו אם־ורק־אם, ולכן יש שני כיוונים להוכיח. וכשיש אם־ורק־אם, זה מין כלל כזה שהוא לא תמיד נכון, אבל הוא בדרך כלל נכון: כיוון אחד הוא קל ממש, והכיוון השני מסובך יותר. לא תמיד זה ככה, אבל הרבה פעמים, וגם פה.
+[[#16.4 מעגל אוילר לעומת מעגל פשוט|בפרק הקודם]] ראינו שמעגל אוילר חוזר על קודקודים. עכשיו נוכיח את המשפט [[#16.3 המשפט: מתי גרף הוא אוילריאני?|מפרק 16.3]]. יש בו אם־ורק־אם, ולכן יש שני כיוונים להוכיח. וכשיש אם־ורק־אם, זה מין כלל כזה שהוא לא תמיד נכון, אבל הוא בדרך כלל נכון: כיוון אחד הוא קל ממש, והכיוון השני מסובך יותר. לא תמיד זה ככה, אבל הרבה פעמים, וגם פה.
 
 הכיוון הקל הוא מימין לשמאל במשפט, כלומר מהגרף לדרגות: אם הגרף אוילריאני, אז הדרגות זוגיות (או $d_{in} = d_{out}$, בגרף מכוון). אם מישהו אומר לי "תקשיבי, הגרף אוילריאני", אני אומרת לו: "תביא, תביא את מעגל אוילר". הוא מביא לי אותו, ואני הולכת על המעגל וסופרת דרגות.
 

@@ -4,9 +4,9 @@ group: "מעגל אוילר"
 topic: 5
 ---
 
-## 2.1 הוכחה קונסטרוקטיבית
+## 17.1 הוכחה קונסטרוקטיבית
 
-[[05-euler-circuit/01-problem-and-theorem#1.5 הכיוון הקל: מגרף אוילריאני לדרגות|בפרק הקודם]] הוכחנו את הכיוון הקל של המשפט: אם הגרף אוילריאני, אז כל הדרגות שלו זוגיות. עכשיו נוכיח את הכיוון ההפוך: אם הגרף קשיר וכל הדרגות שלו זוגיות, אז יש בו מעגל אוילר. כלומר, כדי לדעת אם גרף הוא אוילריאני, מספיק לספור דרגות.
+[[05-euler-circuit/01-problem-and-theorem#16.5 הכיוון הקל: מגרף אוילריאני לדרגות|בפרק הקודם]] הוכחנו את הכיוון הקל של המשפט: אם הגרף אוילריאני, אז כל הדרגות שלו זוגיות. עכשיו נוכיח את הכיוון ההפוך: אם הגרף קשיר וכל הדרגות שלו זוגיות, אז יש בו מעגל אוילר. כלומר, כדי לדעת אם גרף הוא אוילריאני, מספיק לספור דרגות.
 
 הערה לפני שמתחילים: אם ננסה לטפל בו־זמנית גם בגרף מכוון וגם בגרף לא מכוון, זה רק יסבך אותנו. לכן בינתיים נעבוד רק עם גרף לא מכוון. אחרי שנבין את האלגוריתם, נראה בקצרה מה צריך לשנות בו כדי שיתאים גם לגרף מכוון.
 
@@ -34,9 +34,9 @@ topic: 5
 
 אז נתחיל מפונקציית העזר.
 
-## 2.2 הפונקציה Find-Circuit
+## 17.2 הפונקציה Find-Circuit
 
-[[#2.1 הוכחה קונסטרוקטיבית|בפרק הקודם]] ראינו את הרעיון: מוצאים מעגלים ומחברים אותם. האלגוריתם משתמש שוב ושוב בפונקציה אחת, שקוראים לה `Find-Circuit`. היא מקבלת כפרמטר קודקוד, $v_0$ (שהדרגה שלו זוגית, כמו של כל הקודקודים), ומוצאת מעגל שמתחיל ונגמר בו. המעגל לאו דווקא פשוט, יש מצב שהיא עוברת על קודקודים שוב ושוב, וזה לא מפריע לה.
+[[#17.1 הוכחה קונסטרוקטיבית|בפרק הקודם]] ראינו את הרעיון: מוצאים מעגלים ומחברים אותם. האלגוריתם משתמש שוב ושוב בפונקציה אחת, שקוראים לה `Find-Circuit`. היא מקבלת כפרמטר קודקוד, $v_0$ (שהדרגה שלו זוגית, כמו של כל הקודקודים), ומוצאת מעגל שמתחיל ונגמר בו. המעגל לאו דווקא פשוט, יש מצב שהיא עוברת על קודקודים שוב ושוב, וזה לא מפריע לה.
 
 איך עובדת `Find-Circuit`? זו פונקציה די פשוטה. היא מתחילה מ־$v_0$, ובוחרת סתם, באקראי, קשת שדרכה אפשר ללכת לקודקוד אחר. אחרי שהיא עברה בקשת הזו מ־$v_0$ לקודקוד האחר, נקרא לו $v_1$, היא מסמנת את הקשת כקשת שכבר הלכו בה, ואסור ללכת בה שוב. זהו. מ־$v_1$ אותו דבר: בוחרים שכן כלשהו, לא חשוב מי, נקרא לו $v_2$, הולכים אליו, מסמנים את הקשת, וכן הלאה וכן הלאה.
 
@@ -71,7 +71,7 @@ topic: 5
 
 ומתי הלולאה נעצרת? כשהגעתי ל־dead end. הגעתי לקודקוד שכל הקשתות שמחוברות אליו כבר מסומנות כקשתות שביקרתי בהן. אסור לי להמשיך, ועם הקודקוד הזה אני נתקעת.
 
-עכשיו אתם יכולים לתהות: הלולאה אמנם נעצרת כשנתקעים, אבל מי מבטיח לי שנתקעתי דווקא ב־$v_0$? אולי הגעתי לקודקוד אחר שנגמרו לו הקשתות הלא מסומנות, ואז מה שבניתי הוא לא מעגל אלא סתם מסלול שנגמר באמצע? זו בדיוק הטענה שצריך להוכיח: `Find-Circuit` נתקעת **תמיד** ב־$v_0$, ולכן הרשימה שהיא מחזירה היא באמת מעגל. את זה נוכיח [[#2.3 איפה Find-Circuit נתקעת?|בפרק הבא]]. בינתיים, בואו נראה דוגמת הרצה קצרה.
+עכשיו אתם יכולים לתהות: הלולאה אמנם נעצרת כשנתקעים, אבל מי מבטיח לי שנתקעתי דווקא ב־$v_0$? אולי הגעתי לקודקוד אחר שנגמרו לו הקשתות הלא מסומנות, ואז מה שבניתי הוא לא מעגל אלא סתם מסלול שנגמר באמצע? זו בדיוק הטענה שצריך להוכיח: `Find-Circuit` נתקעת **תמיד** ב־$v_0$, ולכן הרשימה שהיא מחזירה היא באמת מעגל. את זה נוכיח [[#17.3 איפה Find-Circuit נתקעת?|בפרק הבא]]. בינתיים, בואו נראה דוגמת הרצה קצרה.
 
 ---
 
@@ -89,9 +89,9 @@ topic: 5
 
 אני אדגיש את זה שוב: המעגל שמתקבל מהפונקציה `Find-Circuit` הוא לא בהכרח מעגל אוילר! הוא יכול להיות, אבל לא בהכרח. ובאמת, כאן, אחרי הרצה אחת של הלולאה, לא קיבלנו מעגל אוילר.
 
-## 2.3 איפה Find-Circuit נתקעת?
+## 17.3 איפה Find-Circuit נתקעת?
 
-[[#2.2 הפונקציה Find-Circuit|בפרק הקודם]] ראינו את `Find-Circuit`, וטענו שהיא תמיד נתקעת ב־$v_0$. לפני ההוכחה הפורמלית, אני רוצה להראות לכם אותה בצורה אינטואיטיבית. היא באמת הוכחה מאוד ברורה, לדעתי.
+[[#17.2 הפונקציה Find-Circuit|בפרק הקודם]] ראינו את `Find-Circuit`, וטענו שהיא תמיד נתקעת ב־$v_0$. לפני ההוכחה הפורמלית, אני רוצה להראות לכם אותה בצורה אינטואיטיבית. היא באמת הוכחה מאוד ברורה, לדעתי.
 
 ברגע שאתם לוקחים את $v_0$ ויוצאים ממנו לקודקוד אחר, $v_0$ הופך באותו רגע לקודקוד מדרגה אי־זוגית (אם סופרים רק את הקשתות הלא מסומנות). בהתחלה כל הדרגות זוגיות. הלכתי בקשת מ־$v_0$ ל־$v_1$, אז $v_0$ הפך לאי־זוגי. ל־$v_1$ נכנסתי הרגע, אבל בטוח יש לו קשת לצאת בה, כי גם $v_1$ היה מדרגה זוגית. אז נכנסתי ויכולתי לצאת. וכך בכל קודקוד: נכנסתי, יכולתי לצאת. נכנסתי, יכולתי לצאת. כשאני נכנסת לקודקוד, קשת אחת שלו מסומנת והוא הופך לרגע לאי־זוגי, אבל הוא היה זוגי מראש, אז יש לו עוד קשת. מי הוא היחיד בגרף שהדרגה שלו נשארת אי־זוגית? רק $v_0$, כי ממנו יצאתי ועוד לא נכנסתי. ולכן כשאחזור ל־$v_0$, יכול להיות שאכנס ולא אוכל יותר לצאת, כי כל הקשתות שלו מסומנות. בכל קודקוד אחר אני לא יכולה להיתקע.
 
@@ -113,7 +113,7 @@ topic: 5
 
 אז `Find-Circuit` תמיד מחזירה מעגל. אבל מעגל אחד לא תמיד מספיק. על זה נדבר בפרק הבא.
 
-## 2.4 האלגוריתם EULER: להדביק אוזניים
+## 17.4 האלגוריתם EULER: להדביק אוזניים
 
 האלגוריתם למציאת מעגל אוילר מתחיל מקודקוד, לא חשוב איזה, ומפעיל עליו את `Find-Circuit`. הפונקציה מתחילה מקודקוד ומסיימת באותו קודקוד. ועכשיו יש שתי אפשרויות. האחת, שסיימתי: יצא שעברתי בפוקס על כל הקשתות בגרף, אז זה מסלול אוילר, ושלום על ישראל. אבל כמו שאמרנו, יכול להיות שנקבל מעגל שעבר רק על חלק מהקשתות של הגרף. מה נעשה אז?
 
@@ -144,7 +144,7 @@ topic: 5
 > return L
 > ```
 
-## 2.5 דוגמת הרצה
+## 17.5 דוגמת הרצה
 
 **הרצה של EULER.** נתון הגרף הלא מכוון הבא, עם 6 קודקודים ו־10 צלעות.
 
@@ -170,7 +170,7 @@ topic: 5
 
 <figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="308" viewBox="-27 -58.2 206 308" role="img"><style>.sk{--fg:var(--sk-fg,#1f1f1f);--bg:var(--sk-bg,#fff);--muted:var(--sk-muted,#6e6e6e);--line:var(--sk-line,var(--fg));--surface:var(--sk-surface,#f3f3f3);--surface-alt:var(--sk-surface-alt,#e6e6e6);--border:var(--sk-border,#8a8a8a);--accent:var(--sk-accent,#5b7bd5);--critical:var(--sk-critical,#e45756);--series:var(--sk-series-1,#4c78a8);--w:var(--sk-weight,1);--accent-2:var(--sk-accent-2,#d9731a);--accent-3:var(--sk-accent-3,#3f9a52);--accent-4:var(--sk-accent-4,#a55fb3);direction:ltr;font-family:var(--sk-font,ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace)}.sk .node{fill:var(--surface);stroke:var(--border);stroke-width:calc(1.5px*var(--w))}.sk .node.filled{fill:var(--accent);fill-opacity:.28;stroke:var(--accent)}.sk .node.bold,.sk .edge.bold,.sk .ann.bold{stroke-width:calc(2.8px*var(--w))}.sk .dashed{stroke-dasharray:5 3.5}.sk .label{fill:var(--fg);font-size:14px}.sk .edge{fill:none;stroke:var(--line);stroke-width:calc(1.4px*var(--w))}.sk .head{fill:var(--line)}.sk .ah{fill:var(--accent)}.sk .elabel,.sk .note{fill:var(--fg);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}.sk .note{fill:var(--muted)}.sk .faded{opacity:.28}.sk .hl{fill:var(--accent);fill-opacity:.2;stroke:none}.sk .hls{fill:none;stroke:var(--accent);stroke-opacity:.2;stroke-linecap:round;stroke-linejoin:round}.sk .group{fill:none;stroke:var(--accent);stroke-width:calc(1.2px*var(--w));stroke-dasharray:5 4}.sk .group.solid{stroke-dasharray:none}.sk .ptrbox{fill:var(--surface-alt);stroke:var(--accent);stroke-width:calc(1.2px*var(--w))}.sk .ptrbox.bold{stroke-width:calc(2.4px*var(--w))}.sk .ptrtext{fill:var(--fg);font-size:12px}.sk .ptrtext.bold{font-weight:700}.sk .ann{fill:none;stroke:var(--accent);stroke-width:calc(1.3px*var(--w))}.sk .flow{fill:none;stroke:var(--accent);stroke-width:calc(1.3px*var(--w));stroke-dasharray:4 3}.sk .flow.solid{stroke-dasharray:none}.sk .flow.bold{stroke-width:calc(2.6px*var(--w))}.sk .cross{stroke:var(--critical);stroke-width:calc(2.6px*var(--w));stroke-linecap:round}.sk .cross.bold{stroke-width:calc(4px*var(--w))}.sk .cross.col{stroke:var(--accent)}.sk .leader{stroke:var(--muted);stroke-width:calc(1.2px*var(--w));stroke-dasharray:1.5 3}.sk .title{fill:var(--fg);font-size:13px;font-weight:600}.sk .label.bold{font-weight:700}.sk .label.ul{text-decoration:underline}.sk .node.red{fill:var(--critical);stroke:var(--critical)}.sk .node.black{fill:var(--fg);stroke:var(--fg)}.sk .label.inv{fill:var(--bg)}.sk .node.red.filled,.sk .node.black.filled{fill-opacity:1;stroke:var(--accent);stroke-width:calc(3.2px*var(--w))}.sk .node.opaque.lit{stroke-width:calc(3.2px*var(--w))}.sk .label.ink-dark{fill:#1f1f1f}.sk .label.ink-light{fill:#ffffff}.sk .cellfill{fill:var(--accent);fill-opacity:.22}.sk .hatchline{stroke:var(--accent);stroke-width:1.1;opacity:.7}.sk .k2{--accent:var(--accent-2)}.sk .hatchline.h2{stroke:var(--accent-2)}.sk .k3{--accent:var(--accent-3)}.sk .hatchline.h3{stroke:var(--accent-3)}.sk .k4{--accent:var(--accent-4)}.sk .hatchline.h4{stroke:var(--accent-4)}.sk .k5{--accent:var(--critical)}.sk .k6{--accent:var(--fg)}.sk .k1 .note,.sk .k2 .note,.sk .k3 .note,.sk .k4 .note,.sk .k5 .note,.sk .k6 .note,.sk .kx .note{fill:var(--accent)}.sk .k1 .notebox,.sk .k2 .notebox,.sk .k3 .notebox,.sk .k4 .notebox,.sk .kx .notebox{stroke:var(--accent)}.sk .edge.col{stroke:var(--accent)}.sk .head.col{fill:var(--accent)}.sk .label.tc{fill:var(--accent)}.sk .grid{fill:none;stroke:var(--border);stroke-width:calc(1.1px*var(--w))}.sk .sep{fill:none;stroke:var(--border);stroke-width:calc(1.1px*var(--w))}.sk .sep.bold{stroke-width:calc(2.2px*var(--w))}.sk .frame{fill:none;stroke:var(--line);stroke-width:calc(2.2px*var(--w))}.sk .hdr{fill:var(--surface-alt);fill-opacity:.7;stroke:none}.sk .tabbg{fill:var(--bg);stroke:none}.sk .act{fill:var(--surface-alt);stroke:var(--border);stroke-width:calc(1.5px*var(--w))}.sk .seg{fill:none;stroke:var(--border);stroke-width:calc(1.5px*var(--w))}.sk .dbl{fill:none;stroke:var(--border);stroke-width:calc(1.5px*var(--w))}.sk .cap{fill:var(--line);stroke:var(--line);stroke-width:calc(1.5px*var(--w))}.sk .cap.open{fill:var(--bg)}.sk .label.bl{font-size:11px}.sk .group.bold{stroke-width:calc(2.6px*var(--w))}.sk .notebox{fill:var(--bg);stroke:var(--border);stroke-width:calc(1.1px*var(--w));stroke-dasharray:4 3}.sk .idx{fill:var(--muted);font-size:10px}.sk .axis{fill:none;stroke:var(--line);stroke-width:calc(1.3px*var(--w))}.sk .dot{fill:var(--series)}.sk .dot.pt{fill:var(--fg)}.sk .k1 .dot,.sk .k2 .dot,.sk .k3 .dot,.sk .k4 .dot,.sk .k5 .dot,.sk .k6 .dot,.sk .kx .dot{fill:var(--accent)}.sk .label.pl{font-size:12px}.sk .cv{fill:none;stroke:var(--accent);stroke-width:calc(2.2px*var(--w));stroke-linejoin:round;stroke-linecap:round}.sk .legend{fill:var(--bg);stroke:var(--border);stroke-width:calc(1px*var(--w))}.sk .shp{fill:none;stroke:var(--line);stroke-width:calc(1.5px*var(--w));stroke-linejoin:round}.sk .shpf{fill:var(--series);fill-opacity:.18;stroke:none}.sk .k1 .shp,.sk .k2 .shp,.sk .k3 .shp,.sk .k4 .shp,.sk .kx .shp{stroke:var(--accent)}.sk .k1 .shpf,.sk .k2 .shpf,.sk .k3 .shpf,.sk .k4 .shpf,.sk .kx .shpf{fill:var(--accent)}.sk .gl{fill:none;stroke:var(--border);stroke-opacity:.45;stroke-width:calc(1px*var(--w))}.sk .vline{fill:none;stroke:var(--accent);stroke-width:calc(1.8px*var(--w))}.sk .node.bar{fill:var(--series);fill-opacity:.4;stroke:var(--series)}.sk .node.bar.filled{fill:var(--accent);fill-opacity:.4;stroke:var(--accent)}.sk .node.hatched{fill-opacity:1}.sk .edge.series{stroke:var(--series);stroke-width:calc(2px*var(--w))}.sk .ofill{fill:var(--surface)}.sk .ofill.filled{fill:var(--accent);fill-opacity:.22}.sk .node.oline{fill:none}.sk .head.hollow{fill:var(--bg);stroke:var(--line);stroke-width:calc(1.4px*var(--w));stroke-linejoin:round}.sk .head.open{fill:none;stroke:var(--line);stroke-width:calc(1.4px*var(--w));stroke-linejoin:round;stroke-linecap:round}.sk .head.hollow.col,.sk .head.open.col{stroke:var(--accent)}.sk .head.hollow.col{fill:var(--bg)}.sk .pdot{fill:var(--line)}.sk .pdot.col{fill:var(--accent)}.sk .label.it{font-style:italic}.sk .label.sm{font-size:13px}.sk .label.xs{font-size:11px}.sk .ty{fill:var(--accent-4)}.sk .mu{fill:var(--muted)}.sk .vp{fill:var(--accent-3)}.sk .vm{fill:var(--critical)}.sk .vh{fill:var(--accent-2)}.sk .otype{fill:var(--accent-4);font-size:10px}.sk .otitle{fill:var(--fg);font-size:12px;font-weight:600}.sk .fname{fill:var(--muted);font-size:12px}.sk .vname{fill:var(--fg);font-size:13px}.sk .old{fill:var(--muted);text-decoration:line-through}.sk .divider{fill:none;stroke:var(--border);stroke-width:calc(1px*var(--w));stroke-dasharray:3 3}.sk .region{fill:var(--fg);font-size:13px;font-weight:700}.sk .marker{fill:var(--accent-4);fill-opacity:.28}.sk .sep{fill:none;stroke:var(--border);stroke-width:calc(1.2px*var(--w))}.sk .sframe{fill:none;stroke:var(--border);stroke-width:calc(1.1px*var(--w));stroke-dasharray:5 4}</style><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text></g><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 3, 1)</tspan></text></g></svg></figure>
 
-והנה, נתקענו! מ־1 אין יותר לאן לזוז, כי שתי הצלעות שלו, $\lbrace 1,2 \rbrace$ ו־$\lbrace 1,3 \rbrace$, מסומנות. וזה לא מקרי: כמו שהוכחנו [[#2.3 איפה Find-Circuit נתקעת?|בפרק 2.3]], `Find-Circuit` נתקעת רק בקודקוד שממנו התחילה, ולכן כשנתקענו, סגרנו מעגל. יש לי את המעגל $(1, 2, 3, 1)$, כתוב כרשימה מקושרת.
+והנה, נתקענו! מ־1 אין יותר לאן לזוז, כי שתי הצלעות שלו, $\lbrace 1,2 \rbrace$ ו־$\lbrace 1,3 \rbrace$, מסומנות. וזה לא מקרי: כמו שהוכחנו [[#17.3 איפה Find-Circuit נתקעת?|בפרק 17.3]], `Find-Circuit` נתקעת רק בקודקוד שממנו התחילה, ולכן כשנתקענו, סגרנו מעגל. יש לי את המעגל $(1, 2, 3, 1)$, כתוב כרשימה מקושרת.
 
 ---
 
@@ -194,7 +194,7 @@ topic: 5
 
 ---
 
-לפני שמחפשים את האוזן הבאה, קודם **מדביקים** את האוזן שמצאנו, כמו ש[[#2.4 האלגוריתם EULER: להדביק אוזניים|תיארתי בפרק 2.4]]. המעגל החדש מתחיל ונגמר ב־2, ולכן הוא מחליף את ה־2 במעגל הראשון: אני הולכת לפי $(1, 2, 3, 1)$, ובמקום ה־2 אני עושה קודם את כל הסיבוב החדש, מ־2 ועד שאני חוזרת ל־2, ורק אחר כך ממשיכה ל־3 ול־1:
+לפני שמחפשים את האוזן הבאה, קודם **מדביקים** את האוזן שמצאנו, כמו ש[[#17.4 האלגוריתם EULER: להדביק אוזניים|תיארתי בפרק 17.4]]. המעגל החדש מתחיל ונגמר ב־2, ולכן הוא מחליף את ה־2 במעגל הראשון: אני הולכת לפי $(1, 2, 3, 1)$, ובמקום ה־2 אני עושה קודם את כל הסיבוב החדש, מ־2 ועד שאני חוזרת ל־2, ורק אחר כך ממשיכה ל־3 ול־1:
 
 $$
 (1, {\color{#e67e22}2, 4, 3, 5, 2}, 3, 1)
@@ -258,14 +258,14 @@ $$
 
 זו רשימה שעוברת על כל 10 הצלעות, כל אחת בדיוק פעם אחת, כלומר מעגל אוילר שיצא בקריאה אחת ל־`Find-Circuit`. ב־1 אני נתקעת (שתי הצלעות שלו מסומנות), ובאף קודקוד ברשימה לא נשארה צלע לא מסומנת. אז אין שום אוזן להדביק, ו־EULER מחזיר את הרשימה כמו שהיא. (זה אותו מעגל בדיוק שיצא לנו בהרצה הקודמת, רק שהפעם הוא הגיע בבת אחת ולא בשלושה חלקים. וכמובן שיכול להיות גם סדר שונה לחלוטין, שגם הוא יצא בהרצה אחת.)
 
-## 2.6 נכונות האלגוריתם
+## 17.6 נכונות האלגוריתם
 
-[[#2.5 דוגמת הרצה|בפרק הקודם]] הרצנו את EULER. את המשפט כבר הוכחתי, בעצם, בצורה אינטואיטיבית, אז עכשיו בואו נראה אותו בצורה פורמלית יותר.
+[[#17.5 דוגמת הרצה|בפרק הקודם]] הרצנו את EULER. את המשפט כבר הוכחתי, בעצם, בצורה אינטואיטיבית, אז עכשיו בואו נראה אותו בצורה פורמלית יותר.
 
 > [!משפט] משפט: נכונות EULER
 > אם הגרף $G$ קשיר וכל הדרגות שלו זוגיות, האלגוריתם EULER מוצא מעגל אוילר.
 
-ובעברית פשוטה: על כל קלט חוקי, EULER מחזיר מעגל שעובר על כל הקשתות, כל אחת פעם אחת. וזה בדיוק מה שהיה חסר לנו: הכיוון הקשה של המשפט [[05-euler-circuit/01-problem-and-theorem#1.3 המשפט: מתי גרף הוא אוילריאני?|מפרק 1.3]].
+ובעברית פשוטה: על כל קלט חוקי, EULER מחזיר מעגל שעובר על כל הקשתות, כל אחת פעם אחת. וזה בדיוק מה שהיה חסר לנו: הכיוון הקשה של המשפט [[05-euler-circuit/01-problem-and-theorem#16.3 המשפט: מתי גרף הוא אוילריאני?|מפרק 16.3]].
 
 > [!הוכחה] הוכחה
 > **א. כל קריאה ל־`Find-Circuit` מצליחה.** צריך להראות שאחרי כל הפעלה של `Find-Circuit`:
@@ -284,9 +284,9 @@ $$
 
 עד עכשיו דיברנו על גרף לא מכוון. ומה עם גרף מכוון? על זה בפרק הבא.
 
-## 2.7 ובגרף מכוון?
+## 17.7 ובגרף מכוון?
 
-[[#2.6 נכונות האלגוריתם|בפרק הקודם]] הוכחנו את הנכונות של EULER על גרף לא מכוון. בגרף מכוון ברמת הפסאודו־קוד אין שום הבדל, אבל ההוכחות שונות במקצת.
+[[#17.6 נכונות האלגוריתם|בפרק הקודם]] הוכחנו את הנכונות של EULER על גרף לא מכוון. בגרף מכוון ברמת הפסאודו־קוד אין שום הבדל, אבל ההוכחות שונות במקצת.
 
 בגרף מכוון, `Find-Circuit` הראשונה מסתכלת על שכן במובן המכוון: קודקוד שיש לי קשת שיוצאת אליו. אני הולכת בקשת, מסמנת אותה, ושוב מחפשת קשת יוצאת, ועוד קשת יוצאת. ומה בעצם קורה? על כל יציאה יש לי כניסה, כי דרגת הכניסה שווה לדרגת היציאה: יש לי in, יש לי out, יש לי in, יש לי out. על כל in יש out, כי מספר ה־in שווה למספר ה־out. חוץ מהקודקוד שבו התחלתי, $v_0$, שבו עשיתי רק out. ולכן אחרי שאחזור אליו ב־in, שם אני יכולה להיתקע. אבל באף קודקוד אחר אני לא יכולה להיתקע, כי שוב, על כל in יהיה out.
 

@@ -1,19 +1,30 @@
-// מייבא את הנושאים מהכספת של Obsidian לתיקייה content/ של האתר.
+// מייבא את הספר מהכספת של Obsidian לתיקייה content/ של האתר.
 //
 //   node scripts/import-notes.mjs [תיקיית הכספת]
 //
 // ברירת המחדל לכספת היא NOTES_DIR, ואם הוא לא מוגדר, המיקום ב-OneDrive. את Sketcode
 // הסקריפט לוקח מ-SKETCODE_DIR, ואם הוא לא מוגדר, מ-~/Documents/GitHub/Sketcode.
-// הסקריפט מוחק ובונה מחדש את התיקיות של הנושאים שב-TOPICS ואת content/images, ולא
-// נוגע ב-content/index.md. מריצים אותו שוב אחרי כל שינוי בכספת.
+// הסקריפט מוחק ובונה מחדש את כל התיקיות שב-content/ (העמודים ו-images), ולא נוגע
+// ב-content/index.md. ב-GitHub הוא רץ בכל push לריפו של הספר (Niv20/Algorithms-book,
+// .github/workflows/publish.yml), שדוחף את התוצאה לכאן. לכן את content/ לא עורכים ביד.
 //
-// מה הוא עושה לכל נושא:
-//   - כל קובץ חלק ("K - שם החלק.md") בתיקיית הנושא הופך לעמוד. כותרת החלק
-//     ("# חלק K: שם") הופכת ל-title, ושם הנושא ל-group;
+// מה מתפרסם: כל קובץ חלק בכספת ("NN - שם הנושא/GG - שם החלק.md") נפתח במאפיינים
+//
+//   ---
+//   publish: true
+//   url: 04-topological-sort/02-the-algorithm
+//   ---
+//
+// וחלק עם publish: true הופך לעמוד בכתובת url. האתר מסדר את העמודים לפי url וממספר אותם
+// לפי הסדר, ולכן הסקריפט בודק שסדר ה-url הוא הסדר בספר, ומזהיר כשהמספר שהאתר יציג לעמוד
+// לא יוצא המספר של החלק בספר (כשחלק שלפניו עוד לא פורסם).
+//
+// מה הוא עושה לכל חלק שמתפרסם:
+//   - כותרת החלק ("# חלק G: שם") הופכת ל-title, ושם הנושא (בלי המספר) ל-group;
 //   - מצייר כל בלוק ```sketcode ל-SVG בתוך העמוד, עם המנוע של Sketcode. כך האתר
 //     והבנייה ב-GitHub לא צריכים את Sketcode בכלל, והריפו שלו נשאר פרטי;
-//   - מתקן את הקישורים ([[#כותרת]], [[נושא N - .../K - ...#כותרת]]) כך שיצביעו לעמוד
-//     הנכון באתר. קישור לנושא שעוד לא באתר נשאר טקסט, ויהפוך לקישור כשהנושא ייכנס;
+//   - מתקן את הקישורים ([[#כותרת]], [[NN - .../GG - ...#כותרת]]) כך שיצביעו לעמוד
+//     הנכון באתר. קישור לחלק שעוד לא באתר נשאר טקסט, ויהפוך לקישור כשהחלק יתפרסם;
 //   - מעתיק את התמונות שהעמודים מציגים ל-content/images, ואת ההגדרות של Callout Studio.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
@@ -31,86 +42,102 @@ const vault = resolve(
 const sketcodeDir = resolve(process.env.SKETCODE_DIR ?? join(process.env.HOME, "Documents/GitHub/Sketcode"))
 const content = join(here, "content")
 
-// הנושאים שבאתר, לפי הסדר. n: מספר הנושא בכספת ("נושא N - ..."). dir: התיקייה באתר.
-// pages: כתובת לכל חלק, לפי מספר החלק בשם הקובץ (1, 2, 3...). כדי להוסיף נושא, מוסיפים
-// כאן שורה ומריצים שוב. אם מספר הכתובות לא תואם למספר החלקים, הסקריפט אומר מה חסר.
-const TOPICS = [
-  { n: 1, dir: "01-algorithms", pages: ["01-problems-and-algorithms", "02-reduction", "03-design-methods"] },
-  { n: 2, dir: "02-number-representation", pages: ["01-representing-numbers", "02-addition", "03-multiplication"] },
-  {
-    n: 3,
-    dir: "03-graph-concepts",
-    pages: ["01-basic-definitions", "02-paths-cycles-connectivity", "03-graph-representation", "04-exercises"],
-  },
-  {
-    n: 4,
-    dir: "04-topological-sort",
-    pages: ["01-the-problem", "02-the-algorithm", "03-correctness", "04-efficiency", "05-exercises"],
-  },
-  {
-    n: 5,
-    dir: "05-euler-circuit",
-    pages: [
-      "01-problem-and-theorem",
-      "02-finding-an-euler-circuit",
-      "03-efficient-implementation",
-      "04-euler-path",
-      "05-hamiltonian-cycle",
-      "06-exercises",
-    ],
-  },
-]
-
-const problems = []
-const pending = new Set() // נושאים שיש אליהם קישורים, אבל הם עוד לא באתר
+const problems = [] // מונעים פרסום: הסקריפט יוצא עם קוד 1
+const warnings = [] // רק לידיעה
+const pending = new Set() // חלקים שיש אליהם קישורים, אבל הם עוד לא באתר
 const images = new Map() // שם → נתיב בכספת
 
-// ---------------------------------------------------------------- הנושאים בכספת
-
-const folders = readdirSync(vault, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name.match(/^נושא (\d+) - (.+)$/))
-  .filter(Boolean)
-  .map((m) => ({ name: m[0], n: Number(m[1]), title: m[2].trim() }))
+// ---------------------------------------------------------------- הספר בכספת
 
 const isFence = (line) => line.match(/^((?:>\s?)*)\s*(`{3,}|~{3,})/)
+const URL_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/
 
-const topics = TOPICS.map((topic) => {
-  const folder = folders.find((f) => f.n === topic.n)
-  if (!folder) throw new Error(`לא נמצאה בכספת תיקייה "נושא ${topic.n} - ..."`)
-  const files = readdirSync(join(vault, folder.name))
-    .map((name) => name.match(/^(\d+) - (.+)\.md$/))
-    .filter(Boolean)
-    .sort((a, b) => Number(a[1]) - Number(b[1]))
-  if (files.length !== topic.pages.length) {
-    const list = files.map((m) => `  ${m[0]}`).join("\n")
-    throw new Error(
-      `${folder.name}: ${files.length} חלקים, אבל ${topic.pages.length} כתובות ב-pages. עדכנו את TOPICS.\n${list}`,
-    )
-  }
-  const chapters = files.map((m, i) => {
-    const file = m[0]
-    const lines = readFileSync(join(vault, folder.name, file), "utf8").replace(/\r\n/g, "\n").split("\n")
-    const first = lines.findIndex((line) => line.trim() !== "")
-    const heading = lines[first]?.match(/^# חלק (\d+):\s*(.+?)\s*$/)
-    let title = m[2]
-    if (heading) {
-      title = heading[2]
-      lines.splice(0, first + 1)
+// כל הנושאים וכל החלקים שבכספת, לפי הסדר בספר, גם אלה שלא מתפרסמים: קישור לחלק שלא
+// מתפרסם צריך לדעת שהחלק קיים.
+const book = readdirSync(vault, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name.match(/^(\d+) - (.+)$/))
+  .filter(Boolean)
+  .map((m) => ({ folder: m[0], n: Number(m[1]), title: m[2].trim() }))
+  .sort((a, b) => a.n - b.n)
+  .map((topic) => ({
+    ...topic,
+    chapters: readdirSync(join(vault, topic.folder))
+      .map((name) => name.match(/^(\d+) - (.+)\.md$/))
+      .filter(Boolean)
+      .sort((a, b) => Number(a[1]) - Number(b[1]))
+      .map((m) => readPart(topic, m)),
+  }))
+
+function readPart(topic, m) {
+  const file = m[0]
+  const where = `${topic.folder}/${file}`
+  let lines = readFileSync(join(vault, topic.folder, file), "utf8").replace(/\r\n/g, "\n").split("\n")
+
+  // המאפיינים: "key: value" בכל שורה, בין שתי שורות "---".
+  const props = {}
+  if (lines[0].trim() === "---") {
+    const end = lines.findIndex((line, i) => i > 0 && line.trim() === "---")
+    if (end === -1) {
+      problems.push(`${where}: בלוק המאפיינים (---) לא נסגר`)
     } else {
-      problems.push(`${folder.name}/${file}: השורה הראשונה היא לא "# חלק ${m[1]}: ..."`)
+      for (const line of lines.slice(1, end)) {
+        const p = line.match(/^([\w-]+):\s*(.*?)\s*$/)
+        if (p) props[p[1]] = p[2].replace(/^(["'])(.*)\1$/, "$2")
+      }
+      lines = lines.slice(end + 1)
     }
-    return {
-      part: Number(m[1]),
-      file: file.replace(/\.md$/, ""),
-      heading: heading?.[0].slice(2),
-      title,
-      slug: `${topic.dir}/${topic.pages[i]}`,
-      lines,
+  }
+  if (props.publish !== undefined && props.publish !== "true" && props.publish !== "false") {
+    problems.push(`${where}: publish צריך להיות true או false, ולא "${props.publish}"`)
+  }
+  const publish = props.publish === "true"
+  if (publish && !URL_PATTERN.test(props.url ?? "")) {
+    problems.push(`${where}: publish: true, אבל url ${props.url ? `"${props.url}" לא תקין` : "חסר"} (צריך <נושא>/<עמוד>, באנגלית ובאותיות קטנות)`)
+  }
+
+  const first = lines.findIndex((line) => line.trim() !== "")
+  const heading = lines[first]?.match(/^# חלק (\d+):\s*(.+?)\s*$/)
+  let title = m[2]
+  if (heading) {
+    title = heading[2]
+    lines = lines.slice(first + 1)
+  } else {
+    problems.push(`${where}: השורה הראשונה אחרי המאפיינים היא לא "# חלק ${Number(m[1])}: ..."`)
+  }
+  return {
+    part: Number(m[1]),
+    file: file.replace(/\.md$/, ""),
+    heading: heading?.[0].slice(2),
+    title,
+    published: publish && URL_PATTERN.test(props.url ?? ""),
+    slug: props.url,
+    lines,
+  }
+}
+
+// מה שמתפרסם: החלקים עם publish: true, בנושאים שיש בהם לפחות חלק אחד כזה. אלה אותם
+// אובייקטים כמו ב-book, כך ש-fixLinks יכול להשוות ביניהם.
+const topics = book
+  .map((topic) => ({ ...topic, chapters: topic.chapters.filter((chapter) => chapter.published) }))
+  .filter((topic) => topic.chapters.length)
+
+// האתר מסדר את העמודים לפי url (כמו localeCompare עם numeric, ב-theme/components/chapters.ts)
+// וממספר אותם 01, 02, 03... לפי הסדר.
+{
+  const pages = topics.flatMap((topic) => topic.chapters)
+  const order = (a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" })
+  for (let i = 1; i < pages.length; i++) {
+    const [before, after] = [pages[i - 1], pages[i]]
+    if (order(before.slug, after.slug) === 0) problems.push(`שני חלקים עם אותו url, ${after.slug}: חלק ${before.part} וחלק ${after.part}`)
+    else if (order(before.slug, after.slug) > 0) {
+      problems.push(`האתר יציג את חלק ${after.part} (${after.slug}) לפני חלק ${before.part} (${before.slug}): ה-url צריך לבוא אחרי זה של החלק שלפניו`)
     }
+  }
+  pages.forEach((page, i) => {
+    if (i + 1 !== page.part) warnings.push(`חלק ${page.part} (${page.slug}) יוצג באתר כעמוד ${String(i + 1).padStart(2, "0")}, כי לא כל החלקים שלפניו פורסמו`)
   })
-  return { ...topic, folder: folder.name, title: folder.title, chapters }
-})
+}
 
 // ---------------------------------------------------------------- עוגנים
 
@@ -229,15 +256,17 @@ function uniqueIds(svg, key) {
 
 // ---------------------------------------------------------------- כתיבת העמודים
 
-for (const topic of topics) rmSync(join(content, topic.dir), { recursive: true, force: true })
-rmSync(join(content, "images"), { recursive: true, force: true })
+// כל תיקייה ב-content/ נוצרת כאן (עמודים ו-images), כך שחלק שהפסיק להתפרסם נמחק מהאתר.
+for (const entry of readdirSync(content, { withFileTypes: true })) {
+  if (entry.isDirectory()) rmSync(join(content, entry.name), { recursive: true, force: true })
+}
 
 const yamlString = (s) => JSON.stringify(s)
 let diagrams = 0
 
 for (const topic of topics) {
-  mkdirSync(join(content, topic.dir), { recursive: true })
   for (const chapter of topic.chapters) {
+    mkdirSync(dirname(join(content, `${chapter.slug}.md`)), { recursive: true })
     let body = chapter.lines.join("\n")
     body = obsidianOnly(body)
     body = outsideCode(body, (text) => fixLinks(text, topic, chapter))
@@ -287,7 +316,7 @@ function outsideCode(body, fn) {
   return out.join("\n")
 }
 
-// [[#כותרת|טקסט]] מצביע לכותרת באותו חלק, ו-[[נושא 4 - מיון טופולוגי/3 - הוכחת נכונות#כותרת|טקסט]]
+// [[#כותרת|טקסט]] מצביע לכותרת באותו חלק, ו-[[04 - מיון טופולוגי/13 - הוכחת נכונות#כותרת|טקסט]]
 // לחלק אחר. כל קישור מקבל את הכתובת של העמוד באתר ואת הכותרת כמו שהיא כתובה בו.
 function fixLinks(text, topic, chapter) {
   return text.replace(/(!?)\[\[([^\]|#]*)(#[^\]|]+)?((?:\\?\|)[^\]]*)?\]\]/g, (all, embed, target, anchor, alias) => {
@@ -301,15 +330,13 @@ function fixLinks(text, topic, chapter) {
     let page = chapter
     if (target) {
       const [folder, file] = target.includes("/") ? target.split("/") : [topic.folder, target]
-      const other = topics.find((t) => t.folder === folder.trim())
-      if (!other) {
-        if (folders.some((f) => f.name === folder.trim())) pending.add(folder.trim())
-        else problems.push(`${chapter.slug}: קישור לנושא שלא קיים בכספת, ${all}`)
+      page = book.find((t) => t.folder === folder.trim())?.chapters.find((c) => c.file === file.trim())
+      if (!page) {
+        problems.push(`${chapter.slug}: קישור לחלק שלא קיים בכספת, ${all}`)
         return shown ?? anchor ?? file
       }
-      page = other.chapters.find((c) => c.file === file.trim())
-      if (!page) {
-        problems.push(`${chapter.slug}: קישור לחלק שלא קיים, ${all}`)
+      if (!page.published) {
+        pending.add(`${folder.trim()}/${page.file}`)
         return shown ?? anchor ?? file
       }
     }
@@ -362,8 +389,12 @@ else problems.push("לא נמצא callout-studio-quartz.md בכספת: תיבו�
 const pages = topics.reduce((sum, t) => sum + t.chapters.length, 0)
 console.log(`יובאו ${topics.length} נושאים: ${pages} עמודים, ${diagrams} ציורים, ${images.size} תמונות.`)
 if (pending.size) {
-  console.log(`\nקישורים לנושאים שעוד לא באתר נשארו טקסט (יהפכו לקישורים כשהנושאים ייכנסו ל-TOPICS):`)
+  console.log(`\nקישורים לחלקים שעוד לא באתר נשארו טקסט (יהפכו לקישורים כשהחלקים יתפרסמו):`)
   for (const name of [...pending].sort((a, b) => a.localeCompare(b, "he", { numeric: true }))) console.log(`  - ${name}`)
+}
+if (warnings.length) {
+  console.log(`\nלידיעה:`)
+  for (const w of warnings) console.log(`  - ${w}`)
 }
 if (problems.length) {
   console.log(`\n${problems.length} דברים לבדוק:`)
