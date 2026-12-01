@@ -47,6 +47,7 @@ const problems = [] // מונעים פרסום: הסקריפט יוצא עם ק�
 const warnings = [] // רק לידיעה
 const pending = new Set() // חלקים שיש אליהם קישורים, אבל הם עוד לא באתר
 const images = new Map() // שם → נתיב בכספת
+let vaultFiles // כל הקבצים בכספת, נטען בפעם הראשונה שמחפשים תמונה
 
 // ---------------------------------------------------------------- הספר בכספת
 
@@ -71,6 +72,13 @@ const book = readdirSync(vault, { withFileTypes: true })
       .sort((a, b) => Number(a[1]) - Number(b[1]))
       .map((m) => readPart(topic, m)),
   }))
+
+// כספת בלי אף חלק (נתיב שגוי, או שמות תיקיות וקבצים שהסקריפט לא מזהה) לא מרוקנת את האתר:
+// בלי הבדיקה הזאת הייבוא "מצליח", מייבא 0 נושאים ומוחק את content/.
+if (!book.some((topic) => topic.chapters.length)) {
+  console.error(`לא נמצאו נושאים וחלקים ב-${vault}: מצפים לתיקיות "א - שם" עם קבצים "01 - שם.md". לא נגעתי ב-content/.`)
+  process.exit(1)
+}
 
 function readPart(topic, m) {
   const file = m[0]
@@ -360,7 +368,6 @@ function fixLinks(text, topic, chapter) {
 }
 
 // תמונות: ![[שם]] או ![](שם). מחפשים את הקובץ בכל הכספת לפי השם שלו.
-let vaultFiles
 function findInVault(name) {
   vaultFiles ??= readdirSync(vault, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && !/(^|\/)\.(obsidian|git|claude)(\/|$)/.test(entry.parentPath.slice(vault.length)))
