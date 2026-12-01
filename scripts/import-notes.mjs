@@ -8,15 +8,16 @@
 // ב-content/index.md. ב-GitHub הוא רץ בכל push לריפו של הספר (Niv20/Algorithms-book,
 // .github/workflows/publish.yml), שדוחף את התוצאה לכאן. לכן את content/ לא עורכים ביד.
 //
-// מה מתפרסם: כל קובץ חלק בכספת ("NN - שם הנושא/GG - שם החלק.md") נפתח במאפיינים
+// מה מתפרסם: כל קובץ חלק בכספת ("א - שם הנושא/GG - שם החלק.md", כשא היא האות של הנושא) נפתח במאפיינים
 //
 //   ---
 //   publish: true
-//   url: 04-topological-sort/02-the-algorithm
+//   url: topological-sort/12-the-algorithm
 //   ---
 //
-// וחלק עם publish: true הופך לעמוד בכתובת url. האתר מסדר את העמודים לפי url וממספר אותם
-// לפי הסדר, ולכן הסקריפט בודק שסדר ה-url הוא הסדר בספר, ומזהיר כשהמספר שהאתר יציג לעמוד
+// וחלק עם publish: true הופך לעמוד בכתובת url: שם הנושא באנגלית (בלי מספר), ואחריו המספר של
+// החלק בכל הספר ושם העמוד. האתר מסדר את העמודים לפי שם העמוד (החלק שאחרי ה-/) וממספר אותם
+// לפי הסדר, ולכן הסקריפט בודק שסדר המספרים הוא הסדר בספר, ומזהיר כשהמספר שהאתר יציג לעמוד
 // לא יוצא המספר של החלק בספר (כשחלק שלפניו עוד לא פורסם).
 //
 // מה הוא עושה לכל חלק שמתפרסם:
@@ -51,14 +52,16 @@ const images = new Map() // שם → נתיב בכספת
 
 const isFence = (line) => line.match(/^((?:>\s?)*)\s*(`{3,}|~{3,})/)
 const URL_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/
+// הנושאים בכספת הם תיקיות "א - שם", "ב - שם" וכן הלאה: האות היא מקום הנושא בספר (א = 1).
+const LETTERS = "אבגדהוזחטיכלמנסעפצקרשת"
 
 // כל הנושאים וכל החלקים שבכספת, לפי הסדר בספר, גם אלה שלא מתפרסמים: קישור לחלק שלא
 // מתפרסם צריך לדעת שהחלק קיים.
 const book = readdirSync(vault, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name.match(/^(\d+) - (.+)$/))
+  .map((entry) => entry.name.match(/^([א-ת]) - (.+)$/))
   .filter(Boolean)
-  .map((m) => ({ folder: m[0], n: Number(m[1]), title: m[2].trim() }))
+  .map((m) => ({ folder: m[0], n: LETTERS.indexOf(m[1]) + 1, title: m[2].trim() }))
   .sort((a, b) => a.n - b.n)
   .map((topic) => ({
     ...topic,
@@ -122,16 +125,17 @@ const topics = book
   .map((topic) => ({ ...topic, chapters: topic.chapters.filter((chapter) => chapter.published) }))
   .filter((topic) => topic.chapters.length)
 
-// האתר מסדר את העמודים לפי url (כמו localeCompare עם numeric, ב-theme/components/chapters.ts)
-// וממספר אותם 01, 02, 03... לפי הסדר.
+// האתר מסדר את העמודים לפי שם העמוד, החלק שאחרי ה-/ ב-url (כמו localeCompare עם numeric,
+// ב-theme/components/chapters.ts), וממספר אותם 01, 02, 03... לפי הסדר.
 {
   const pages = topics.flatMap((topic) => topic.chapters)
-  const order = (a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" })
+  const name = (slug) => slug.split("/").pop()
+  const order = (a, b) => name(a).localeCompare(name(b), "en", { numeric: true, sensitivity: "base" })
   for (let i = 1; i < pages.length; i++) {
     const [before, after] = [pages[i - 1], pages[i]]
     if (order(before.slug, after.slug) === 0) problems.push(`שני חלקים עם אותו url, ${after.slug}: חלק ${before.part} וחלק ${after.part}`)
     else if (order(before.slug, after.slug) > 0) {
-      problems.push(`האתר יציג את חלק ${after.part} (${after.slug}) לפני חלק ${before.part} (${before.slug}): ה-url צריך לבוא אחרי זה של החלק שלפניו`)
+      problems.push(`האתר יציג את חלק ${after.part} (${after.slug}) לפני חלק ${before.part} (${before.slug}): המספר ב-url צריך לבוא אחרי זה של החלק שלפניו`)
     }
   }
   pages.forEach((page, i) => {
@@ -316,7 +320,7 @@ function outsideCode(body, fn) {
   return out.join("\n")
 }
 
-// [[#כותרת|טקסט]] מצביע לכותרת באותו חלק, ו-[[04 - מיון טופולוגי/13 - הוכחת נכונות#כותרת|טקסט]]
+// [[#כותרת|טקסט]] מצביע לכותרת באותו חלק, ו-[[ד - מיון טופולוגי/13 - הוכחת נכונות#כותרת|טקסט]]
 // לחלק אחר. כל קישור מקבל את הכתובת של העמוד באתר ואת הכותרת כמו שהיא כתובה בו.
 function fixLinks(text, topic, chapter) {
   return text.replace(/(!?)\[\[([^\]|#]*)(#[^\]|]+)?((?:\\?\|)[^\]]*)?\]\]/g, (all, embed, target, anchor, alias) => {
