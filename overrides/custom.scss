@@ -3,7 +3,8 @@
 // ---------------------------------------------------------------- ציורי Sketcode
 // scripts/import-notes.mjs מצייר כל בלוק ```sketcode ל-SVG בתוך <figure class="sketcode">.
 // הצבעים שה-SVG צובע בהם הם משתני --sk-*. כאן ערכת הצבעים Pele, ברירת המחדל של
-// הפלאגין ב-Obsidian, בהירה וכהה (THEMES.pele ו-paletteVars של Sketcode).
+// הפלאגין ב-Obsidian, בהירה וכהה (THEMES.pele ו-paletteVars של Sketcode). שאר הסגנונות
+// של הציורים, אותם בכל הציורים, הם content/sketcode.css, שכל עמוד טוען (course.ts).
 
 figure.sketcode {
   display: flex;

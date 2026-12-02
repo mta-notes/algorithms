@@ -23,7 +23,9 @@
 // מה הוא עושה לכל חלק שמתפרסם:
 //   - כותרת החלק ("# חלק G: שם") הופכת ל-title, ושם הנושא (בלי המספר) ל-group;
 //   - מצייר כל בלוק ```sketcode ל-SVG בתוך העמוד, עם המנוע של Sketcode. כך האתר
-//     והבנייה ב-GitHub לא צריכים את Sketcode בכלל, והריפו שלו נשאר פרטי;
+//     והבנייה ב-GitHub לא צריכים את Sketcode בכלל, והריפו שלו נשאר פרטי. ה-SVG בא בלי
+//     <style>: הסגנונות זהים בכל הציורים, והסקריפט כותב אותם פעם אחת ל-content/sketcode.css,
+//     שכל עמוד באתר טוען (course.ts);
 //   - מתקן את הקישורים ([[#כותרת]], [[NN - .../GG - ...#כותרת]]) כך שיצביעו לעמוד
 //     הנכון באתר. קישור לחלק שעוד לא באתר נשאר טקסט, ויהפוך לקישור כשהחלק יתפרסם;
 //   - מעתיק את התמונות שהעמודים מציגים ל-content/images, ואת ההגדרות של Callout Studio.
@@ -197,7 +199,7 @@ async function loadSketcode() {
   await esbuild.build({
     stdin: {
       contents: [
-        `export { render, useMath, SketchError } from "./packages/core/src/index.ts"`,
+        `export { render, useMath, SketchError, STYLESHEET } from "./packages/core/src/index.ts"`,
         `export { prepare } from "./packages/math/src/index.ts"`,
       ].join("\n"),
       resolveDir: sketcodeDir,
@@ -243,9 +245,11 @@ function drawDiagrams(body, chapter) {
   return out.join("\n")
 }
 
+// stylesheet: "page": בלי <style> בתוך ה-SVG. עם 7 KB של CSS בכל ציור, הוא היה רוב
+// הטקסט של העמודים ושל אינדקס החיפוש. הסגנונות נטענים מ-content/sketcode.css.
 function figure(source, key, chapter) {
   try {
-    const { svg } = sketcode.render(source)
+    const { svg } = sketcode.render(source, { stylesheet: "page" })
     return `<figure class="sketcode">${uniqueIds(svg, key).replace(/>\s*\n\s*</g, "><").replace(/\n/g, " ")}</figure>`
   } catch (e) {
     const where = e instanceof sketcode.SketchError && e.line > 0 ? `, שורה ${e.line}: ${source.split("\n")[e.line - 1]?.trim()}` : ""
@@ -388,6 +392,11 @@ function collectImages(text, topic, chapter) {
     .replace(/!\[\[([^\]|#]+)(\|[^\]]*)?\]\]/g, add)
     .replace(/!\[[^\]]*\]\((?!https?:)([^)\s]+)\)/g, add)
 }
+
+// הסגנונות של כל הציורים, מאותו מנוע שצייר אותם. course.ts נותן אותם ל-Quartz, שכותב
+// אותם לקובץ אחד שכל עמוד טוען (static/resource-style-….css).
+const stylesheet = `/* scripts/import-notes.mjs כותב את הקובץ: הסגנונות של ציורי Sketcode. */\n${sketcode.STYLESHEET}\n`
+writeFileSync(join(content, "sketcode.css"), stylesheet)
 
 if (images.size) mkdirSync(join(content, "images"), { recursive: true })
 for (const [name, path] of images) copyFileSync(path, join(content, "images", name))
