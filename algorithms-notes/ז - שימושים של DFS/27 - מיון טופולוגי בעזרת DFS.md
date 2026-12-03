@@ -1,7 +1,6 @@
 ---
 publish: true
 url: dfs-applications/27-topological-sort-with-dfs
-old_url: dfs-applications/29-topological-sort-with-dfs
 ---
 # חלק 27: מיון טופולוגי בעזרת DFS
 

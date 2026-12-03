@@ -1,7 +1,6 @@
 ---
 publish: true
 url: dfs/21-dfs-properties
-old_url: dfs/23-dfs-properties
 ---
 # חלק 21: תכונות של DFS
 
