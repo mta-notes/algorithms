@@ -1,5 +1,5 @@
 {
-  "autoSaveInterval": 1,
+  "autoSaveInterval": 10,
   "autoBackupAfterFileChange": true,
   "autoPullOnBoot": true,
   "limitToVault": true,
