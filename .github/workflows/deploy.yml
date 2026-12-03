@@ -16,3 +16,6 @@ permissions:
 jobs:
   site:
     uses: mta-notes/quartz-hebrew/.github/workflows/build-course.yml@main
+    # הריפו הפרטי של Sketcode: בלי המפתח הציורים שבספר לא נבנים.
+    secrets:
+      SKETCODE_DEPLOY_KEY: ${{ secrets.SKETCODE_DEPLOY_KEY }}

@@ -3,3 +3,17 @@ quartz/
 public/
 node_modules/
 .DS_Store
+
+# הכספת (algorithms-notes/). הריפו ציבורי: נכנסים אליו הנושאים, התמונות והגדרות Obsidian.
+# כל תיקייה אחרת ששמה מתחיל ב-"ת " (מצגות, תמלולים, חומרים של אחרים) נשארת במחשב.
+algorithms-notes/ת */
+!algorithms-notes/ת תמונות/
+algorithms-notes/.obsidian/workspace*.json
+algorithms-notes/.obsidian/cache
+algorithms-notes/.obsidian/plugins/Sketcode/
+algorithms-notes/.claude/settings.local.json
+algorithms-notes/.trash/
+algorithms-notes/.butter-save-failure-*
+
+# את content/ שנוצר מהכספת לא רושמים כאן: Quartz מדלג על כל מה שרשום ב-.gitignore.
+# הייבוא מסתיר אותו ב-.git/info/exclude (בבסיס: scripts/import/repo.mjs).
