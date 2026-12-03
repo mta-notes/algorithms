@@ -2,9 +2,10 @@
 title: "סיווג קשתות"
 group: "חיפוש עומק בגרף (DFS)"
 topic: 6
+aliases: ["dfs/24-edge-classification"]
 ---
 
-## 24.1 קשת עץ, חוזרת, קדמית וחוצה
+## 22.1 קשת עץ, חוזרת, קדמית וחוצה
 
 בתחילת הנושא יצרתי משחק, קראתי לו DFS. לקחתי גרף, צבעתי את כל הקודקודים שלו בלבן, ובסוף כולם הפכו לשחור. עד עכשיו הוכחתי תכונות, ולמעט אולי תרגול הוכחות, לא עשיתי שום דבר. יש לי את עקרון הקינון, את "אין קשת משחור ללבן" ואת עקרון המסלול הלבן, ועכשיו אני ממשיכה לשחק, עדיין בלי שום מטרה. ואני מוסיפה למשחק עוד דבר: **סיווג קשתות**.
 
@@ -32,7 +33,7 @@ topic: 6
 
 ובעברית פשוטה: הסיווג נקבע רק לפי הצבע של השכן ברגע שבו מסתכלים עליו. 
 
-**לבן.** את המקרה הזה אתם כבר מכירים, כי זה הסוג היחיד של קשתות שסימנו עד עכשיו: אלה הקשתות שצבעתי בירוק בציורים שלי. אלה פשוט הקשתות שמהן נבנה העץ, ולכן קוראים להן **קשתות עץ**. דיברנו עליהן בהרחבה [[dfs/22-graph-traversal-and-dfs#22.6 עצי DFS|בפרק 22.6]].  
+**לבן.** את המקרה הזה אתם כבר מכירים, כי זה הסוג היחיד של קשתות שסימנו עד עכשיו: אלה הקשתות שצבעתי בירוק בציורים שלי. אלה פשוט הקשתות שמהן נבנה העץ, ולכן קוראים להן **קשתות עץ**. דיברנו עליהן בהרחבה [[dfs/20-graph-traversal-and-dfs#20.6 עצי DFS|בפרק 20.6]].  
 
 **אפור.** מה זה בעצם קודקוד אפור? בואו ניזכר. אם אני $u$, ואני מסתכלת על $v$ ורואה שהוא אפור, זה אומר ש־$v$ בהמתנה. הרקורסיה שלו התחילה, הוא אפור, אבל היא עוד לא הסתיימה. מה זאת אומרת שהיא לא הסתיימה? מ־$v$ יצאו קריאות רקורסיביות, שיצאו מהן קריאות רקורסיביות, שיצאו מהן קריאות רקורסיביות, ו־$v$ ממתין שכל הקריאות הרקורסיביות שהתפצלו ממנו יסתיימו, כדי שהרקורסיה תחזור סוף סוף אליו. הוא ממתין לכל הצאצאים שלו, ואחד מהם זה אני. כלומר, אני צאצא שלו, או, במילים נרדפות, הוא אב קדמון שלי. לקשת כזו קוראים **קשת חוזרת**. לפעמים אקרא לה גם **קשת אחורית**.
 
@@ -49,14 +50,14 @@ topic: 6
 > - אם $v$ התגלה אחרי $u$, כלומר $d(u) < d(v)$, הוא צאצא של $u$, **והקשת קדמית**.
 > - אם $v$ התגלה לפני $u$, כלומר $d(v) < d(u)$, הוא לא צאצא של $u$, **והקשת חוצה**.
 
-## 24.2 דוגמת הרצה על גרף מכוון
+## 22.2 דוגמת הרצה על גרף מכוון
 
 [!שאלה]
 סווגו את כל הקשתות בהרצה של הגרף הבא:
 
 <figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="207" height="128" viewBox="-27 -27 207 128" role="img" aria-label="graph"><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M19,0L51,0"/><path class="head" d="M57,0L49,3.6L49,-3.6Z"/><path class="edge" d="M13.6,13.3L58.1,56.6"/><path class="head" d="M62.4,60.7L54.1,57.7L59.2,52.6Z"/><path class="edge" d="M0,19L0,49"/><path class="head" d="M0,55L-3.6,47L3.6,47Z"/><path class="edge" d="M76,19L76,49"/><path class="head" d="M76,55L72.4,47L79.6,47Z"/><path class="edge" d="M19,74L51,74"/><path class="head" d="M57,74L49,77.6L49,70.4Z"/><path class="edge" d="M138.4,13.3L93.9,56.6"/><path class="head" d="M89.6,60.7L92.8,52.6L97.9,57.7Z"/><path class="edge" d="M141.7,15.9Q128,37 138.4,53"/><path class="head" d="M141.7,58.1L134.3,53.3L140.3,49.4Z"/><path class="edge" d="M162.3,58.1Q176,37 165.6,21"/><path class="head" d="M162.3,15.9L169.7,20.7L163.7,24.6Z"/></g><g class="sk-node"><circle class="node" cx="0" cy="0" r="17"/><text class="label" x="0" y="0" dy=".35em" text-anchor="middle">A</text><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">B</text><circle class="node" cx="76" cy="74" r="17"/><text class="label" x="76" y="74" dy=".35em" text-anchor="middle">D</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">C</text><circle class="node" cx="152" cy="0" r="17"/><text class="label" x="152" y="0" dy=".35em" text-anchor="middle">E</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">F</text></g><g class="sk-fg"></g></svg></figure>
 
-זה הגרף [[dfs/22-graph-traversal-and-dfs#22.3 דוגמאות הרצה|מפרק 22.3]], וגם כאן הסדר בלולאה הראשית הוא $A, B, C, D, E, F$. לדוגמה הזו הוספתי עוד קשת שלא קיימת בגרף המקורי: $F \to E$.
+זה הגרף [[dfs/20-graph-traversal-and-dfs#20.3 דוגמאות הרצה|מפרק 20.3]], וגם כאן הסדר בלולאה הראשית הוא $A, B, C, D, E, F$. לדוגמה הזו הוספתי עוד קשת שלא קיימת בגרף המקורי: $F \to E$.
 
 [!תשובה]
 במקום לכתוב ליד כל קשת מה היא מייצגת, יותר קל לעבוד עם צבעים. אז הנה ההחלטה שלי, ואלה הסימונים שאני הולכת להשתמש בהם:
@@ -105,11 +106,11 @@ topic: 6
 
 הלולאה הראשית סיימה עם $E$ והיא עוברת ל־$F$. כמובן שאין מה לעשות עם $F$, ולכן סיימנו והאלגוריתם עוצר.
 
-## 24.3 דוגמת הרצה על גרף לא מכוון
+## 22.3 דוגמת הרצה על גרף לא מכוון
 
 עכשיו אני רוצה שתעשו משהו שעוד לא עשינו: תריצו DFS על גרף **לא מכוון**. זו הפעם הראשונה שאנחנו מריצים DFS על גרף כזה, אבל זה בעצם מאוד דומה למה שכבר עשינו.
 
-כפי שכתבתי [[dfs/22-graph-traversal-and-dfs#22.2 האלגוריתם|בפרק 22.2]] (בתוך תיבת המלכודת שבסוף הפרק), גם אם הגרף לא מכוון, במהלך המעבר על הקשתות אנחנו בעצם מכוונים אותן, מהקודקוד שבו אנחנו נמצאים אל השכן שלו.
+כפי שכתבתי [[dfs/20-graph-traversal-and-dfs#20.2 האלגוריתם|בפרק 20.2]] (בתוך תיבת המלכודת שבסוף הפרק), גם אם הגרף לא מכוון, במהלך המעבר על הקשתות אנחנו בעצם מכוונים אותן, מהקודקוד שבו אנחנו נמצאים אל השכן שלו.
 
 [!שאלה]
 הריצו DFS על הגרף הלא מכוון הבא, החל מקודקוד 4, וסווגו את הקשתות. 
@@ -178,7 +179,7 @@ topic: 6
 
 <figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="412" height="477" viewBox="-10 -10 412 477" role="img" aria-label="row"><g class="sk-bg"></g><g class="sk-edge"><g transform="translate(17 43.3)"><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M13.6,134.7L56.5,93"/><path class="head col" d="M62.4,87.3L58,98.5L51.1,91.4Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M76,93L76,120.8"/><path class="head col" d="M76,129L71.1,118L81,118Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M95,148L124.8,148"/><path class="head col" d="M133,148L122,153L122,143.1Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M165.6,134.7L208.5,93"/><path class="head col" d="M214.4,87.3L210,98.5L203.1,91.4Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M228,93L228,120.8"/><path class="head col" d="M228,129L223.1,118L233,118Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M214.4,60.7L171.5,19"/><path class="head col" d="M165.6,13.3L176.9,17.4L170,24.5Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M134.9,8.3L24.5,62.1"/><path class="head col" d="M17.1,65.7L24.8,56.4L29.1,65.3Z"/></g><g class="kx" style="--accent:#fb2c36"><path class="edge dashed col" d="M57,148L25,148"/><path class="head col" d="M19,148L27,144.4L27,151.6Z"/></g><g class="kx" style="--accent:#fb2c36"><path class="edge dashed col" d="M209,148L177,148"/><path class="head col" d="M171,148L179,144.4L179,151.6Z"/></g><g class="kx" style="--accent:#fb2c36"><path class="edge dashed col" d="M0,93L0,123"/><path class="head col" d="M0,129L-3.6,121L3.6,121Z"/></g><g class="kx" style="--accent:#fb2c36"><path class="edge dashed col" d="M19,74L51,74"/><path class="head col" d="M57,74L49,77.6L49,70.4Z"/></g></g><g transform="translate(347 43.3)"><path class="edge" d="M0,19L0,41"/><path class="head" d="M0,47L-3.6,39L3.6,39Z"/><path class="edge" d="M0,85L0,107"/><path class="head" d="M0,113L-3.6,105L3.6,105Z"/><path class="edge" d="M0,151L0,173"/><path class="head" d="M0,179L-3.6,171L3.6,171Z"/><path class="edge" d="M0,217L0,239"/><path class="head" d="M0,245L-3.6,237L3.6,237Z"/><path class="edge" d="M-7.4,281.5L-18.2,307"/><path class="head" d="M-20.6,312.5L-20.8,303.7L-14.1,306.6Z"/><path class="edge" d="M7.4,281.5L18.2,307"/><path class="head" d="M20.6,312.5L14.1,306.6L20.8,303.7Z"/><path class="edge" d="M-28,349L-28,371"/><path class="head" d="M-28,377L-31.6,369L-24.4,369Z"/></g></g><g class="sk-node"><g transform="translate(17 43.3)"><circle class="node opaque" style="fill:#000000;fill-opacity:1" cx="0" cy="148" r="17"/><text class="label ink-light" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node opaque" style="fill:#000000;fill-opacity:1" cx="76" cy="74" r="17"/><text class="label ink-light" x="76" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node opaque" style="fill:#000000;fill-opacity:1" cx="76" cy="148" r="17"/><text class="label ink-light" x="76" y="148" dy=".35em" text-anchor="middle">3</text><circle class="node opaque" style="fill:#000000;fill-opacity:1" cx="152" cy="148" r="17"/><text class="label ink-light" x="152" y="148" dy=".35em" text-anchor="middle">6</text><circle class="node opaque" style="fill:#000000;fill-opacity:1" cx="228" cy="74" r="17"/><text class="label ink-light" x="228" y="74" dy=".35em" text-anchor="middle">7</text><circle class="node opaque" style="fill:#000000;fill-opacity:1" cx="228" cy="148" r="17"/><text class="label ink-light" x="228" y="148" dy=".35em" text-anchor="middle">8</text><circle class="node opaque" style="fill:#000000;fill-opacity:1" cx="152" cy="0" r="17"/><text class="label ink-light" x="152" y="0" dy=".35em" text-anchor="middle">5</text><circle class="node opaque" style="fill:#000000;fill-opacity:1" cx="0" cy="74" r="17"/><text class="label ink-light" x="0" y="74" dy=".35em" text-anchor="middle">1</text></g><g transform="translate(347 43.3)"><circle class="node" cx="0" cy="0" r="17"/><text class="label" x="0" y="0" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="0" cy="66" r="17"/><text class="label" x="0" y="66" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="0" cy="132" r="17"/><text class="label" x="0" y="132" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="198" r="17"/><text class="label" x="0" y="198" dy=".35em" text-anchor="middle">6</text><circle class="node" cx="0" cy="264" r="17"/><text class="label" x="0" y="264" dy=".35em" text-anchor="middle">7</text><circle class="node" cx="-28" cy="330" r="17"/><text class="label" x="-28" y="330" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="28" cy="330" r="17"/><text class="label" x="28" y="330" dy=".35em" text-anchor="middle">8</text><circle class="node" cx="-28" cy="396" r="17"/><text class="label" x="-28" y="396" dy=".35em" text-anchor="middle">1</text></g></g><g class="sk-fg"><g transform="translate(17 43.3)"><text class="title" direction="rtl" text-anchor="start"><tspan x="245" y="-35.1" dy=".35em">הגרף אחרי ה־DFS</tspan></text></g><g transform="translate(347 43.3)"><text class="title" direction="rtl" text-anchor="start"><tspan x="45" y="-35.1" dy=".35em">עץ ה־DFS</tspan></text></g></g></svg></figure>
 
-## 24.4 סיווג קשתות בגרף לא מכוון
+## 22.4 סיווג קשתות בגרף לא מכוון
 
 > [!טענה] טענה: בגרף לא מכוון רק קשתות עץ וקשתות חוזרות
 > יהי $G$ גרף לא מכוון.
@@ -211,7 +212,7 @@ topic: 6
 
 ___
 
-הנה האלגוריתם VISIT מ[[dfs/22-graph-traversal-and-dfs#22.2 האלגוריתם|פרק 22.2]], אחרי ההתאמה לגרף לא מכוון. מכיוון שכל צלע מופיעה פעמיים, פעם ברשימת השכנים של $u$ ופעם ברשימה של $v$, צריך לדלג על צלע שכבר סווגה:
+הנה האלגוריתם VISIT מ[[dfs/20-graph-traversal-and-dfs#20.2 האלגוריתם|פרק 20.2]], אחרי ההתאמה לגרף לא מכוון. מכיוון שכל צלע מופיעה פעמיים, פעם ברשימת השכנים של $u$ ופעם ברשימה של $v$, צריך לדלג על צלע שכבר סווגה:
 
 > [!אלגוריתם] אלגוריתם VISIT(u) עם סיווג קשתות בגרף לא מכוון
 > ```

@@ -2,9 +2,10 @@
 title: "בדיקת קשירות חזקה"
 group: "שימושים של DFS"
 topic: 7
+aliases: ["dfs-applications/30-strong-connectivity-check"]
 ---
 
-## 30.1 הבעיה
+## 28.1 הבעיה
 
 > [!פלשבק] פלשבק
 > גרף מכוון $G=(V,E)$ נקרא [[graph-concepts/08-paths-cycles-connectivity#8.5 קשירות חזקה|קשיר חזק]] אם לכל זוג קודקודים $u,v$ יש מסלול מ־$u$ ל־$v$, וגם מסלול מ־$v$ ל־$u$.
@@ -17,9 +18,9 @@ topic: 7
 
 ---
 
-בגרף **לא** מכוון שאלנו בהתחלה רק אם הוא קשיר ([[dfs-applications/26-connectivity-check#26.1 הבעיה|פרק 26]]), ואחר כך פירקנו אותו לרכיבי קשירות, אם הוא לא היה קשיר ([[dfs-applications/27-connected-components#27.1 הבעיה|פרק 27]]). 
+בגרף **לא** מכוון שאלנו בהתחלה רק אם הוא קשיר ([[dfs-applications/24-connectivity-check#24.1 הבעיה|פרק 26]]), ואחר כך פירקנו אותו לרכיבי קשירות, אם הוא לא היה קשיר ([[dfs-applications/25-connected-components#25.1 הבעיה|פרק 27]]). 
 
-אותו דבר אני עושה כאן בגרף מכוון. בפרק הנוכחי קודם נדבר על קשירות חזקה, ואני מצפה לתשובה בינארית, כן או לא. [[dfs-applications/31-strongly-connected-components#31.1 הבעיה|ובפרק הבא]] נפרק אותו לרכיבי קשירות, אם זה אפשרי.
+אותו דבר אני עושה כאן בגרף מכוון. בפרק הנוכחי קודם נדבר על קשירות חזקה, ואני מצפה לתשובה בינארית, כן או לא. [[dfs-applications/29-strongly-connected-components#29.1 הבעיה|ובפרק הבא]] נפרק אותו לרכיבי קשירות, אם זה אפשרי.
 
 > [!הגדרה] בדיקת קשירות חזקה של גרף מכוון
 > **קלט:** גרף מכוון $G=(V,E)$.
@@ -28,7 +29,7 @@ topic: 7
 
 ובעברית פשוטה: רוצים לדעת אם מכל קודקוד אפשר להגיע לכל קודקוד, כשהולכים רק בכיוון של הקשתות.
 
-## 30.2 האלגוריתם
+## 28.2 האלגוריתם
 
 האלגוריתם מתחיל כמו בגרף לא מכוון: בוחרים קודקוד התחלה $s$ שרירותי, נותנים לו להיות שורש של עץ, ומריצים ממנו את הפרוצדורה הרקורסיבית `VISIT`. מכאן יש שני מקרים.
 
@@ -60,7 +61,7 @@ $$
 > [!סיבוכיות] סיבוכיות
 > זמן הריצה של אלגוריתם בדיקת קשירות חזקה הוא $\Theta(n+m)$.
 
-## 30.3 דוגמאות הרצה
+## 28.3 דוגמאות הרצה
 
 [!שאלה]
 הריצו את האלגוריתם מקודקוד ההתחלה $s = 3$. ברשימת השכנים של 4 הקודקוד 5 בא לפני 1.
@@ -137,7 +138,7 @@ $$
 
 <figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="433" height="155" viewBox="-10 -10 433 155" role="img" aria-label="row"><g class="sk-bg"></g><g class="sk-edge"><g transform="translate(17 43.3)"><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M19,0L48.8,0"/><path class="head col" d="M57,0L46,5L46,-4.9Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M62.4,13.3L19.5,55"/><path class="head col" d="M13.6,60.7L18,49.5L24.9,56.6Z"/></g><path class="edge" d="M0,55L0,25"/><path class="head" d="M0,19L3.6,27L-3.6,27Z"/><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M95,0L124.8,0"/><path class="head col" d="M133,0L122,5L122,-4.9Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M141.7,15.9Q128,37 137.2,51.1"/><path class="head col" d="M141.7,58.1L131.5,51.5L139.8,46.1Z"/></g><path class="edge" d="M162.3,58.1Q176,37 165.6,21"/><path class="head" d="M162.3,15.9L169.7,20.7L163.7,24.6Z"/></g><g transform="translate(243.2 43.3)"><path class="edge" d="M57,0L25,0"/><path class="head" d="M19,0L27,-3.6L27,3.6Z"/><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M13.6,60.7L56.5,19"/><path class="head col" d="M62.4,13.3L58,24.5L51.1,17.4Z"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M0,19L0,46.8"/><path class="head col" d="M0,55L-4.9,44L5,44Z"/></g><path class="edge" d="M133,0L101,0"/><path class="head" d="M95,0L103,-3.6L103,3.6Z"/><path class="edge" d="M141.7,58.1Q128,37 138.4,21"/><path class="head" d="M141.7,15.9L140.3,24.6L134.3,20.7Z"/><path class="edge" d="M162.3,15.9Q176,37 165.6,53"/><path class="head" d="M162.3,58.1L163.7,49.4L169.7,53.3Z"/></g></g><g class="sk-node"><g transform="translate(17 43.3)"><circle class="node bold" cx="0" cy="0" r="17"/><text class="label" x="0" y="0" dy=".35em" text-anchor="middle">A</text><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">B</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">C</text><circle class="node" cx="152" cy="0" r="17"/><text class="label" x="152" y="0" dy=".35em" text-anchor="middle">D</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">E</text></g><g transform="translate(243.2 43.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">B</text><circle class="node bold" cx="0" cy="0" r="17"/><text class="label" x="0" y="0" dy=".35em" text-anchor="middle">A</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">C</text><g class="kx" style="--accent:#fb2c36"><circle class="node filled" cx="152" cy="0" r="17"/><text class="label" x="152" y="0" dy=".35em" text-anchor="middle">D</text></g><g class="kx" style="--accent:#fb2c36"><circle class="node filled" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">E</text></g></g></g><g class="sk-fg"><g transform="translate(17 43.3)"><g class="title"><g class="tex" transform="translate(-17,-30.6) scale(0.01495)"><g stroke-width="0" transform="scale(1,-1)"><g><g><path d="M322-22C401-22 478 6 522 47C526 50 530 53 530 52C537 39 563 9 575 2C577 0 579-1 581-1C590-1 594 28 614 108C629 164 641 212 642 213C644 219 648 222 653 224C660 225 678 227 694 227C718 227 714 231 719 249C720 255 721 261 721 264C721 270 718 272 707 272C674 272 642 271 594 271C546 271 494 271 454 273L437 273C431 267 431 268 427 254C422 232 424 234 431 227L468 227C530 226 541 224 541 214C541 207 517 115 514 106C491 57 424 24 353 24L347 24C263 29 206 64 176 122C163 149 156 177 156 221C156 236 157 251 158 260C181 437 259 576 395 634C432 649 474 659 510 659C601 659 651 591 651 481C651 465 650 447 649 437C645 417 647 419 653 413L669 413C689 413 690 414 692 421C693 424 709 487 728 561C755 673 760 693 760 698C760 703 753 705 746 705L740 705L725 690C717 682 699 663 684 649C664 627 659 623 657 623C655 623 639 647 633 653C606 679 573 696 532 703C526 704 505 704 490 704C447 704 415 696 382 686C273 650 183 575 125 485C76 411 50 328 50 252C50 82 168-22 322-22Z"></path></g></g></g></g></g></g><g transform="translate(243.2 43.3)"><g class="title"><g class="tex" transform="translate(-17,-30.6) scale(0.01495)"><g stroke-width="0" transform="scale(1,-1)"><g><g><g><path d="M322-22C401-22 478 6 522 47C526 50 530 53 530 52C537 39 563 9 575 2C577 0 579-1 581-1C590-1 594 28 614 108C629 164 641 212 642 213C644 219 648 222 653 224C660 225 678 227 694 227C718 227 714 231 719 249C720 255 721 261 721 264C721 270 718 272 707 272C674 272 642 271 594 271C546 271 494 271 454 273L437 273C431 267 431 268 427 254C422 232 424 234 431 227L468 227C530 226 541 224 541 214C541 207 517 115 514 106C491 57 424 24 353 24L347 24C263 29 206 64 176 122C163 149 156 177 156 221C156 236 157 251 158 260C181 437 259 576 395 634C432 649 474 659 510 659C601 659 651 591 651 481C651 465 650 447 649 437C645 417 647 419 653 413L669 413C689 413 690 414 692 421C693 424 709 487 728 561C755 673 760 693 760 698C760 703 753 705 746 705L740 705L725 690C717 682 699 663 684 649C664 627 659 623 657 623C655 623 639 647 633 653C606 679 573 696 532 703C526 704 505 704 490 704C447 704 415 696 382 686C273 650 183 575 125 485C76 411 50 328 50 252C50 82 168-22 322-22Z"></path></g><g transform="translate(819,363) scale(0.707)"><path d="M415 0C421 0 422 1 424 1C428 4 429 6 433 22C436 35 436 36 435 39C432 46 432 46 386 46C344 47 323 48 311 51C304 52 298 55 298 60C298 66 438 621 439 622C445 630 453 631 515 631C598 629 641 628 641 551C641 532 638 508 632 472C630 459 629 447 629 445C635 439 632 437 649 437C660 437 662 437 664 439C666 440 668 442 668 444C669 445 704 659 704 667C704 669 703 670 703 671C701 676 717 677 569 677L101 677C95 671 94 671 88 651C84 640 67 591 51 541C28 472 21 452 21 445C21 442 22 442 24 440C27 437 27 437 40 437L43 437C58 437 58 438 67 467C88 528 107 568 126 589C140 605 164 618 191 624C212 630 221 630 279 630L310 630C338 630 339 629 339 625C339 623 308 497 269 344C192 36 200 62 189 55C184 52 178 50 164 49C150 47 112 46 83 46L55 46C49 40 49 41 45 27C40 7 42 7 49 0L64 0C99 2 162 2 228 2C295 2 359 0 415 0Z"></path></g></g></g></g></g></g></g></g></svg></figure>
 
-## 30.4 הוכחת הנכונות
+## 28.4 הוכחת הנכונות
 
 > [!משפט] משפט: נכונות בדיקת הקשירות החזקה
 > יהי $G=(V,E)$ גרף מכוון. 

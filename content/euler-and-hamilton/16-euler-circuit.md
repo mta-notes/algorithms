@@ -1,14 +1,465 @@
 ---
-title: "מימוש יעיל"
-group: "מעגל אוילר"
+title: "מעגל אוילר"
+group: "אוילר והמילטון"
 topic: 5
+aliases: ["euler-circuit/16-problem-and-theorem", "euler-circuit/17-finding-an-euler-circuit", "euler-circuit/18-efficient-implementation"]
 ---
 
-## 18.1 מבני הנתונים: סימון, תאום ומצביע
+## 16.1 הבעיה
 
-בחלק הקודם ראינו את האלגוריתם והוכחנו שהוא נכון, ועד עכשיו לא נכנסתי לסוגיה אם הוא יעיל או לא. למשל, `Find-Circuit` לא חוזרת על קשת פעמיים. איך היא עושה את זה? את זה השארתי למתכנת. ועכשיו אני המתכנת: אני אראה לכם איך עושים את זה, מזווית הראייה של מתכנת שרוצה לכתוב אלגוריתם יעיל. יש פה כמה אלמנטים תכנותיים שאתם צריכים להכיר.
+בעיר קניגסברג היו ארבעה איים, נקרא להם $A$, $B$, $C$ ו־$D$, ושבעה גשרים שחיברו ביניהם. תושבי העיר תהו אם הם יכולים לעשות טיול שבו:
 
-אני אראה את זה על גרף **לא** מכוון, ואז תראו [[#18.4 מימוש ויעילות בגרף מכוון|בפרק 18.4]] שבגרף מכוון זה הרבה יותר קל.
+1. חוזרים בסוף לנקודה שממנה התחילו.
+2. עוברים על כל גשר בדיוק פעם אחת. 
+
+מפת קניגסברג נראית ככה:
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="454" height="416" viewBox="-33.8 -33.8 454 416" role="img" aria-label="graph"><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M22,160.5Q60.8,136.7 94.8,107.7M117,87.7Q149.6,56.7 177.5,20.5"/><text class="elabel" direction="rtl" text-anchor="middle"><tspan x="106.2" y="97.7" dy=".35em">גשר</tspan></text><path class="edge" d="M15.7,153.5Q43.6,117.3 76.2,86.3M98.4,66.3Q132.4,37.3 171.2,13.5"/><text class="elabel" direction="rtl" text-anchor="middle"><tspan x="87" y="76.3" dy=".35em">גשר</tspan></text><path class="edge" d="M19.2,191.3L85.5,251M107.7,271L174,330.7"/><text class="elabel" direction="rtl" text-anchor="middle"><tspan x="96.6" y="261" dy=".35em">גשר</tspan></text><path class="edge" d="M370.7,153.5Q342.8,117.3 310.2,86.3M288,66.3Q254,37.3 215.2,13.5"/><text class="elabel" direction="rtl" text-anchor="middle"><tspan x="299.4" y="76.3" dy=".35em">גשר</tspan></text><path class="edge" d="M364.4,160.5Q325.6,136.7 291.6,107.7M269.4,87.7Q236.8,56.7 208.9,20.5"/><text class="elabel" direction="rtl" text-anchor="middle"><tspan x="280.2" y="97.7" dy=".35em">גשר</tspan></text><path class="edge" d="M367.2,191.3L300.9,251M278.7,271L212.4,330.7"/><text class="elabel" direction="rtl" text-anchor="middle"><tspan x="289.8" y="261" dy=".35em">גשר</tspan></text><path class="edge" d="M193.2,25.8L193.2,164M193.2,184L193.2,322.2"/><text class="elabel" direction="rtl" text-anchor="middle"><tspan x="193.2" y="174" dy=".35em">גשר</tspan></text></g><g class="sk-node"><circle class="node" cx="0" cy="174" r="23.8"/><text class="label" x="0" y="174" dy=".35em" direction="rtl" text-anchor="middle">אי A</text><circle class="node" cx="193.2" cy="0" r="23.8"/><text class="label" x="193.2" y="0" dy=".35em" direction="rtl" text-anchor="middle">אי C</text><circle class="node" cx="193.2" cy="348" r="23.8"/><text class="label" x="193.2" y="348" dy=".35em" direction="rtl" text-anchor="middle">אי D</text><circle class="node" cx="386.4" cy="174" r="23.8"/><text class="label" x="386.4" y="174" dy=".35em" direction="rtl" text-anchor="middle">אי B</text></g><g class="sk-fg"></g></svg></figure>
+
+כל עיגול הוא אי, וכל קו הוא גשר. כל מה שלא עיגול הוא מים. ולכן הדרך היחידה לעבור מאי לאי היא על גשר.
+
+שימו לב שבין אותם שני איים יכולים להיות כמה גשרים: בין $A$ ל־$C$ יש שני גשרים, ובין $B$ ל־$C$ גם כן. לכן זה גרף לא פשוט, עם קשתות מקבילות.
+
+התשובה, אגב, הייתה לא. בקניגסברג זה בלתי אפשרי. לאונרד אוילר (1707–1783), מתמטיקאי ופיזיקאי שוויצרי, הוכיח שזה לא אפשרי בשנת 1735, וזה היה המאמר הראשון בתורת הגרפים.
+
+למעשה זאת הבעיה הראשונה בתורת הגרפים. אפשר להגיד שאוילר הוא זה שהמציא את כל הענף הזה שנקרא תורת הגרפים. 
+
+---
+
+מה שאוילר עשה זה למצוא כלל, תנאי מאוד־מאוד־מאוד פשוט לבדיקה, שאומר מתי הטיול הזה אפשרי ומתי הוא בלתי אפשרי. כלומר, אפשר להסתכל על זה כמשפט, פשוט משפט, עם אמ"ם. 
+
+היופי הוא שאחד משני הכיוונים של המשפט מוכח במה שנקרא הוכחת בנייה. אוילר מראה שהטיול אפשרי בכך שהוא מראה איך לטייל. כלומר, ההוכחה שלו היא, במילים אחרות, אלגוריתם.
+
+ודבר נוסף שאנחנו הולכים להרוויח: את האלגוריתם הזה אפשר לממש בצורה יעילה יותר ויעילה פחות. אני אתעכב על נושא היעילות, ואראה לכם כל מיני טריקים תכנותיים שיהפכו את האלגוריתם לא רק לנכון, אלא גם ליעיל. אז אנחנו נרוויח כמה וכמה דברים בדרך.
+
+---
+
+> [!הגדרה] מעגל אוילר
+> יהי $G$ גרף (מכוון או לא מכוון). סדרת קודקודים תיקרא **מעגל אוילר (Euler Tour)** אם היא:
+> 1. מהווה מעגל בגרף.
+> 2. המעגל מבקר בכל קשת בגרף בדיוק פעם אחת.
+
+ובעברית פשוטה: מעגל אוילר הוא טיול בגרף שמתחיל ונגמר באותו קודקוד, ועובר על כל הקשתות, כל אחת בדיוק פעם אחת. על הקודקודים הוא יכול לעבור כמה פעמים שהוא רוצה.
+
+נגיד ששואלים אתכם: "בגרף הנתון הזה יש מעגל אוילר או אין?". מבחינה טכנית אפשר לענות "יש ב־$G$ מעגל אוילר", והניסוח הזה נכון ומדויק, ואין לי איתו שום בעיה. אבל הוא מבלבל חלק מהסטודנטים בשלב הזה של הלימודים, ואסביר למה. כשאומרים שבתוך משהו "יש" משהו אחר, מבינים מזה שהדבר השני הוא רק חלק מהראשון. למשל, במכשיר חשמלי יש כפתורים, אבל המכשיר הוא לא הכפתורים: יש בו כפתורים, ויש בו גם הרבה דברים אחרים. כך גם כשאומרים "יש ב־$G$ מעגל אוילר": קל לדמיין שהמעגל נמצא אי־שם בתוך הגרף, ושחוץ ממנו יש בגרף עוד חלקים.
+
+אבל זה לא המצב! מעגל אוילר מכיל את כל הקשתות, כל אחת בדיוק פעם אחת, ולכן אין שום דבר "חוץ ממנו". הגרף כולו הוא המעגל. בגלל זה אני מעדיפה לומר ש־$G$ הוא **גרף אוילריאני (Eulerian Graph)**, כלומר גרף שאפשר להסתכל עליו כולו כעל מעגל אוילר. שני הניסוחים אומרים בדיוק אותו דבר, אבל השני לא משאיר מקום לטעות.
+
+## 16.2 המשפט
+
+בפרק הקודם הגדרנו מעגל אוילר. עכשיו המשפט של אוילר, שאומר בדיוק מתי יש כזה. נתחיל מגרף **לא מכוון**.
+
+קודם כול, אם הגרף לא קשיר, ברור שאי־אפשר לצייר אותו בלי להרים את היד מהדף, כי אני חייבת לעבור בין רכיבי הקשירות. ולכן מדובר רק על גרף קשיר.
+
+> [!משפט] משפט: מעגל אוילר בגרף לא מכוון
+> יהי $G$ גרף לא מכוון וקשיר.
+>
+> $G$ אוילריאני אמ"ם הדרגה של כל הקודקודים של $G$ זוגית.
+
+ובעברית פשוטה: בגרף לא מכוון וקשיר יש מעגל אוילר בדיוק כשלכל הקודקודים יש דרגה זוגית.
+
+> [!משפט] משפט: מעגל אוילר בגרף מכוון
+> יהי $G$ גרף מכוון וקשיר חזק.
+>
+> $G$ אוילריאני אמ"ם לכל קודקוד $v$ מתקיים $d_{in}(v) = d_{out}(v)$.
+
+ובעברית פשוטה: בגרף מכוון וקשיר חזק יש מעגל אוילר בדיוק כשלכל קודקוד מספר הקשתות שנכנסות אליו שווה למספר הקשתות שיוצאות ממנו.
+
+---
+
+[!שאלה]
+האם הגרף הלא מכוון הבא אוילריאני?
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="202" viewBox="-27 -27 206 202" role="img" aria-label="graph"><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M0,19L0,129"/><path class="edge" d="M13.6,134.7L62.4,87.3"/><path class="edge" d="M62.4,60.7L13.6,13.3"/><path class="edge" d="M89.6,60.7L138.4,13.3"/><path class="edge" d="M152,19L152,129"/><path class="edge" d="M138.4,134.7L89.6,87.3"/></g><g class="sk-node"><circle class="node" cx="0" cy="0" r="17"/><text class="label" x="0" y="0" dy=".35em" text-anchor="middle">a</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">b</text><circle class="node" cx="76" cy="74" r="17"/><text class="label" x="76" y="74" dy=".35em" text-anchor="middle">c</text><circle class="node" cx="152" cy="0" r="17"/><text class="label" x="152" y="0" dy=".35em" text-anchor="middle">d</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">e</text></g><g class="sk-fg"></g></svg></figure>
+
+[!תשובה]
+כן. הגרף קשיר, והדרגות הן 2 ב־$a$, $b$, $d$ ו־$e$, ו־4 ב־$c$. כולן זוגיות, ולכן, לפי המשפט, הגרף אוילריאני. אין צורך למצוא את המעגל כדי לענות, אבל הנה אחד: $(a, b, c, d, e, c, a)$.
+
+---
+
+[!שאלה]
+האם הגרף הלא מכוון הבא אוילריאני? (זה הגרף של קניגסברג [[#16.1 הבעיה|מפרק 16.1]]).
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="202" viewBox="-27 -27 206 202" role="img" aria-label="graph"><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M17.9,67.5Q54.7,54.2 69.1,17.7"/><path class="edge" d="M6.9,56.3Q21.3,19.8 58.1,6.5"/><path class="edge" d="M13.6,87.3L62.4,134.7"/><path class="edge" d="M145.1,56.3Q130.7,19.8 93.9,6.5"/><path class="edge" d="M134.1,67.5Q97.3,54.2 82.9,17.7"/><path class="edge" d="M138.4,87.3L89.6,134.7"/><path class="edge" d="M76,19L76,129"/></g><g class="sk-node"><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">A</text><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">C</text><circle class="node" cx="76" cy="148" r="17"/><text class="label" x="76" y="148" dy=".35em" text-anchor="middle">D</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">B</text></g><g class="sk-fg"></g></svg></figure>
+
+[!תשובה]
+לא. הגרף קשיר, אבל הדרגות הן 3 ב־$A$, 3 ב־$B$, 3 ב־$D$ ו־5 ב־$C$. כולן אי־זוגיות, ומספיק קודקוד אחד כזה כדי שהגרף לא יהיה אוילריאני. זו בדיוק התשובה שאוילר נתן לתושבי קניגסברג בשנת 1735: הטיול הזה בלתי אפשרי.
+
+---
+
+[!שאלה]
+האם הגרף המכוון הבא אוילריאני?
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="202" viewBox="-27 -27 206 202" role="img" aria-label="graph"><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M13.6,13.3L58.1,56.6"/><path class="head" d="M62.4,60.7L54.1,57.7L59.2,52.6Z"/><path class="edge" d="M89.6,60.7L134.1,17.4"/><path class="head" d="M138.4,13.3L135.2,21.4L130.1,16.3Z"/><path class="edge" d="M133,0L25,0"/><path class="head" d="M19,0L27,-3.6L27,3.6Z"/><path class="edge" d="M65.7,89.9Q52,111 62.4,127"/><path class="head" d="M65.7,132.1L58.3,127.3L64.3,123.4Z"/><path class="edge" d="M86.3,132.1Q100,111 89.6,95"/><path class="head" d="M86.3,89.9L93.7,94.7L87.7,98.6Z"/></g><g class="sk-node"><circle class="node" cx="0" cy="0" r="17"/><text class="label" x="0" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="76" cy="74" r="17"/><text class="label" x="76" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="0" r="17"/><text class="label" x="152" y="0" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="76" cy="148" r="17"/><text class="label" x="76" y="148" dy=".35em" text-anchor="middle">4</text></g><g class="sk-fg"></g></svg></figure>
+
+[!תשובה]
+כן. הגרף קשיר חזק, ובכל קודקוד מספר הקשתות הנכנסות שווה למספר היוצאות: ב־1, ב־3 וב־4 יש קשת אחת נכנסת ואחת יוצאת, וב־2 יש שתיים נכנסות ושתיים יוצאות. לכן, לפי המשפט, הגרף אוילריאני. הנה דוגמה מסלול במעגל אוילר: $(1, 2, 4, 2, 3, 1)$.
+
+---
+
+[!שאלה]
+האם הגרף המכוון הבא אוילריאני?
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="202" viewBox="-27 -27 206 202" role="img" aria-label="graph"><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M13.6,60.7L58.1,17.4"/><path class="head" d="M62.4,13.3L59.2,21.4L54.1,16.3Z"/><path class="edge" d="M13.6,87.3L58.1,130.6"/><path class="head" d="M62.4,134.7L54.1,131.7L59.2,126.6Z"/><path class="edge" d="M18.1,79.7Q76,98 128.2,81.5"/><path class="head" d="M133.9,79.7L127.3,85.6L125.2,78.7Z"/><path class="edge" d="M89.6,13.3L134.1,56.6"/><path class="head" d="M138.4,60.7L130.1,57.7L135.2,52.6Z"/><path class="edge" d="M89.6,134.7L134.1,91.4"/><path class="head" d="M138.4,87.3L135.2,95.4L130.1,90.3Z"/><path class="edge" d="M133.9,68.3Q76,50 23.8,66.5"/><path class="head" d="M18.1,68.3L24.7,62.4L26.8,69.3Z"/></g><g class="sk-node"><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="76" cy="148" r="17"/><text class="label" x="76" y="148" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">4</text></g><g class="sk-fg"></g></svg></figure>
+
+[!תשובה]
+לא. הגרף קשיר חזק, אבל $d_{out}(1) = 3$ ו־$d_{in}(1) = 1$. מספיק קודקוד אחד שבו הערכים שונים כדי שהגרף לא יהיה אוילריאני. שימו לב שאם מתעלמים מהכיוונים, כל הדרגות זוגיות (4, 2, 2, 4). אבל בגרף מכוון לא סופרים את כל הקשתות של הקודקוד ביחד, אלא משווים כניסות ליציאות.
+
+> [!אמלק] אמל"ק
+> - **מעגל אוילר:** מעגל שעובר על כל הקשתות של הגרף, כל אחת בדיוק פעם אחת. על קודקודים מותר לעבור כמה פעמים.
+> - **גרף אוילריאני:** גרף שיש בו מעגל אוילר, כלומר גרף שכולו הוא מעגל אוילר.
+> - **המשפט:** 
+> 	- גרף לא מכוון וקשיר הוא אוילריאני אמ"ם כל הדרגות זוגיות. 
+> 	- גרף מכוון וקשיר חזק הוא אוילריאני אמ"ם $d_{in}(v) = d_{out}(v)$ לכל קודקוד.
+
+## 16.3 הכיוון הקל
+
+ראינו שמעגל אוילר יכול לחזור על קודקודים, ובפרק הקודם ראינו את המשפט שאומר מתי הוא קיים. עכשיו נוכיח את המשפט הזה. יש בו אמ"ם, ולכן יש שני כיוונים להוכיח. וכשיש אמ"ם, זה מין כלל כזה שהוא לא תמיד נכון, אבל הוא בדרך כלל נכון: כיוון אחד הוא קל ממש, והכיוון השני מסובך יותר. לא תמיד זה ככה, אבל הרבה פעמים, וגם פה.
+
+הכיוון הקל הוא מימין לשמאל במשפט, כלומר מהגרף לדרגות: אם הגרף אוילריאני, אז הדרגות זוגיות (או $d_{in} = d_{out}$, בגרף מכוון). אם מישהו אומר לי "תקשיבי, הגרף אוילריאני", אני אומרת לו: "תביא, תביא את מעגל אוילר". הוא מביא לי אותו, ואני הולכת על המעגל וסופרת דרגות.
+
+**בגרף מכוון.** בואו נסתכל על מעגל אוילר. הוא מבקר בכל הקשתות, וכל קשת בדיוק פעם אחת, כלומר כל קשת תורמת את התרומה האחת והיחידה שלה לעניין הדרגות. אני מזכירה לכם איך כותבים מעגל: כסדרה של קודקודים, עם סוגריים ופסיקים. למשל (זו דוגמה סתם, היא לא קשורה לשום ציור):
+
+$$
+(1, 2, 3, \ldots, 4, 2, 5, \ldots, 8, 1)
+$$
+
+המעגל מתחיל בקודקוד 1 ונגמר בקודקוד 1, ולכן הוא מעגל. שימו לב שבדרך הוא עובר ב־2 פעמיים. (ואם המעגל ארוך יותר, 2 יכול להופיע בו מיליון פעמים, זה לא משנה.) אם זה מעגל אוילר, יש קשת מ־1 ל־2, יש קשת מ־2 ל־3, יש קשת מ־4 ל־2, וכן הלאה. ובכל פעם שמופיע קודקוד מספר 2 במעגל הזה, יהיה קודקוד לפניו ויהיה קודקוד אחריו. כלומר, על כל כניסה יש יציאה: כניסה מ־1 ויציאה ל־3, כניסה מ־4 ויציאה ל־5. (אותו דבר קורה גם לקודקוד שבקצוות, וזה קצת מבלבל, אבל זה אותו דבר: יש כניסה מ־8 ל־1, ויש יציאה מ־1 ל־2.)
+
+כלומר, אם מסתכלים על הגרף בצורה שלו כמעגל אוילר, על כל כניסה לכל קודקוד יש יציאה ממנו, ולכן $d_{in} = d_{out}$. אבל הקשתות שספרתי במעגל הן בדיוק כל הקשתות של הגרף, כל אחת פעם אחת. ולכן גם בגרף עצמו $d_{in}(v) = d_{out}(v)$ לכל קודקוד. זה הכול, זו ההוכחה.
+
+**בגרף לא מכוון** הרעיון דומה מאוד. כאן אין משמעות ל־$d_{in}$ ול־$d_{out}$, אבל שוב, כל מעבר דרך קודקוד במעגל משתמש בקשת אחת בכניסה ובקשת אחת ביציאה. זה תורם 2, תורם 2, תורם 2, ולכן הדרגה של כולם זוגית. 
+
+הנה ההוכחה באופן קצת יותר פורמלי:
+
+> [!הוכחה] הוכחה, כיוון I (גרף לא מכוון)
+> יהי $G$ גרף לא מכוון קשיר, ונניח שקיים ב־$G$ מעגל אוילר $C$. נראה שכל קודקוד בעל דרגה זוגית.
+>
+> יהי $v$ קודקוד. נסתכל על הצלעות שדרכן הגענו אל $v$ ויצאנו ממנו במעגל $C$.
+>
+> כל מעבר של $C$ דרך $v$ מכסה שתי צלעות שמכילות את $v$: אחת בכניסה ואחת ביציאה.
+>
+> מכיוון ש־$C$ הוא מעגל אוילר, והוא מבקר בכל הצלעות בדיוק פעם אחת, הוא מבקר בפרט בכל הצלעות שמכילות את $v$ בדיוק פעם אחת.
+>
+> לכן לכל צלע שדרכה נכנסנו ל־$v$ אפשר להתאים את הצלע שדרכה יצאנו ממנו, ולכן הדרגה של $v$ זוגית.
+
+> [!הוכחה] הוכחה, כיוון I (גרף מכוון)
+> יהי $G$ גרף מכוון וקשיר חזק, ונניח שקיים ב־$G$ מעגל אוילר $C$. נראה שלכל קודקוד $v$ מתקיים $d_{in}(v) = d_{out}(v)$.
+>
+> יהי $v$ קודקוד. נסתכל על הקשתות שנכנסות אל $v$ ועל הקשתות שיוצאות ממנו במעגל $C$.
+>
+> כל מעבר של $C$ דרך $v$ מכסה שתי קשתות שמכילות את $v$: אחת נכנסת אליו ואחת יוצאת ממנו.
+>
+> (אם $v$ הוא קודקוד ההתחלה של $C$, הקשת הנכנסת של המעבר הזה היא הקשת האחרונה במעגל, והקשת היוצאת היא הראשונה, כי המעגל סגור.)
+>
+> מכיוון ש־$C$ הוא מעגל אוילר, והוא מבקר בכל הקשתות בדיוק פעם אחת, הוא מבקר בפרט בכל קשת שנכנסת ל־$v$ ובכל קשת שיוצאת מ־$v$ בדיוק פעם אחת.
+>
+> לכן כל קשת שנכנסת ל־$v$ היא הקשת הנכנסת של מעבר אחד בדיוק, וכל קשת שיוצאת מ־$v$ היא הקשת היוצאת של מעבר אחד בדיוק.
+>
+> כלומר, גם מספר הקשתות הנכנסות ל־$v$ וגם מספר הקשתות היוצאות מ־$v$ שווים למספר המעברים של $C$ דרך $v$, ולכן $d_{in}(v) = d_{out}(v)$.
+
+הכיוון הקשה, מהדרגות לגרף אוילריאני, מוכח בעזרת אלגוריתם. על זה בפרק הבא.
+
+## 16.4 הפונקציה Find-Circuit
+
+בפרק הקודם הוכחנו את הכיוון הקל של המשפט: אם הגרף אוילריאני, אז כל הדרגות שלו זוגיות. עכשיו נוכיח את הכיוון ההפוך: אם הגרף קשיר וכל הדרגות שלו זוגיות, אז יש בו מעגל אוילר. כלומר, כדי לדעת אם גרף הוא אוילריאני, מספיק לספור דרגות.
+
+הערה לפני שמתחילים: אם ננסה לטפל בו־זמנית גם בגרף מכוון וגם בגרף לא מכוון, זה רק יסבך אותנו. לכן בינתיים נעבוד רק עם גרף לא מכוון. אחרי שנבין את האלגוריתם, נראה בקצרה מה צריך לשנות בו כדי שיתאים גם לגרף מכוון.
+
+את הכיוון הזה אוילר מוכיח בעזרת בנייה. הוא לא מסתפק בטענה שמעגל אוילר קיים, אלא מראה איך מוצאים אותו. אם נותנים לאלגוריתם גרף קשיר שכל הדרגות שלו זוגיות, הוא בונה מעגל שעובר בכל קשת בדיוק פעם אחת.
+
+> [!הגדרה] הוכחה קונסטרוקטיבית
+> **הוכחה קונסטרוקטיבית (Constructive Proof)** היא הוכחה שמראה שמשהו קיים בכך שהיא בונה אותו, למשל בעזרת אלגוריתם שמחזיר אותו כפלט.
+
+ובעברית פשוטה: כדי להוכיח ש"יש כזה", פשוט מראים איך בונים אותו.
+
+> [!הוכחה] הוכחה, כיוון II (גרף לא מכוון): המסגרת
+> יהי $G$ גרף לא מכוון קשיר, ונניח שכל קודקוד בעל דרגה זוגית. נראה אלגוריתם שמוצא מעגל אוילר ב־$G$.
+>
+> **קלט:** גרף לא מכוון וקשיר $G=(V,E)$, שכל הדרגות של הקודקודים שלו זוגיות.
+>
+> **פלט:** מעגל אוילר ב־$G$.
+
+שימו לב מה קורה פה. לאלגוריתם יש מטרה, והמטרה היא לא באמת הפלט שלו, כלומר המעגל שהוא בונה, אלא הוכחת הקיום. ברגע שהאלגוריתם עובד והוכחנו את הנכונות שלו, אם בעתיד תתהו אם גרף אוילריאני, יספיק לכם לספור את הדרגות: אם כולן זוגיות, כן, ואם לא, לא. אבל, על הדרך, אנחנו בקורס אלגוריתמים. אז אני מנצלת את ההזדמנות, ומסתכלת על האלגוריתם גם בהיבט הסיבוכיות, עם טריקים תכנותיים שיהפכו אותו ליעיל. ולכן בואו נשים לרגע בצד את העובדה שהמטרה המקורית שלו היא הוכחה של משפט, ונחשוב עליו באופן נקי, כאלגוריתם שפותר בעיה: נתון גרף קשיר, לא מכוון, שכל הדרגות שלו זוגיות, והאלגוריתם מוציא כפלט איך עוברים מקודקוד לקודקוד לקודקוד, וחוזרים לקודקוד ההתחלה, אחרי שעברנו על כל הקשתות בדיוק פעם אחת.
+
+**הרעיון של האלגוריתם:**
+
+- נניח שיש בידינו מעגל שלא מבקר בכל הקשתות.
+- נבחר קודקוד שמחובר בקשת שעוד לא ביקרנו בה.
+- נמצא מעגל (לא בהכרח פשוט) שמתחיל ונגמר בקודקוד הזה. כשנבנה את המעגל, נקפיד לא לחזור על קשתות שכבר ביקרנו בהן.
+- את כל המעגלים שמצאנו נחבר זה לזה, כך שנקבל מעגל אוילר.
+- את המעגלים נמצא בעזרת פונקציית העזר `Find-Circuit`.
+
+---
+
+אז הרעיון הוא למצוא מעגלים ולחבר אותם. האלגוריתם משתמש שוב ושוב בפונקציה אחת, שקוראים לה `Find-Circuit`. היא מקבלת כפרמטר קודקוד, $v_0$ (שהדרגה שלו זוגית, כמו של כל הקודקודים), ומוצאת מעגל שמתחיל ונגמר בו. המעגל לאו דווקא פשוט, יש מצב שהיא עוברת על קודקודים שוב ושוב, וזה לא מפריע לה.
+
+איך עובדת `Find-Circuit`? זו פונקציה די פשוטה. היא מתחילה מ־$v_0$, ובוחרת סתם, באקראי, קשת שדרכה אפשר ללכת לקודקוד אחר. אחרי שהיא עברה בקשת הזו מ־$v_0$ לקודקוד האחר, נקרא לו $v_1$, היא מסמנת את הקשת כקשת שכבר הלכו בה, ואסור ללכת בה שוב. זהו. מ־$v_1$ אותו דבר: בוחרים שכן כלשהו, לא חשוב מי, נקרא לו $v_2$, הולכים אליו, מסמנים את הקשת, וכן הלאה וכן הלאה.
+
+לפני הפסאודו־קוד, מושג אחד שנצטרך:
+
+> [!הגדרה] דרגה לא מסומנת
+> יהי $G=(V,E)$ גרף לא מכוון, שבו כל קשת מסומנת או לא מסומנת, ויהי $v \in V$. 
+> 
+> **הדרגה הלא מסומנת (Unmarked Degree)** של $v$ היא מספר הקשתות הלא מסומנות ש־$v$ משתתף בהן.
+
+ובעברית פשוטה: זו הדרגה של $v$, אם סופרים רק את הקשתות שעוד לא הלכנו בהן.
+
+> [!אלגוריתם] אלגוריתם Find-Circuit(G, v_0)
+> **קלט:**
+> 1. גרף לא מכוון $G$, שבו כל קשת מסומנת או לא מסומנת, כך שלכל קודקוד, מספר הקשתות הלא מסומנות שעוברות דרכו זוגי.
+> 2. קודקוד $v_0$ שיוצאת ממנו לפחות קשת אחת לא מסומנת.
+>
+> **פלט:** $L$, מעגל (שמיוצג כסדרת קודקודים) בגרף $G$, שמקיים:
+> 1. המעגל עובר רק בקשתות שאינן מסומנות.
+> 2. המעגל מתחיל ומסתיים ב־$v_0$.
+> 3. המעגל עובר בכל קשת לכל היותר פעם אחת.
+>
+> ```
+> FIND-CIRCUIT(Graph G, Vertex v_0)
+> // Find a circuit starting at v_0. Return list of vertices.
+> v <- v_0
+> List L <- (v_0)
+> repeat
+>     // initialize list
+>     u <- a neighbor of v via an unused edge
+>     mark {u, v} used
+>     L.Append(u)
+>     v <- u
+> until v has no unused edge
+> return L
+> ```
+
+שימו לב: הפלט שמתקבל מ־`Find-Circuit` הוא **לא** בהכרח מעגל אוילר! 
+
+בואו נעבור על הפסאודו־קוד. `Find-Circuit` מקבלת את $v_0$, קוראת לו $v$, ומתחילה רשימה מקושרת עם $v_0$. הרשימה המקושרת היא בעצם המעגל. למשל, אם התחלנו בקודקוד 4, הפלט יכול להיות $(4, 7, 9, 8, 4)$. בלולאה, היא בוחרת שכן של $v$, נקרא לו $u$. לא אכפת לי את מי היא בוחרת, העיקר שבקשת מ־$v$ ל־$u$ עוד לא השתמשו (היא unused). היא מסמנת שהלכה בקשת, כדי שאסור יהיה ללכת בה פעם נוספת, ומוסיפה את $u$ לרשימה, שהולכת ומתארכת.
+
+ומתי הלולאה נעצרת? כשהגעתי ל־dead end. הגעתי לקודקוד שכל הקשתות שמחוברות אליו כבר מסומנות כקשתות שביקרתי בהן. אסור לי להמשיך, ועם הקודקוד הזה אני נתקעת.
+
+עכשיו אתם יכולים לתהות: הלולאה אמנם נעצרת כשנתקעים, אבל מי מבטיח לי שנתקעתי דווקא ב־$v_0$? אולי הגעתי לקודקוד אחר שנגמרו לו הקשתות הלא מסומנות, ואז מה שבניתי הוא לא מעגל אלא סתם מסלול שנגמר באמצע? זו בדיוק הטענה שצריך להוכיח: `Find-Circuit` נתקעת **תמיד** ב־$v_0$, ולכן הרשימה שהיא מחזירה היא באמת מעגל. את זה נוכיח [[#16.7 הוכחת הנכונות|בפרק 16.7]]. בינתיים, בואו נראה דוגמת הרצה קצרה.
+
+---
+
+הנה דוגמת הרצה קצרה, שמתחילה מ־$v_0 = 3$:
+
+- **התחלה:** $L = (3)$.
+- **צעד 1:** $L = (3, 1)$.
+- **צעד 2:** $L = (3, 1, 2)$.
+- **צעד 3:** $L = (3, 1, 2, 3)$: חזרה לנקודת ההתחלה, אבל ל־3 עוד יש קשתות לא מסומנות, ולכן הפונקציה לא נעצרת.
+- **המשך:** $L = (3, 1, 2, 3, 4, 2, 5, 3)$. עכשיו כל הקשתות של 3 מסומנות, ובדיוק בו הפונקציה נתקעת.
+
+הפונקציה עברה על 7 קשתות, ונשארו שלוש קשתות לא מסומנות: $\lbrace 4,5 \rbrace$, $\lbrace 4,6 \rbrace$ ו־$\lbrace 5,6 \rbrace$. כלומר, זה מעגל, אבל עוד לא מעגל אוילר. בציור, הקשתות הירוקות הן הקשתות המסומנות:
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="658" height="303" viewBox="-10 -10 658 303" role="img" aria-label="row"><g class="sk-bg"></g><g class="sk-edge"><g transform="translate(17 43.3)"><path class="edge" d="M62.4,13.3L13.6,60.7"/><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g transform="translate(243 43.3)"><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M19,74L133,74"/></g><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g transform="translate(469 43.3)"><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M19,74L133,74"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M0,93L0,129"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M17.1,82.3L134.9,139.7"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M152,93L152,129"/></g><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g></g><g class="sk-node"><g transform="translate(17 43.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g transform="translate(243 43.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g transform="translate(469 43.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g></g><g class="sk-fg"><g transform="translate(17 43.3)"><text class="title" text-anchor="start"><tspan x="-17" y="-35.1" dy=".35em">L = (3)</tspan></text></g><g transform="translate(243 43.3)"><text class="title" text-anchor="start"><tspan x="-17" y="-35.1" dy=".35em">L = (3,1,2,3)</tspan></text></g><g transform="translate(469 43.3)"><text class="title" text-anchor="start"><tspan x="-17" y="-35.1" dy=".35em">L = (3,1,2,3,4,2,5,3)</tspan></text></g></g></svg></figure>
+
+אני אדגיש את זה שוב: המעגל שמתקבל מהפונקציה `Find-Circuit` הוא לא בהכרח מעגל אוילר! הוא יכול להיות, אבל לא בהכרח. ובאמת, כאן, אחרי הרצה אחת של הלולאה, לא קיבלנו מעגל אוילר.
+
+## 16.5 האלגוריתם EULER
+
+האלגוריתם למציאת מעגל אוילר מתחיל מקודקוד, לא חשוב איזה, ומפעיל עליו את `Find-Circuit`. הפונקציה מתחילה מקודקוד ומסיימת באותו קודקוד (את זה עוד נוכיח). ועכשיו יש שתי אפשרויות. האחת, שסיימתי: יצא שעברתי בפוקס על כל הקשתות בגרף, אז זה מסלול אוילר, ושלום על ישראל. אבל כמו שאמרנו, יכול להיות שנקבל מעגל שעבר רק על חלק מהקשתות של הגרף. מה נעשה אז?
+
+שימו לב: הקשתות שלא עברתי בהן לא יכולות להיות רכיב קשירות נפרד, כי אנחנו מניחים הגרף קשיר. כלומר לא ייתכן שהמעגל שיצרתי מנותק מהקשתות שלא עברתי בהן. לפחות חלק מהקשתות שלא עברתי בהן מחוברות לקודקודים שכבר נמצאים על מעגל שנוצר מהריצה הראשונה של `Find-Circuit`. 
+
+אז מה שנעשה, זה שעל המעגל שקיבלנו כפלט קודקוד כזה שעדיין יש לו קשתות לא מסומנות, נקרא לו $x$, ונפעיל ממנו שוב את `Find-Circuit`.
+
+עכשיו מה קורה? `Find-Circuit` הראשונה מצאה מעגל שהתחיל ונגמר ב־$v_1$, ו־`Find-Circuit` השנייה מצאה מעגל שהתחיל ונגמר ב־$x$. זה כמו אוזן כזו, שיוצאת מהמעגל הראשון, ואני מדביקה אותה פנימה. מה הכוונה "מדביקה"? אני מתחילה ללכת על המעגל הראשון, וכשאני מגיעה ל־$x$, אני לא ממשיכה במעגל המקורי, אלא עוברת קודם על כל האוזן, חוזרת ל־$x$, וממשיכה. ואם יש עוד אוזן, שגם בה לא מיציתי את כל הקשתות, אני מתחילה ממנה עוד `Find-Circuit` ומדביקה גם אותה. ויכולות לצאת גם אוזניים מאוזניים. כך אני מכניסה לרשימה, בהדבקה, עוד ועוד מעגלים. מן הסתם התהליך סופי, כי מספר הקשתות סופי, ובסוף כולן מסומנות. אז סיימתי, וקיבלתי את כל הקשתות במעגל אוילר אחד גדול.
+
+בוא נכתוב את האלגוריתם:
+
+> [!אלגוריתם] אלגוריתם EULER(G)
+> **קלט:** $G=(V,E)$, גרף לא מכוון וקשיר, שכל הדרגות של הקודקודים שלו זוגיות.
+>
+> **פלט:** $L$, רשימת קודקודים שמייצגת מעגל אוילר ב־$G$.
+>
+> **הרעיון:** מתחילים ממעגל ריק, ומוסיפים לו, כל עוד אפשר, מעגלים שמורכבים מקשתות לא מסומנות, בעזרת `Find-Circuit`. במהלך הריצה, קודקוד $v \in V$ ייקרא `unmarked` אם קיימת קשת $\lbrace v,u \rbrace$ שאינה מסומנת.
+>
+> ```
+> EULER(Graph G) // Find an Euler circuit.
+> 
+> Choose v_0 ∈ V
+> L <- (v_0)
+> while ∃ v ∈ L unmarked vertex
+>     Choose an unmarked vertex v
+>     L_1 <- FIND-CIRCUIT(G,v)
+>     Replace v by L_1 in L
+> return L
+> ```
+
+## 16.6 דוגמת הרצה
+
+**הרצה של EULER.** נתון הגרף הלא מכוון הבא, עם 6 קודקודים ו־10 צלעות.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="276" viewBox="-27 -27 206 276" role="img" aria-label="graph"><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M62.4,13.3L13.6,60.7"/><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"></g></svg></figure>
+
+הדרגות: 1 ו־6 בדרגה 2, ו־2, 3, 4 ו־5 בדרגה 4. כל הדרגות זוגיות, והגרף קשיר, ולכן מותר להריץ עליו את EULER.
+
+[!שאלה]
+הריצו את EULER על הגרף, החל מקודקוד 1.
+
+[!תשובה]
+**`Find-Circuit` הראשונה, מ־1.** בונים רשימה מקושרת. 1 הולך ל־2 (זה מקרי לגמרי, הוא יכול היה ללכת גם ל־3, אבל זו דוגמת הרצה). אחרי שהלכתי ל־2, אני מסמנת את הצלע $\lbrace 1,2 \rbrace$, כי אסור לי ללכת בה פעם נוספת.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="308" viewBox="-27 -58.2 206 308" role="img" aria-label="(1, 2)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text></g><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2)</tspan></text></g></svg></figure>
+
+(איך קוראים את הציורים? הצלע שהלכתי בה הרגע צבועה חזק, וצלעות שכבר סימנו נשארות בצבע חיוור, בצבע של המעגל שלהן: כחול למעגל הראשון, כתום לשני וירוק לשלישי. צלעות שעוד לא סימנו נשארות שחורות. הקודקוד שאני עומדת בו צבוע, והטבעת המקווקווה מסמנת את הקודקוד שבו המעגל הנוכחי התחיל. מעל כל ציור כתובה הרשימה שנבנתה עד עכשיו.)
+
+ל־2 יש עכשיו את האפשרויות הבאות: הוא יכול ללכת ל־3, ל־4 או ל־5. ל־1 הוא לא יכול ללכת, כי בצלע $\lbrace 1,2 \rbrace$ כבר הלכו. נניח סתם שרירותית שהוא הולך ל־3.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="308" viewBox="-27 -58.2 206 308" role="img" aria-label="(1, 2, 3)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M19,74L133,74"/></g><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text></g><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 3)</tspan></text></g></svg></figure>
+
+3 יכול ללכת ל־4, ל־5 או ל־1. נניח שהוא הולך ל־1.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="308" viewBox="-27 -58.2 206 308" role="img" aria-label="(1, 2, 3, 1)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text></g><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 3, 1)</tspan></text></g></svg></figure>
+
+והנה, נתקענו! מ־1 אין יותר לאן לזוז, כי שתי הצלעות שלו, $\lbrace 1,2 \rbrace$ ו־$\lbrace 1,3 \rbrace$, מסומנות. וזה לא מקרי: כמו שטענתי, ונוכיח בפרק הבא, `Find-Circuit` נתקעת רק בקודקוד שממנו התחילה, ולכן כשנתקענו, סגרנו מעגל. יש לי את המעגל $(1, 2, 3, 1)$, כתוב כרשימה מקושרת.
+
+---
+
+סיימנו הרצה אחת של `Find-Circuit`. עכשיו **מחפשים קודקוד עם צלעות לא מסומנות.** נעבור על המעגל שהרגע קיבלנו, ונבדוק מאיזה קודקוד עדיין יוצאות צלעות לא מסומנות. אני מתחילה ב־1: כל הצלעות שלו מסומנות, ממנו לא תצמח עוד אוזן. ממשיכה ל־2: בהתחלה היו לו 4 צלעות, בשתיים השתמשתי, ונותרו לו שתיים לא מסומנות, $\lbrace 2,4 \rbrace$ ו־$\lbrace 2,5 \rbrace$.
+
+אז מריצים `Find-Circuit` בפעם השנייה, מ־2. 2 יכול ללכת ל־4 או ל־5 (לא ל־3 ולא ל־1, כי בצלעות האלה כבר צעדנו). נניח שהוא הולך ל־4, ומסמנים.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="211" height="303" viewBox="-32 -53.2 211 303" role="img" aria-label="(2, 4)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><g class="kx" style="--accent:#fc7100"><path class="edge bold col" d="M0,93L0,129"/></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><g class="kx" style="--accent:#fc7100"><circle class="node filled" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text></g><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#fc7100"><circle class="group" cx="0" cy="74" r="22"/></g><text class="title" text-anchor="start"><tspan x="-22" y="-35.1" dy=".35em">(2, 4)</tspan></text></g></svg></figure>
+
+מ־4 יש לי ברירה: אני יכולה ללכת ל־3, ל־5 או ל־6. נניח שאני הולכת ל־3.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="211" height="303" viewBox="-32 -53.2 211 303" role="img" aria-label="(2, 4, 3)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><g class="kx" style="--accent:#fc7100"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><g class="kx" style="--accent:#fc7100"><circle class="node filled" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text></g><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#fc7100"><circle class="group" cx="0" cy="74" r="22"/></g><text class="title" text-anchor="start"><tspan x="-22" y="-35.1" dy=".35em">(2, 4, 3)</tspan></text></g></svg></figure>
+
+3 מסתכל מסביב: בצלעות $\lbrace 1,3 \rbrace$ ו־$\lbrace 2,3 \rbrace$ כבר הלכתי, ובצלע $\lbrace 3,4 \rbrace$ הרגע הלכתי, ואין לו ברירה אלא ללכת ל־5.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="211" height="303" viewBox="-32 -53.2 211 303" role="img" aria-label="(2, 4, 3, 5)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#fc7100"><path class="edge bold col" d="M152,93L152,129"/></g><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><g class="kx" style="--accent:#fc7100"><circle class="node filled" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text></g><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#fc7100"><circle class="group" cx="0" cy="74" r="22"/></g><text class="title" text-anchor="start"><tspan x="-22" y="-35.1" dy=".35em">(2, 4, 3, 5)</tspan></text></g></svg></figure>
+
+5 יכול ללכת ל־4, ל־6 או ל־2. נניח שהוא הולך ל־2, ושוב, נתקעתי: כל הצלעות של 2 מסומנות. המעגל השני הוא $(2, 4, 3, 5, 2)$.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="211" height="303" viewBox="-32 -53.2 211 303" role="img" aria-label="(2, 4, 3, 5, 2)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><g class="kx" style="--accent:#fc7100"><path class="edge bold col" d="M17.1,82.3L134.9,139.7"/></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M152,93L152,129"/></g></g><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><g class="kx" style="--accent:#fc7100"><circle class="node filled" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text></g><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#fc7100"><circle class="group" cx="0" cy="74" r="22"/></g><text class="title" text-anchor="start"><tspan x="-22" y="-35.1" dy=".35em">(2, 4, 3, 5, 2)</tspan></text></g></svg></figure>
+
+---
+
+לפני שמחפשים את האוזן הבאה, קודם **מדביקים** את האוזן שמצאנו, כמו שתיארתי בפרק הקודם. המעגל החדש מתחיל ונגמר ב־2, ולכן הוא מחליף את ה־2 במעגל הראשון: אני הולכת לפי $(1, 2, 3, 1)$, ובמקום ה־2 אני עושה קודם את כל הסיבוב החדש, מ־2 ועד שאני חוזרת ל־2, ורק אחר כך ממשיכה ל־3 ול־1:
+
+$$
+(1, {\color{#e67e22}2, 4, 3, 5, 2}, 3, 1)
+$$
+
+---
+
+ממשיכים לחפש. 2 כבר גמור. ב־4 יש עוד צלעות לא מסומנות, $\lbrace 4,5 \rbrace$ ו־$\lbrace 4,6 \rbrace$. מצוין.
+
+נפעיל את `Find-Circuit` בפעם השלישית, מ־4. 4 לא יכול ללכת ל־3 או ל־2, כי אלה צלעות מסומנות. הוא יכול ללכת ל־5 או ל־6. נניח שהוא הולך ל־6.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="211" height="303" viewBox="-32 -53.2 211 303" role="img" aria-label="(4, 6)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M17.1,82.3L134.9,139.7"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M152,93L152,129"/></g></g><path class="edge" d="M19,148L133,148"/><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><g class="kx" style="--accent:#00c65a"><circle class="node filled" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g></g><g class="sk-fg"><g class="kx" style="--accent:#00c65a"><circle class="group" cx="0" cy="148" r="22"/></g><text class="title" text-anchor="start"><tspan x="-22" y="-35.1" dy=".35em">(4, 6)</tspan></text></g></svg></figure>
+
+ל־6 נותרה רק הצלע ל־5, אז הוא הולך ל־5.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="211" height="303" viewBox="-32 -53.2 211 303" role="img" aria-label="(4, 6, 5)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M17.1,82.3L134.9,139.7"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M152,93L152,129"/></g></g><path class="edge" d="M19,148L133,148"/><g class="kx" style="--accent:#00c65a66"><g style="--accent:#00c65a;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><g class="kx" style="--accent:#00c65a"><circle class="node filled" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text></g><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#00c65a"><circle class="group" cx="0" cy="148" r="22"/></g><text class="title" text-anchor="start"><tspan x="-22" y="-35.1" dy=".35em">(4, 6, 5)</tspan></text></g></svg></figure>
+
+5 מסתכל: הכול מסומן, ונותרה רק הצלע $\lbrace 5,4 \rbrace$. חזרתי ל־4, נתקעתי, וכמובן נתקעתי דווקא ב־4. המעגל השלישי הוא $(4, 6, 5, 4)$.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="211" height="303" viewBox="-32 -53.2 211 303" role="img" aria-label="(4, 6, 5, 4)"><g class="sk-bg"></g><g class="sk-edge"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M17.1,82.3L134.9,139.7"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#fc710066"><g style="--accent:#fc7100;opacity:0.4"><path class="edge bold col" d="M152,93L152,129"/></g></g><g class="kx" style="--accent:#00c65a"><path class="edge bold col" d="M19,148L133,148"/></g><g class="kx" style="--accent:#00c65a66"><g style="--accent:#00c65a;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#00c65a66"><g style="--accent:#00c65a;opacity:0.4"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><g class="kx" style="--accent:#00c65a"><circle class="node filled" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text></g><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"><g class="kx" style="--accent:#00c65a"><circle class="group" cx="0" cy="148" r="22"/></g><text class="title" text-anchor="start"><tspan x="-22" y="-35.1" dy=".35em">(4, 6, 5, 4)</tspan></text></g></svg></figure>
+
+---
+
+גם את המעגל הזה מדביקים. הוא מתחיל ונגמר ב־4, ולכן הוא מחליף את ה־4 ברשימה $L$: כשאני מגיעה ל־4, אני עושה קודם את הסיבוב 6, 5, 4, ורק אז ממשיכה ל־3:
+
+$$
+(1, 2, {\color{#27ae60}4, 6, 5, 4}, 3, 5, 2, 3, 1)
+$$
+
+---
+
+**סיום.** האלגוריתם ימשיך ויבדוק את שאר הקודקודים ברשימה, יראה שלכולם כל הצלעות מסומנות, ויבין שסיים. הסיכום של ההרצה:
+
+| שלב | `Find-Circuit` מ־ | המעגל שנמצא   | הרשימה $L$ אחרי ההדבקה                     |
+| --- | ----------------- | ------------- | ------------------------------------------ |
+| 1   | 1                 | $(1,2,3,1)$   | $(1,2,3,1)$                                |
+| 2   | 2                 | $(2,4,3,5,2)$ | $(1,{\color{#e67e22}2,4,3,5,2},3,1)$       |
+| 3   | 4                 | $(4,6,5,4)$   | $(1,2,{\color{#27ae60}4,6,5,4},3,5,2,3,1)$ |
+
+מה שקיבלתי בסופו של דבר הוא מעגל אוילר: מתחיל ב־1, עובר ל־2, ל־4, ל־6, ל־5, ל־4, ל־3, ל־5, ל־2, ל־3 וחוזר ל־1. עברתי על כל 10 הצלעות, כל אחת בדיוק פעם אחת, וסיימתי בקודקוד שממנו התחלתי.
+
+[!שאלה]
+תארו הרצה אלטרנטיבית שמתחילה מקודקוד 1.
+
+[!תשובה]
+בואו נתאר הרצה נחמדה שבה `Find-Circuit` הראשונה תמצא את מעגל אוילר בשלמותו.
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="658" height="308" viewBox="-10 -10 658 308" role="img" aria-label="row"><g class="sk-bg"></g><g class="sk-edge"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g transform="translate(243 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M0,93L0,129"/></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g transform="translate(469 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g><path class="edge" d="M138.4,161.3L89.6,208.7"/></g></g><g class="sk-node"><g transform="translate(17 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text></g><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g transform="translate(243 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text></g><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g transform="translate(469 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g></g></g><g class="sk-fg"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2)</tspan></text></g><g transform="translate(243 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4)</tspan></text></g><g transform="translate(469 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4, 6)</tspan></text></g></g></svg></figure>
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="658" height="308" viewBox="-10 -10 658 308" role="img" aria-label="row"><g class="sk-bg"></g><g class="sk-edge"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g><g transform="translate(243 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M19,148L133,148"/></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g></g><g transform="translate(469 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g><path class="edge" d="M152,93L152,129"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,148L133,148"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g></g></g><g class="sk-node"><g transform="translate(17 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text></g><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g transform="translate(243 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text></g><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g transform="translate(469 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text></g><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g></g><g class="sk-fg"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4, 6, 5)</tspan></text></g><g transform="translate(243 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4, 6, 5, 4)</tspan></text></g><g transform="translate(469 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4, 6, 5, 4, 3)</tspan></text></g></g></svg></figure>
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="732" height="308" viewBox="-10 -10 732 308" role="img" aria-label="row"><g class="sk-bg"></g><g class="sk-edge"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><path class="edge" d="M17.1,82.3L134.9,139.7"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M152,93L152,129"/></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,148L133,148"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g></g><g transform="translate(244.2 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M17.1,82.3L134.9,139.7"/></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M152,93L152,129"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,148L133,148"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g></g><g transform="translate(494.8 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><path class="edge" d="M89.6,13.3L138.4,60.7"/><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M19,74L133,74"/></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M17.1,82.3L134.9,139.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M152,93L152,129"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,148L133,148"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g></g></g><g class="sk-node"><g transform="translate(17 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text></g><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g transform="translate(244.2 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text></g><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g transform="translate(494.8 48.3)"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text></g><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g></g><g class="sk-fg"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4, 6, 5, 4, 3, 5)</tspan></text></g><g transform="translate(244.2 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4, 6, 5, 4, 3, 5, 2)</tspan></text></g><g transform="translate(494.8 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4, 6, 5, 4, 3, 5, 2, 3)</tspan></text></g></g></svg></figure>
+
+<figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="278" height="308" viewBox="-10 -10 278 308" role="img" aria-label="row"><g class="sk-bg"></g><g class="sk-edge"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M62.4,13.3L13.6,60.7"/></g></g><g class="kx" style="--accent:#3280ff"><path class="edge bold col" d="M89.6,13.3L138.4,60.7"/></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,74L133,74"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M0,93L0,129"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M17.1,82.3L134.9,139.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M134.9,82.3L17.1,139.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M152,93L152,129"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M19,148L133,148"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M13.6,161.3L62.4,208.7"/></g></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><path class="edge bold col" d="M138.4,161.3L89.6,208.7"/></g></g></g></g><g class="sk-node"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="node filled" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text></g><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g></g><g class="sk-fg"><g transform="translate(17 48.3)"><g class="kx" style="--accent:#3280ff"><circle class="group" cx="76" cy="0" r="22"/></g><text class="title" text-anchor="start"><tspan x="-17" y="-40.1" dy=".35em">(1, 2, 4, 6, 5, 4, 3, 5, 2, 3, 1)</tspan></text></g></g></svg></figure>
+
+הרשימה שמקבלים:
+
+$$
+(1, 2, 4, 6, 5, 4, 3, 5, 2, 3, 1)
+$$
+
+זו רשימה שעוברת על כל 10 הצלעות, כל אחת בדיוק פעם אחת, כלומר מעגל אוילר שיצא בקריאה אחת ל־`Find-Circuit`. ב־1 אני נתקעת (שתי הצלעות שלו מסומנות), ובאף קודקוד ברשימה לא נשארה צלע לא מסומנת. אז אין שום אוזן להדביק, ו־EULER מחזיר את הרשימה כמו שהיא. (זה אותו מעגל בדיוק שיצא לנו בהרצה הקודמת, רק שהפעם הוא הגיע בבת אחת ולא בשלושה חלקים. וכמובן שיכול להיות גם סדר שונה לחלוטין, שגם הוא יצא בהרצה אחת.)
+
+## 16.7 הוכחת הנכונות
+
+בפרק הקודם הרצנו את EULER, ובדרך הסתמכנו על מה שטענו [[#16.4 הפונקציה Find-Circuit|בפרק 16.4]]: `Find-Circuit` תמיד נתקעת ב־$v_0$. לפני ההוכחה הפורמלית, אני רוצה להראות לכם אותה בצורה אינטואיטיבית. היא באמת הוכחה מאוד ברורה, לדעתי.
+
+ברגע שאתם לוקחים את $v_0$ ויוצאים ממנו לקודקוד אחר, $v_0$ הופך באותו רגע לקודקוד מדרגה אי־זוגית (אם סופרים רק את הקשתות הלא מסומנות). בהתחלה כל הדרגות זוגיות. הלכתי בקשת מ־$v_0$ ל־$v_1$, אז $v_0$ הפך לאי־זוגי. ל־$v_1$ נכנסתי הרגע, אבל בטוח יש לו קשת לצאת בה, כי גם $v_1$ היה מדרגה זוגית. אז נכנסתי ויכולתי לצאת. וכך בכל קודקוד: נכנסתי, יכולתי לצאת. נכנסתי, יכולתי לצאת. כשאני נכנסת לקודקוד, קשת אחת שלו מסומנת והוא הופך לרגע לאי־זוגי, אבל הוא היה זוגי מראש, אז יש לו עוד קשת. מי הוא היחיד בגרף שהדרגה שלו נשארת אי־זוגית? רק $v_0$, כי ממנו יצאתי ועוד לא נכנסתי. ולכן כשאחזור ל־$v_0$, יכול להיות שאכנס ולא אוכל יותר לצאת, כי כל הקשתות שלו מסומנות. בכל קודקוד אחר אני לא יכולה להיתקע.
+
+> [!פלשבק] פלשבק
+> [[#16.4 הפונקציה Find-Circuit|הדרגה הלא מסומנת]] של קודקוד היא מספר הקשתות הלא מסומנות שהוא משתתף בהן.
+
+> [!טענה] טענה: Find-Circuit מחזיר מעגל של קשתות לא מסומנות
+> יהי $G=(V,E)$ גרף לא מכוון, ונניח שהדרגה הלא מסומנת של כל קודקוד זוגית. יהי $v_0 \in V$.
+>
+> אם הדרגה הלא מסומנת של $v_0$ חיובית, אז `Find-Circuit(v_0)` תחזיר מעגל שמורכב מקשתות לא מסומנות, שמתחיל ומסתיים ב־$v_0$.
+
+ובעברית פשוטה: אם כל הדרגות הלא מסומנות זוגיות, ומ־$v_0$ יש לאן לצאת, `Find-Circuit` תמיד תסגור מעגל בחזרה ב־$v_0$.
+
+> [!הוכחה] הוכחה
+> 1. **התהליך מסתיים:** מספר הצלעות בגרף סופי, ובכל צלע מבקרים לכל היותר פעם אחת.
+> 2. **התהליך מסתיים בקודקוד $v_0$:** נניח בשלילה שהתהליך מסתיים בקודקוד $x$ שאינו $v_0$. מכיוון שהתחלנו מקודקוד שאינו מבודד, נתקדם במסלול שאורכו לפחות 1. כל מעבר של המסלול ב־$x$ (כניסה ויציאה) סימן 2 צלעות שמכילות את $x$, חוץ מהצעד האחרון, שסימן רק כניסה. אם אי־אפשר להתקדם מ־$x$, משמע שהדרגה הלא מסומנת של $x$ (לפני ההרצה) הייתה אי־זוגית, בסתירה להנחה.
+
+אז `Find-Circuit` תמיד מחזירה מעגל. אבל מעגל אחד לא תמיד מספיק, ולכן צריך להוכיח גם את הנכונות של EULER כולו.
+
+---
+
+את המשפט כבר הוכחתי, בעצם, בצורה אינטואיטיבית, אז עכשיו בואו נראה אותו בצורה פורמלית יותר.
+
+> [!משפט] משפט: נכונות EULER
+> יהי $G$ גרף לא מכוון.
+>
+> אם $G$ קשיר וכל הדרגות שלו זוגיות, האלגוריתם EULER מוצא מעגל אוילר.
+
+ובעברית פשוטה: על כל קלט חוקי, EULER מחזיר מעגל שעובר על כל הקשתות, כל אחת פעם אחת. וזה בדיוק מה שהיה חסר לנו: הכיוון הקשה של המשפט [[#16.2 המשפט|מפרק 16.2]].
+
+> [!הוכחה] הוכחה
+> **א. כל קריאה ל־`Find-Circuit` מצליחה.** צריך להראות שאחרי כל הפעלה של `Find-Circuit`:
+> 1. הדרגה הלא מסומנת של כל קודקוד זוגית.
+> 2. לקודקוד ההתחלה של כל הפעלה יש דרגה לא מסומנת חיובית (וזוגית).
+>
+> החלק הראשון נובע מכך שכל הפעלה של `Find-Circuit` מקטינה את הדרגה הלא מסומנת של כל קודקוד במספר זוגי. החלק השני נובע מהאופן שבו בוחרים את קודקוד ההתחלה: קודקוד לא מסומן.
+>
+> **ב. האלגוריתם מסתיים.** מספר הצלעות סופי, ובכל שלב שבו מסמנים מעגל נוסף, מסמנים לפחות קשת אחת.
+>
+> **ג. $L$ תמיד מהווה מעגל.** ראשית, $L$ תמיד מתחילה ומסתיימת בקודקוד ההתחלה. שנית, כשאנחנו מחליפים קודקוד $v$ ב־$L$ במעגל, התוצאה נשארת מעגל, ובפרט כל זוג קודקודים עוקבים ב־$L$ מחוברים בקשת. זה נובע מכך שלפני ההדבקה כל זוג קודקודים עוקבים חוברו בקשת, ובתוך המעגל שהודבק כל זוג קודקודים עוקבים חוברו בקשת.
+>
+> **ד. המעגל מכיל את כל הצלעות.** נשים לב שבסיום הלולאה, לכל קודקוד שנמצא ב־$L$ כל הצלעות מסומנות, אחרת הלולאה לא הייתה נעצרת. כעת נניח בשלילה שקיימת צלע $\lbrace u,v \rbrace$ שלא ביקרנו בה. אז $u$ ו־$v$ לא נמצאים ברשימה $L$ (אחרת הצלע הזו הייתה מסומנת). מצד שני, הגרף קשיר, ולכן יש מסלול מ־$v_0$ ל־$u$. לאורך המסלול, אם קודקוד נמצא ב־$L$, אז גם הצלע שלו לקודקוד הבא במסלול מסומנת, כלומר מופיעה במעגל, ולכן הקודקוד הבא נמצא ב־$L$ גם הוא. מכיוון ש־$v_0 \in L$, מגיעים כך צעד אחר צעד עד $u$, ומקבלים $u \in L$. סתירה.
+>
+> **ה. המעגל לא עובר על קשת יותר מפעם אחת.** הקשתות במעגל התקבלו כפלט מהפרוצדורה `Find-Circuit`, שלא עוברת על קשת יותר מפעם אחת.
+
+עד עכשיו דיברנו על גרף לא מכוון. ומה עם גרף מכוון? על זה נדבר [[#16.11 גרף מכוון|בסוף החלק]].
+
+> [!אמלק] אמל"ק
+> - **הוכחה קונסטרוקטיבית:** את הכיוון הקשה של המשפט מוכיחים בעזרת אלגוריתם שבונה את מעגל אוילר. 
+> - **`Find-Circuit`:** מתחילה מ־$v_0$, הולכת בכל פעם בקשת לא מסומנת ומסמנת אותה, עד שהיא נתקעת. אם כל הדרגות הלא מסומנות זוגיות, היא נתקעת רק ב־$v_0$, כי רק בו "יצאנו בלי להיכנס".
+> - **EULER:** מוצא מעגל, ואם נשארו קשתות, מוצא על המעגל קודקוד עם קשת לא מסומנת (הקשירות מבטיחה שיש כזה), מפעיל ממנו `Find-Circuit` ומדביק את ה"אוזן" במקומו.
+> - **הבחירות שרירותיות:** בחירות שונות נותנות מעגלי אוילר שונים, אבל בסיום הריצה תמיד מעגל אוילר.
+
+## 16.8 מבני הנתונים
+
+בפרקים הקודמים ראינו את האלגוריתם והוכחנו שהוא נכון, ועד עכשיו לא נכנסתי לסוגיה אם הוא יעיל או לא. למשל, `Find-Circuit` לא חוזרת על קשת פעמיים. איך היא עושה את זה? את זה השארתי למתכנת. ועכשיו אני המתכנת: אני אראה לכם איך עושים את זה, מזווית הראייה של מתכנת שרוצה לכתוב אלגוריתם יעיל. יש פה כמה אלמנטים תכנותיים שאתם צריכים להכיר.
+
+אני אראה את זה על גרף **לא** מכוון, ואז תראו [[#16.11 גרף מכוון|בפרק 16.11]] שבגרף מכוון זה הרבה יותר קל.
 
 נתחיל ממבנה הנתונים. יש לי גרף לא מכוון **ברשימות** שכנויות, כלומר מערך של קודקודים, ולכל קודקוד רשימה מקושרת של השכנים שלו. לכל איבר ברשימה המקושרת אנחנו מוסיפים עוד שדות:
 
@@ -29,7 +480,7 @@ topic: 5
 
 4. **מצביע על המעגל.** נקרא לו `current`. הוא מטייל על הרשימה, ובכל קודקוד שואל: "את הקודקוד הזה כבר מיציתי?". אם כן, הוא מתקדם. אם לא, מפעילים מהקודקוד הזה עוד `Find-Circuit`, ומדביקים את המעגל שנמצא לרשימה, אחרי הקודקוד ש־`current` מצביע עליו.
 
-## 18.2 דוגמת הרצה עם המצביעים
+## 16.9 הרצה בזיכרון
 
 אבל רגע לפני שנריץ, שתי הערות על התרשימים שאתם הולכים לראות.
 
@@ -58,7 +509,7 @@ ___
 <figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="206" height="276" viewBox="-27 -27 206 276" role="img" aria-label="graph"><g class="sk-bg"></g><g class="sk-edge"><path class="edge" d="M62.4,13.3L13.6,60.7"/><path class="edge" d="M89.6,13.3L138.4,60.7"/><path class="edge" d="M19,74L133,74"/><path class="edge" d="M0,93L0,129"/><path class="edge" d="M17.1,82.3L134.9,139.7"/><path class="edge" d="M134.9,82.3L17.1,139.7"/><path class="edge" d="M152,93L152,129"/><path class="edge" d="M19,148L133,148"/><path class="edge" d="M13.6,161.3L62.4,208.7"/><path class="edge" d="M138.4,161.3L89.6,208.7"/></g><g class="sk-node"><circle class="node" cx="76" cy="0" r="17"/><text class="label" x="76" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="0" cy="74" r="17"/><text class="label" x="0" y="74" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="152" cy="74" r="17"/><text class="label" x="152" y="74" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="0" cy="148" r="17"/><text class="label" x="0" y="148" dy=".35em" text-anchor="middle">4</text><circle class="node" cx="152" cy="148" r="17"/><text class="label" x="152" y="148" dy=".35em" text-anchor="middle">5</text><circle class="node" cx="76" cy="222" r="17"/><text class="label" x="76" y="222" dy=".35em" text-anchor="middle">6</text></g><g class="sk-fg"></g></svg></figure>
 
 [!תשובה]
-אם הגרף הזה נראה לכם מוכר, אז כן, זה אותו גרף [[euler-circuit/17-finding-an-euler-circuit#17.5 דוגמת הרצה|מפרק 17.5]]. הריצה שנעשה עכשיו תהיה זהה לריצה שעשינו אז, רק הפעם נפרט גם איך הדברים נראים בזיכרון יחד עם כל המצביעים.  
+אם הגרף הזה נראה לכם מוכר, אז כן, זה אותו גרף [[#16.6 דוגמת הרצה|מפרק 16.6]]. הריצה שנעשה עכשיו תהיה זהה לריצה שעשינו אז, רק הפעם נפרט גם איך הדברים נראים בזיכרון יחד עם כל המצביעים.  
 
 עוד לא הלכנו באף קשת, ולכן כל הדגלים X, ולא מצויר עדיין אף חץ בין התאומות. המצביעים ההדדיים עצמם כבר קיימים, כמו שכתבתי קודם. הם חוברו בשלב הבנייה המקדימה, לפני שהאלגוריתם התחיל לרוץ. מכאן והלאה הם לא ישתנו אף פעם, ובמהלך הריצה זזים רק הדגלים והמצביעים `pos` ו־`current`. כל מצביע `pos` מצביע על תחילת רשימת השכנים של הקודקוד שלו, ו־`v` מצביע על 1, שממנו מתחילה `Find-Circuit` הראשונה. הרשימה $L$ מכילה בינתיים רק את 1.
 
@@ -86,7 +537,7 @@ ___
 
 ___
 
-חזרנו ל־1, ועכשיו צריך לבדוק אם נשארה לו קשת לא מסומנת. `pos` של 1 מצביע על $(1,2)$, שמסומנת, אז הוא מתקדם ל־$(1,3)$. גם היא מסומנת (התאומה שלה סימנה אותה בצעד הקודם), אז הוא מתקדם שוב, אל ה־null שבסוף הרשימה. אין לאן ללכת: נתקענו ב־1, בדיוק כמו שהוכחנו [[euler-circuit/17-finding-an-euler-circuit#17.3 איפה Find-Circuit נתקעת?|בפרק 17.3]]. סיימתי את `Find-Circuit` הראשונה, ויצרתי את המעגל ההתחלתי $(1,2,3,1)$, שהוא המשולש העליון.
+חזרנו ל־1, ועכשיו צריך לבדוק אם נשארה לו קשת לא מסומנת. `pos` של 1 מצביע על $(1,2)$, שמסומנת, אז הוא מתקדם ל־$(1,3)$. גם היא מסומנת (התאומה שלה סימנה אותה בצעד הקודם), אז הוא מתקדם שוב, אל ה־null שבסוף הרשימה. אין לאן ללכת: נתקענו ב־1, בדיוק כמו שהוכחנו [[#16.7 הוכחת הנכונות|בפרק 16.7]]. סיימתי את `Find-Circuit` הראשונה, ויצרתי את המעגל ההתחלתי $(1,2,3,1)$, שהוא המשולש העליון.
 
 <figure class="sketcode"><svg xmlns="http://www.w3.org/2000/svg" class="sk" width="891" height="573" viewBox="-10 -10 891 573" role="img" aria-label="column"><g class="sk-under"><g transform="translate(43.2 19)"><g class="kx" style="--accent:#00c65a"><rect class="cellfill" x="144" y="23" width="36" height="26"/></g><g class="kx" style="--accent:#00c65a"><rect class="cellfill" x="324" y="23" width="36" height="26"/></g><g class="kx" style="--accent:#00c65a"><rect class="cellfill" x="144" y="95" width="36" height="26"/></g><g class="kx" style="--accent:#00c65a"><rect class="cellfill" x="324" y="95" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="521.6" y="95" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="701.6" y="95" width="36" height="26"/></g><g class="kx" style="--accent:#00c65a"><rect class="cellfill" x="144" y="167" width="36" height="26"/></g><g class="kx" style="--accent:#00c65a"><rect class="cellfill" x="324" y="167" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="521.6" y="167" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="701.6" y="167" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="144" y="239" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="324" y="239" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="521.6" y="239" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="701.6" y="239" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="144" y="311" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="324" y="311" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="521.6" y="311" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="701.6" y="311" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="144" y="383" width="36" height="26"/></g><g class="kx" style="--accent:#fb2c36"><rect class="cellfill" x="324" y="383" width="36" height="26"/></g></g></g><g class="sk-bg"><g transform="translate(43.2 19)"><rect class="seg" x="108" y="23" width="144" height="26" rx="5"/><path class="grid" d="M144,23v26M180,23v26M216,23v26"/><rect class="seg" x="288" y="23" width="161.6" height="26" rx="5"/><path class="grid" d="M324,23v26M360,23v26M396,23v26"/><rect class="seg" x="108" y="95" width="144" height="26" rx="5"/><path class="grid" d="M144,95v26M180,95v26M216,95v26"/><rect class="seg" x="288" y="95" width="161.6" height="26" rx="5"/><path class="grid" d="M324,95v26M360,95v26M396,95v26"/><rect class="seg" x="485.6" y="95" width="144" height="26" rx="5"/><path class="grid" d="M521.6,95v26M557.6,95v26M593.6,95v26"/><rect class="seg" x="665.6" y="95" width="161.6" height="26" rx="5"/><path class="grid" d="M701.6,95v26M737.6,95v26M773.6,95v26"/><rect class="seg" x="108" y="167" width="144" height="26" rx="5"/><path class="grid" d="M144,167v26M180,167v26M216,167v26"/><rect class="seg" x="288" y="167" width="161.6" height="26" rx="5"/><path class="grid" d="M324,167v26M360,167v26M396,167v26"/><rect class="seg" x="485.6" y="167" width="144" height="26" rx="5"/><path class="grid" d="M521.6,167v26M557.6,167v26M593.6,167v26"/><rect class="seg" x="665.6" y="167" width="161.6" height="26" rx="5"/><path class="grid" d="M701.6,167v26M737.6,167v26M773.6,167v26"/><rect class="seg" x="108" y="239" width="144" height="26" rx="5"/><path class="grid" d="M144,239v26M180,239v26M216,239v26"/><rect class="seg" x="288" y="239" width="161.6" height="26" rx="5"/><path class="grid" d="M324,239v26M360,239v26M396,239v26"/><rect class="seg" x="485.6" y="239" width="144" height="26" rx="5"/><path class="grid" d="M521.6,239v26M557.6,239v26M593.6,239v26"/><rect class="seg" x="665.6" y="239" width="161.6" height="26" rx="5"/><path class="grid" d="M701.6,239v26M737.6,239v26M773.6,239v26"/><rect class="seg" x="108" y="311" width="144" height="26" rx="5"/><path class="grid" d="M144,311v26M180,311v26M216,311v26"/><rect class="seg" x="288" y="311" width="161.6" height="26" rx="5"/><path class="grid" d="M324,311v26M360,311v26M396,311v26"/><rect class="seg" x="485.6" y="311" width="144" height="26" rx="5"/><path class="grid" d="M521.6,311v26M557.6,311v26M593.6,311v26"/><rect class="seg" x="665.6" y="311" width="161.6" height="26" rx="5"/><path class="grid" d="M701.6,311v26M737.6,311v26M773.6,311v26"/><rect class="seg" x="108" y="383" width="144" height="26" rx="5"/><path class="grid" d="M144,383v26M180,383v26M216,383v26"/><rect class="seg" x="288" y="383" width="161.6" height="26" rx="5"/><path class="grid" d="M324,383v26M360,383v26M396,383v26"/><path class="grid" d="M0,0h36v72h-36zM36,0h36v72h-36zM0,72h36v72h-36zM36,72h36v72h-36zM0,144h36v72h-36zM36,144h36v72h-36zM0,216h36v72h-36zM36,216h36v72h-36zM0,288h36v72h-36zM36,288h36v72h-36zM0,360h36v72h-36zM36,360h36v72h-36z"/><rect class="frame" x="0" y="0" width="72" height="432" rx="5"/></g></g><g class="sk-edge"><g transform="translate(43.2 19)"><path class="edge" d="M54,36L100,36"/><path class="head" d="M106,36L98,39.6L98,32.4Z"/><circle class="pdot" cx="54" cy="36" r="3.2"/><path class="edge" d="M234,36L280,36"/><path class="head" d="M286,36L278,39.6L278,32.4Z"/><circle class="pdot" cx="234" cy="36" r="3.2"/><path class="edge" d="M54,108L100,108"/><path class="head" d="M106,108L98,111.6L98,104.4Z"/><circle class="pdot" cx="54" cy="108" r="3.2"/><path class="edge" d="M234,108L280,108"/><path class="head" d="M286,108L278,111.6L278,104.4Z"/><circle class="pdot" cx="234" cy="108" r="3.2"/><path class="edge" d="M422.8,108L477.6,108"/><path class="head" d="M483.6,108L475.6,111.6L475.6,104.4Z"/><circle class="pdot" cx="422.8" cy="108" r="3.2"/><path class="edge" d="M611.6,108L657.6,108"/><path class="head" d="M663.6,108L655.6,111.6L655.6,104.4Z"/><circle class="pdot" cx="611.6" cy="108" r="3.2"/><path class="edge" d="M54,180L100,180"/><path class="head" d="M106,180L98,183.6L98,176.4Z"/><circle class="pdot" cx="54" cy="180" r="3.2"/><path class="edge" d="M234,180L280,180"/><path class="head" d="M286,180L278,183.6L278,176.4Z"/><circle class="pdot" cx="234" cy="180" r="3.2"/><path class="edge" d="M422.8,180L477.6,180"/><path class="head" d="M483.6,180L475.6,183.6L475.6,176.4Z"/><circle class="pdot" cx="422.8" cy="180" r="3.2"/><path class="edge" d="M611.6,180L657.6,180"/><path class="head" d="M663.6,180L655.6,183.6L655.6,176.4Z"/><circle class="pdot" cx="611.6" cy="180" r="3.2"/><path class="edge" d="M54,252L100,252"/><path class="head" d="M106,252L98,255.6L98,248.4Z"/><circle class="pdot" cx="54" cy="252" r="3.2"/><path class="edge" d="M234,252L280,252"/><path class="head" d="M286,252L278,255.6L278,248.4Z"/><circle class="pdot" cx="234" cy="252" r="3.2"/><path class="edge" d="M422.8,252L477.6,252"/><path class="head" d="M483.6,252L475.6,255.6L475.6,248.4Z"/><circle class="pdot" cx="422.8" cy="252" r="3.2"/><path class="edge" d="M611.6,252L657.6,252"/><path class="head" d="M663.6,252L655.6,255.6L655.6,248.4Z"/><circle class="pdot" cx="611.6" cy="252" r="3.2"/><path class="edge" d="M54,324L100,324"/><path class="head" d="M106,324L98,327.6L98,320.4Z"/><circle class="pdot" cx="54" cy="324" r="3.2"/><path class="edge" d="M234,324L280,324"/><path class="head" d="M286,324L278,327.6L278,320.4Z"/><circle class="pdot" cx="234" cy="324" r="3.2"/><path class="edge" d="M422.8,324L477.6,324"/><path class="head" d="M483.6,324L475.6,327.6L475.6,320.4Z"/><circle class="pdot" cx="422.8" cy="324" r="3.2"/><path class="edge" d="M611.6,324L657.6,324"/><path class="head" d="M663.6,324L655.6,327.6L655.6,320.4Z"/><circle class="pdot" cx="611.6" cy="324" r="3.2"/><path class="edge" d="M54,396L100,396"/><path class="head" d="M106,396L98,399.6L98,392.4Z"/><circle class="pdot" cx="54" cy="396" r="3.2"/><path class="edge" d="M234,396L280,396"/><path class="head" d="M286,396L278,399.6L278,392.4Z"/><circle class="pdot" cx="234" cy="396" r="3.2"/></g><g transform="translate(17 535.3)"><path class="edge" d="M19,0L59,0"/><path class="head" d="M65,0L57,3.6L57,-3.6Z"/><path class="edge" d="M103,0L143,0"/><path class="head" d="M149,0L141,3.6L141,-3.6Z"/><path class="edge" d="M187,0L227,0"/><path class="head" d="M233,0L225,3.6L225,-3.6Z"/><path class="edge" d="M271,0L309.2,0"/><path class="head" d="M315.2,0L307.2,3.6L307.2,-3.6Z"/></g></g><g class="sk-node"><g transform="translate(43.2 19)"><text class="label" x="18" y="36" dy=".35em" text-anchor="middle">1</text><text class="label" x="126" y="36" dy=".35em" text-anchor="middle">2</text><g class="kx" style="--accent:#00c65a"><text class="label" x="162" y="36" dy=".35em" text-anchor="middle">V</text></g><text class="label" x="306" y="36" dy=".35em" text-anchor="middle">3</text><g class="kx" style="--accent:#00c65a"><text class="label" x="342" y="36" dy=".35em" text-anchor="middle">V</text></g><text class="label" x="422.8" y="36" dy=".35em" text-anchor="middle"><tspan class="mu">null</tspan></text><text class="label" x="18" y="108" dy=".35em" text-anchor="middle">2</text><text class="label" x="126" y="108" dy=".35em" text-anchor="middle">1</text><g class="kx" style="--accent:#00c65a"><text class="label" x="162" y="108" dy=".35em" text-anchor="middle">V</text></g><text class="label" x="306" y="108" dy=".35em" text-anchor="middle">3</text><g class="kx" style="--accent:#00c65a"><text class="label" x="342" y="108" dy=".35em" text-anchor="middle">V</text></g><text class="label" x="503.6" y="108" dy=".35em" text-anchor="middle">4</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="539.6" y="108" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="683.6" y="108" dy=".35em" text-anchor="middle">5</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="719.6" y="108" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="800.4" y="108" dy=".35em" text-anchor="middle"><tspan class="mu">null</tspan></text><text class="label" x="18" y="180" dy=".35em" text-anchor="middle">3</text><text class="label" x="126" y="180" dy=".35em" text-anchor="middle">2</text><g class="kx" style="--accent:#00c65a"><text class="label" x="162" y="180" dy=".35em" text-anchor="middle">V</text></g><text class="label" x="306" y="180" dy=".35em" text-anchor="middle">1</text><g class="kx" style="--accent:#00c65a"><text class="label" x="342" y="180" dy=".35em" text-anchor="middle">V</text></g><text class="label" x="503.6" y="180" dy=".35em" text-anchor="middle">4</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="539.6" y="180" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="683.6" y="180" dy=".35em" text-anchor="middle">5</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="719.6" y="180" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="800.4" y="180" dy=".35em" text-anchor="middle"><tspan class="mu">null</tspan></text><text class="label" x="18" y="252" dy=".35em" text-anchor="middle">4</text><text class="label" x="126" y="252" dy=".35em" text-anchor="middle">2</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="162" y="252" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="306" y="252" dy=".35em" text-anchor="middle">3</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="342" y="252" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="503.6" y="252" dy=".35em" text-anchor="middle">6</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="539.6" y="252" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="683.6" y="252" dy=".35em" text-anchor="middle">5</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="719.6" y="252" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="800.4" y="252" dy=".35em" text-anchor="middle"><tspan class="mu">null</tspan></text><text class="label" x="18" y="324" dy=".35em" text-anchor="middle">5</text><text class="label" x="126" y="324" dy=".35em" text-anchor="middle">2</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="162" y="324" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="306" y="324" dy=".35em" text-anchor="middle">3</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="342" y="324" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="503.6" y="324" dy=".35em" text-anchor="middle">4</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="539.6" y="324" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="683.6" y="324" dy=".35em" text-anchor="middle">6</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="719.6" y="324" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="800.4" y="324" dy=".35em" text-anchor="middle"><tspan class="mu">null</tspan></text><text class="label" x="18" y="396" dy=".35em" text-anchor="middle">6</text><text class="label" x="126" y="396" dy=".35em" text-anchor="middle">4</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="162" y="396" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="306" y="396" dy=".35em" text-anchor="middle">5</text><g class="kx" style="--accent:#fb2c36"><text class="label" x="342" y="396" dy=".35em" text-anchor="middle">X</text></g><text class="label" x="422.8" y="396" dy=".35em" text-anchor="middle"><tspan class="mu">null</tspan></text></g><g transform="translate(17 535.3)"><circle class="node" cx="0" cy="0" r="17"/><text class="label" x="0" y="0" dy=".35em" text-anchor="middle">1</text><circle class="node" cx="84" cy="0" r="17"/><text class="label" x="84" y="0" dy=".35em" text-anchor="middle">2</text><circle class="node" cx="168" cy="0" r="17"/><text class="label" x="168" y="0" dy=".35em" text-anchor="middle">3</text><circle class="node" cx="252" cy="0" r="17"/><text class="label" x="252" y="0" dy=".35em" text-anchor="middle">1</text><text class="label" x="336" y="0" dy=".35em" text-anchor="middle">null</text></g></g><g class="sk-fg"><g transform="translate(43.2 19)"><g class="kx" style="--accent:#3280ff"><rect class="ptrbox" x="405" y="-19" width="35.6" height="20" rx="4"/><path class="ann" d="M422.8,1L422.8,14.8"/><path class="head ah" d="M422.8,20L419.7,13L426,13Z"/></g><g class="kx" style="--accent:#3280ff"><text class="ptrtext" text-anchor="middle"><tspan x="422.8" y="-9" dy=".35em">pos</tspan></text></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><rect class="ptrbox" x="288.2" y="53" width="35.6" height="20" rx="4"/><path class="ann" d="M306,73L306,86.8"/><path class="head ah" d="M306,92L302.9,85L309.2,85Z"/></g></g><g class="kx" style="--accent:#3280ff66"><text class="ptrtext" text-anchor="middle"><tspan x="306" y="63" dy=".35em">pos</tspan></text></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><rect class="ptrbox" x="288.2" y="125" width="35.6" height="20" rx="4"/><path class="ann" d="M306,145L306,158.8"/><path class="head ah" d="M306,164L302.9,157L309.2,157Z"/></g></g><g class="kx" style="--accent:#3280ff66"><text class="ptrtext" text-anchor="middle"><tspan x="306" y="135" dy=".35em">pos</tspan></text></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><rect class="ptrbox" x="108.2" y="197" width="35.6" height="20" rx="4"/><path class="ann" d="M126,217L126,230.8"/><path class="head ah" d="M126,236L122.9,229L129.2,229Z"/></g></g><g class="kx" style="--accent:#3280ff66"><text class="ptrtext" text-anchor="middle"><tspan x="126" y="207" dy=".35em">pos</tspan></text></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><rect class="ptrbox" x="108.2" y="269" width="35.6" height="20" rx="4"/><path class="ann" d="M126,289L126,302.8"/><path class="head ah" d="M126,308L122.9,301L129.2,301Z"/></g></g><g class="kx" style="--accent:#3280ff66"><text class="ptrtext" text-anchor="middle"><tspan x="126" y="279" dy=".35em">pos</tspan></text></g><g class="kx" style="--accent:#3280ff66"><g style="--accent:#3280ff;opacity:0.4"><rect class="ptrbox" x="108.2" y="341" width="35.6" height="20" rx="4"/><path class="ann" d="M126,361L126,374.8"/><path class="head ah" d="M126,380L122.9,373L129.2,373Z"/></g></g><g class="kx" style="--accent:#3280ff66"><text class="ptrtext" text-anchor="middle"><tspan x="126" y="351" dy=".35em">pos</tspan></text></g><g class="kx" style="--accent:#000000"><rect class="ptrbox" x="-43.2" y="26" width="21.2" height="20" rx="4"/><path class="ann" d="M-22,36L-8.2,36"/><path class="head ah" d="M-3,36L-10,39.2L-10,32.9Z"/></g><g class="kx" style="--accent:#000000"><text class="ptrtext" text-anchor="middle"><tspan x="-32.6" y="36" dy=".35em">v</tspan></text></g><g class="kx" style="--accent:#3280ff"><path class="flow" d="M141.5,20.1Q216,-56 286.8,16.4"/><path class="head ah" d="M290.5,20.1L283.3,17.3L287.8,12.9Z"/></g><g class="kx" style="--accent:#3280ff"><path class="flow" d="M319.2,19.9Q364.4,-35.4 406.3,15.8"/><path class="head ah" d="M409.6,19.9L402.8,16.5L407.6,12.5Z"/></g><g class="kx" style="--accent:#000000"><path class="flow" d="M-3,161.8Q-65.4,108 -7,57.6"/><path class="head ah" d="M-3,54.2L-6.3,61.1L-10.4,56.4Z"/></g></g><g transform="translate(17 535.3)"><text class="title" direction="rtl" text-anchor="start"><tspan x="354.8" y="-35.1" dy=".35em">הרשימה L</tspan></text></g></g></svg></figure>
 
@@ -224,7 +675,7 @@ ___
 
 ---
 
-## 18.3 ניתוח היעילות
+## 16.10 היעילות
 
 בפרק הקודם ראינו שהמצביעים רק מתקדמים. ניתוח היעילות מתחלק לשלושה חלקים:
 
@@ -232,7 +683,7 @@ ___
 2. זמן הריצה המצטבר של כל ההפעלות של `FIND-CIRCUIT`.
 3. זמן הריצה של `EULER` מחוץ ל־`FIND-CIRCUIT`.
 
-את הפסאודו־קוד של `FIND-CIRCUIT` ושל `EULER` ראינו [[euler-circuit/17-finding-an-euler-circuit#17.2 הפונקציה Find-Circuit|בפרק 17.2]] ו[[euler-circuit/17-finding-an-euler-circuit#17.4 האלגוריתם EULER: להדביק אוזניים|בפרק 17.4]], ובכל חלק אביא את הקטע שאני מנתחת.
+את הפסאודו־קוד של `FIND-CIRCUIT` ושל `EULER` ראינו [[#16.4 הפונקציה Find-Circuit|בפרק 16.4]] ו[[#16.5 האלגוריתם EULER|בפרק 16.5]], ובכל חלק אביא את הקטע שאני מנתחת.
 
 **הבנייה המקדימה.** לפני שהאלגוריתם מתחיל לרוץ, צריך להכין את מבנה הנתונים: להוסיף לכל איבר ברשימות השכנויות את `used` ואת `twin`, ולהציב את `pos` של כל קודקוד בתחילת הרשימה שלו. בשביל זה עוברים פעם אחת על מערך הקודקודים ועל כל רשימות השכנים, וזה עולה ${\color{#c0392b}\Theta(n+m)}$. מרגע שהאלגוריתם מתחיל, `twin` כבר לא משתנה: הוא נקבע פעם אחת, כאן. (את השלב הזה אין בפסאודו־קוד, כי הוא קורה לפני שהאלגוריתם מתחיל לרוץ, ולכן אין כאן קטע קוד.)
 
@@ -296,9 +747,19 @@ $$
 
 כל זה היה על גרף לא מכוון. ומה קורה כשהגרף מכוון? על זה נדבר בפרק הבא.
 
-## 18.4 מימוש ויעילות בגרף מכוון
+## 16.11 גרף מכוון
 
-בפרק הקודם ניתחנו את היעילות של האלגוריתם על גרף לא מכוון. [[euler-circuit/17-finding-an-euler-circuit#17.7 ובגרף מכוון?|בפרק 17.7]] ראינו שבגרף מכוון ברמת הפסאודו־קוד אין שום הבדל, ושההוכחות רק שונות במקצת. גם במימוש המצב דומה: זה אותו אלגוריתם עם אותם מצביעים, חוץ מדבר אחד, והדבר הזה דווקא מקל עלינו.
+בפרק הקודם ניתחנו את היעילות של האלגוריתם על גרף לא מכוון. בגרף מכוון ברמת הפסאודו־קוד אין שום הבדל, אבל ההוכחות שונות במקצת.
+
+בגרף מכוון, `Find-Circuit` הראשונה מסתכלת על שכן במובן המכוון: קודקוד שיש לי קשת שיוצאת אליו. אני הולכת בקשת, מסמנת אותה, ושוב מחפשת קשת יוצאת, ועוד קשת יוצאת. ומה בעצם קורה? על כל יציאה יש לי כניסה, כי דרגת הכניסה שווה לדרגת היציאה: יש לי in, יש לי out, יש לי in, יש לי out. על כל in יש out, כי מספר ה־in שווה למספר ה־out. חוץ מהקודקוד שבו התחלתי, $v_0$, שבו עשיתי רק out. ולכן אחרי שאחזור אליו ב־in, שם אני יכולה להיתקע. אבל באף קודקוד אחר אני לא יכולה להיתקע, כי שוב, על כל in יהיה out.
+
+ומה לגבי האלגוריתם כולו? גם כאן הכול דומה מאוד. כל מעגל שאני מוצאת, כל אוזן שאני מדביקה, הוא מעגל, ובמעגל על כל כניסה יש יציאה. אז אם מראש בכל קודקוד $d_{in} = d_{out}$, וחיסרתי כמות שווה של in ושל out, כי זה מעגל, נשאר שוב $d_{in} = d_{out}$. כמו שזוגי פחות זוגי נותן זוגי, אם חיסרתי מספר שווה של in ושל out, נשאר מספר שווה של in ושל out.
+
+אז ההוכחות מאוד־מאוד־מאוד דומות: פה זה in ו־out שווים, ושם זו דרגה זוגית.
+
+---
+
+ומה לגבי המימוש? גם בו המצב דומה: זה אותו אלגוריתם עם אותם מצביעים, חוץ מדבר אחד, והדבר הזה דווקא מקל עלינו.
 
 בגרף מכוון הרשימה של קודקוד $i$ היא רשימת השכנים שאליהם יוצאת ממנו קשת. אולי תשאלו: "זו רשימת שכנים, לא רשימת קשתות, אז איך אדע איזו קשת לסמן?". אבל השכנים של כולם, ביחד, הם בדיוק הקשתות. כל איבר ברשימה של $i$ הוא קשת אחת: האיבר $j$ ברשימה של $i$ הוא הקשת $(i,j)$, וכל קשת מופיעה במבנה הנתונים פעם אחת בדיוק. כלומר, כשאני מסמנת איבר ברשימה, אני מסמנת בדיוק קשת אחת, לא יותר. ובסך הכול יש ברשימות $m$ איברים, ולא $2m$ כמו בגרף לא מכוון, שבו כל קשת הופיעה פעמיים.
 
@@ -313,7 +774,7 @@ $$
 | **`current`** | עובר על המעגל ומחפש קודקוד שלא מוצה | אותו דבר |
 | **זמן ריצה כולל** | $\Theta(n+m)$ | $\Theta(n+m)$ |
 
-מבחינת זמן הריצה: הניתוח נשאר באותה צורה, בשלושה חלקים כמו [[#18.3 ניתוח היעילות|בפרק 18.3]]. ההבדל היחיד הוא שבמקום $2m$ יש $m$. וגם כאן אפשר לכתוב $\Theta(m)$ במקום $\Theta(n+m)$, מאותה סיבה שראינו שם. 
+מבחינת זמן הריצה: הניתוח נשאר באותה צורה, בשלושה חלקים כמו [[#16.10 היעילות|בפרק 16.10]]. ההבדל היחיד הוא שבמקום $2m$ יש $m$. וגם כאן אפשר לכתוב $\Theta(m)$ במקום $\Theta(n+m)$, מאותה סיבה שראינו שם. 
 
 > [!אמלק] אמל"ק
 > - **רשימות השכנים:** בגרף מכוון כל איבר ברשימה הוא קשת אחת, ובסך הכול יש ברשימות $m$ איברים ולא $2m$.
