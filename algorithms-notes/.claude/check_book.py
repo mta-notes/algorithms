@@ -224,16 +224,16 @@ for i, level, title in headings:
 heading_texts = set(t for _, _, t in headings)
 link_targets = set(t.replace(":", "") for t in heading_texts)
 link_targets = set(re.sub(r"\s+", " ", t) for t in link_targets)
-# Block ids: a paragraph that ends with " ^some-id" can be linked as [[#^some-id|...]]
-BLOCK_ID = r"\s\^([A-Za-z0-9-]+)\s*$"
-link_targets |= set("^" + m.group(1) for i, l in enumerate(lines)
-                    if not in_code[i] for m in [re.search(BLOCK_ID, l)] if m)
+# No block ids: the site importer resolves only headings, so [[#^some-id|...]] fails the build
+BLOCK_ID_LINK = "link to a block id: the site importer cannot resolve it and the build fails; write plain text or link the chapter heading"
 for i, line in enumerate(lines):
     if in_code[i]:
         continue
     for m in re.finditer(r"\[\[#([^\]|]+)(\|[^\]]*)?\]\]", line):
         target = m.group(1)
-        if target not in link_targets:
+        if target.startswith("^"):
+            report(f"{BLOCK_ID_LINK}: {target}", i)
+        elif target not in link_targets:
             report(f"broken link: {target}", i)
 
 # Links to other part files (of this topic or another one):
@@ -261,9 +261,6 @@ def note_link_targets(note_name):
         m = re.match(r"^#{1,6} (.*)$", l.rstrip("\n"))
         if m:
             targets.add(re.sub(r"\s+", " ", m.group(1).strip().replace(":", "")))
-        b = re.search(BLOCK_ID, l)
-        if b:
-            targets.add("^" + b.group(1))
     return targets
 
 
@@ -276,7 +273,9 @@ for i, line in enumerate(lines):
         if note not in existing_parts:
             report(f"link to a part file that does not exist (write the full '<topic folder>/<part file>'): {note}", i)
             continue
-        if heading:
+        if heading and heading.startswith("^"):
+            report(f"{BLOCK_ID_LINK}: {note}#{heading}", i)
+        elif heading:
             if note not in target_cache:
                 target_cache[note] = note_link_targets(note)
             if heading not in target_cache[note]:
