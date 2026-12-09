@@ -13,6 +13,9 @@ import subprocess
 import sys
 
 BOOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The folder of the diagram notes (one run of an algorithm, as a Sketcode block with steps, in each note). It is
+# not a topic: its name has no "L - " prefix. It must not open with "ת " either: Git skips those folders.
+DIAGRAMS = "ריצות"
 
 
 def part_files(folder):
@@ -56,6 +59,39 @@ def natural(s):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
 
 
+def diagram_problems():
+    """The diagram notes: each holds only Sketcode blocks, and each is embedded in a part of the book."""
+    problems = []
+    folder = os.path.join(BOOK, DIAGRAMS)
+    if not os.path.isdir(folder):
+        return problems
+    embedded = {}  # the note's name -> the part files that embed it
+    for d in topic_folders():
+        for f in part_files(d):
+            for line in open(f, encoding="utf-8").read().split("\n"):
+                m = re.fullmatch(r"(?:>\s?)*\s*!\[\[" + re.escape(DIAGRAMS) + r"/([^\]|#]+)(?:\|[^\]]*)?\]\]\s*", line)
+                if m:
+                    embedded.setdefault(m.group(1).strip(), []).append(os.path.relpath(f, BOOK))
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".md"):
+            continue
+        rel = f"{DIAGRAMS}/{name}"
+        fence = False
+        for line in open(os.path.join(folder, name), encoding="utf-8").read().split("\n"):
+            if line.strip().startswith("```"):
+                fence = not fence
+            elif not fence and line.strip():
+                problems.append(f"{rel}: a diagram note holds only ```sketcode blocks, but it has: {line[:50]}")
+                break
+        if fence:
+            problems.append(f"{rel}: unclosed code fence")
+        if name[:-3] not in embedded:
+            problems.append(f"{rel}: this diagram note is not embedded in any part")
+        elif len(embedded[name[:-3]]) > 1:
+            problems.append(f"{rel}: embedded more than once ({', '.join(embedded[name[:-3]])})")
+    return problems
+
+
 def book_problems():
     """Checks that need the whole book: continuous part numbers, and urls that are unique and in reading order."""
     problems = []
@@ -77,6 +113,7 @@ def book_problems():
             props = properties(f) or {}
             if props.get("url"):
                 urls.append((props["url"], rel, int(m.group(1))))
+    problems += diagram_problems()
     seen = {}
     for url, rel, _ in urls:
         if url in seen:
@@ -268,7 +305,7 @@ target_cache = {}
 for i, line in enumerate(lines):
     if in_code[i]:
         continue
-    for m in re.finditer(r"\[\[([^#\]|][^#\]|]*)(?:#([^\]|]+))?(\|[^\]]*)?\]\]", line):
+    for m in re.finditer(r"(?<!!)\[\[([^#\]|][^#\]|]*)(?:#([^\]|]+))?(\|[^\]]*)?\]\]", line):
         note, heading = m.group(1), m.group(2)
         if note not in existing_parts:
             report(f"link to a part file that does not exist (write the full '<topic folder>/<part file>'): {note}", i)
@@ -280,6 +317,23 @@ for i, line in enumerate(lines):
                 target_cache[note] = note_link_targets(note)
             if heading not in target_cache[note]:
                 report(f"broken link to a heading in another note: {note}#{heading}", i)
+
+# Embedded diagram notes: a run of an algorithm is a Sketcode block with steps, kept in a note of its own in the
+# diagrams folder and embedded in the part with ![[<diagrams folder>/<note>]], alone on its line. The site importer
+# puts the note's blocks in place of the line, as Obsidian does.
+for i, line in enumerate(lines):
+    if in_code[i]:
+        continue
+    for m in re.finditer(r"!\[\[([^\]|#]+)(\|[^\]]*)?\]\]", line):
+        target = m.group(1).strip()
+        if re.search(r"\.[A-Za-z0-9]{2,5}$", target):
+            continue  # an image
+        if not re.fullmatch(r"(>\s?)*\s*!\[\[[^\]]*\]\]\s*", line):
+            report(f"an embedded note must be alone on its line: {line[:70]}", i)
+        if not re.fullmatch(re.escape(DIAGRAMS) + r"/[^/]+", target):
+            report(f"an embedded note must be '{DIAGRAMS}/<note name>': {target}", i)
+        elif not os.path.isfile(os.path.join(BOOK, target + ".md")):
+            report(f"embedded diagram note does not exist: {target}", i)
 
 # Every textual reference to another note ("בנושא 4", "מנושא 9א") must be a link,
 # unless the target note does not exist yet. A reference to the note itself is not allowed either.
