@@ -80,7 +80,7 @@ row
       F -> E
       style A, E, F opaque color white
       style B, C, D opaque color black
-      style B -> D, D -> C bold color green
+      style B -> D, D -> C bold color green/40
       style C -> B dashed color red
       note B above : $[1,6]$
       note C below : $[3,4]$
@@ -103,7 +103,7 @@ row
       style A, F opaque color white
       style E opaque color neutral-500
       style B, C, D opaque color black
-      style B -> D, D -> C bold color green
+      style B -> D, D -> C bold color green/40
       style C -> B dashed color red
       style E -> D dashed color purple
       note B above : $[1,6]$
@@ -127,7 +127,8 @@ row
       style A opaque color white
       style E, F opaque color neutral-500
       style B, C, D opaque color black
-      style B -> D, D -> C, E -> F bold color green
+      style B -> D, D -> C bold color green/40
+      style E -> F bold color green
       style C -> B dashed color red
       style E -> D dashed color purple
       note B above : $[1,6]$
@@ -151,7 +152,7 @@ row
       F -> E
       style A opaque color white
       style B, C, D, E, F opaque color black
-      style B -> D, D -> C, E -> F bold color green
+      style B -> D, D -> C, E -> F bold color green/40
       style C -> B, F -> E dashed color red
       style E -> D dashed color purple
       note B above : $[1,6]$
@@ -175,7 +176,7 @@ row
       E -> D, F
       F -> E
       style A, B, C, D, E, F opaque color black
-      style B -> D, D -> C, E -> F bold color green
+      style B -> D, D -> C, E -> F bold color green/40
       style C -> B, F -> E dashed color red
       style E -> D, A -> B, A -> C dashed color purple
       note A above : $[11,12]$

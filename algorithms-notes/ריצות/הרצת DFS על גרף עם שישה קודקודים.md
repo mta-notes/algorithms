@@ -22,26 +22,27 @@ graph
   step : השכן היחיד של $B$ הוא $D$, והוא לבן, ולכן VISIT(D), ו־$D$ נצבע באפור. שימו לב לעומק של הרקורסיה: הלולאה הראשית קראה ל־$A$, שקרא ברקורסיה ל־$B$, שקרא ברקורסיה ל־$D$. אני כבר נמצאת בעומק 4.
     style C, E, F opaque color white
     style A, B, D opaque color neutral-500
-    style A -> B bold color green/40
-    style B -> D bold color green
+    style A -> B, B -> D bold color green
     ring D color orange
   step : ל־$D$ אין שכנים, ולכן הוא נצבע בשחור.
     style C, E, F opaque color white
     style A, B opaque color neutral-500
     style D opaque color black
-    style A -> B, B -> D bold color green/40
+    style A -> B, B -> D bold color green
     ring D color orange
   step : והרקורסיה חוזרת ל־$B$.
     style C, E, F opaque color white
     style A, B opaque color neutral-500
     style D opaque color black
-    style A -> B, B -> D bold color green/40
+    style B -> D bold color green/40
+    style A -> B bold color green
     ring B color orange
   step : גם ל־$B$ אין עוד שכנים, ולכן הוא נצבע בשחור.
     style C, E, F opaque color white
     style A opaque color neutral-500
     style B, D opaque color black
-    style A -> B, B -> D bold color green/40
+    style B -> D bold color green/40
+    style A -> B bold color green
     ring B color orange
   step : והרקורסיה חוזרת ל־$A$.
     style C, E, F opaque color white
@@ -79,7 +80,8 @@ graph
     style E, F opaque color white
     style A opaque color neutral-500
     style B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
+    style A -> B, B -> D bold color green/40
+    style A -> C bold color green
     ring C color orange
   step : הרקורסיה חוזרת ל־$A$.
     style E, F opaque color white
@@ -134,7 +136,8 @@ graph
   step : ל־$F$ אין שכנים, ולכן הוא נצבע בשחור.
     style E opaque color neutral-500
     style A, B, D, C, F opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green/40
+    style A -> B, B -> D, A -> C bold color green/40
+    style E -> F bold color green
     ring F color orange
   step : והרקורסיה חוזרת ל־$E$.
     style E opaque color neutral-500
@@ -145,8 +148,11 @@ graph
     style A, B, D, C, E, F opaque color black
     style A -> B, B -> D, A -> C, E -> F bold color green/40
     ring E color orange
-  step : הלולאה הראשית סיימה עם $E$ והיא עוברת ל־$F$.\nקודקוד $F$ כבר שחור, ולכן הלולאה הראשית יוצאת מ־$F$, וזהו. היא נעצרת. אין יותר קודקודים שהיא לא עברה עליהם. נגמר האלגוריתם. כולם שחורים.
+  step : הלולאה הראשית סיימה עם $E$ והיא עוברת ל־$F$.
     style A, B, D, C, E, F opaque color black
     style A -> B, B -> D, A -> C, E -> F bold color green/40
     ring F color orange
+  step : קודקוד $F$ כבר שחור, ולכן הלולאה הראשית יוצאת מ־$F$, וזהו. היא נעצרת. אין יותר קודקודים שהיא לא עברה עליהם. נגמר האלגוריתם. כולם שחורים.
+    style A, B, D, C, E, F opaque color black
+    style A -> B, B -> D, A -> C, E -> F bold color green/40
 ```

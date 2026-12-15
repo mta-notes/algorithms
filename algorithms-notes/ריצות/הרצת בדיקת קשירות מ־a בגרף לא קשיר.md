@@ -27,13 +27,14 @@ graph
     style d, e opaque color white
     style a opaque color neutral-500
     style b, c opaque color black
-    style a -> b, b -> c bold color green
+    style b -> c bold color green/40
+    style a -> b bold color green
   step : גם $a$ משחיר.
     style d, e opaque color white
     style a, b, c opaque color black
-    style a -> b, b -> c bold color green
+    style a -> b, b -> c bold color green/40
   step : $\text{VISIT}(a)$ הסתיים, ו־$d$ ו־$e$ עדיין לבנים: הם לא בעץ. לכן האלגוריתם עונה "לא".
     style a, b, c opaque color black
     style d, e opaque color red
-    style a -> b, b -> c bold color green
+    style a -> b, b -> c bold color green/40
 ```

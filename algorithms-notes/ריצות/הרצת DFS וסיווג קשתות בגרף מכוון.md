@@ -32,7 +32,8 @@ graph
     style C, E, F opaque color white
     style A, B opaque color neutral-500
     style D opaque color black
-    style A -> B, B -> D bold color green
+    style B -> D bold color green/40
+    style A -> B bold color green
     note A above : $[1,?]$
     note B above : $[2,?]$
     note D below : $[3,4]$
@@ -42,7 +43,7 @@ graph
     style C, E, F opaque color white
     style A opaque color neutral-500
     style B, D opaque color black
-    style A -> B, B -> D bold color green
+    style A -> B, B -> D bold color green/40
     note A above : $[1,?]$
     note B above : $[2,5]$
     note D below : $[3,4]$
@@ -52,7 +53,7 @@ graph
     style C, E, F opaque color white
     style A opaque color neutral-500
     style B, D opaque color black
-    style A -> B, B -> D bold color green
+    style A -> B, B -> D bold color green/40
     style A -> D dashed color blue
     note A above : $[1,?]$
     note B above : $[2,5]$
@@ -63,7 +64,8 @@ graph
     style E, F opaque color white
     style A, C opaque color neutral-500
     style B, D opaque color black
-    style A -> B, B -> D, A -> C bold color green
+    style A -> B, B -> D bold color green/40
+    style A -> C bold color green
     style A -> D dashed color blue
     note A above : $[1,?]$
     note B above : $[2,5]$
@@ -75,7 +77,8 @@ graph
     style E, F opaque color white
     style A, C opaque color neutral-500
     style B, D opaque color black
-    style A -> B, B -> D, A -> C bold color green
+    style A -> B, B -> D bold color green/40
+    style A -> C bold color green
     style A -> D dashed color blue
     style C -> D dashed color purple
     note A above : $[1,?]$
@@ -88,7 +91,7 @@ graph
     style E, F opaque color white
     style A opaque color neutral-500
     style B, C, D opaque color black
-    style A -> B, B -> D, A -> C bold color green
+    style A -> B, B -> D, A -> C bold color green/40
     style A -> D dashed color blue
     style C -> D dashed color purple
     note A above : $[1,?]$
@@ -100,7 +103,7 @@ graph
   step : וגם $A$ משחיר.\nעכשיו הלולאה הראשית מנסה לרוץ על $B$, $C$ ו־$D$, אבל שלושתם שחורים, ולכן אין לה אפילו מה להתחיל.
     style E, F opaque color white
     style A, B, C, D opaque color black
-    style A -> B, B -> D, A -> C bold color green
+    style A -> B, B -> D, A -> C bold color green/40
     style A -> D dashed color blue
     style C -> D dashed color purple
     note A above : $[1,8]$
@@ -113,7 +116,7 @@ graph
     style F opaque color white
     style E opaque color neutral-500
     style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green
+    style A -> B, B -> D, A -> C bold color green/40
     style A -> D dashed color blue
     style C -> D, E -> D dashed color purple
     note A above : $[1,8]$
@@ -126,7 +129,8 @@ graph
   step : אחר כך $E$ רואה את $F$, הוא לבן, וזו קשת עץ.
     style E, F opaque color neutral-500
     style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green
+    style A -> B, B -> D, A -> C bold color green/40
+    style E -> F bold color green
     style A -> D dashed color blue
     style C -> D, E -> D dashed color purple
     note A above : $[1,8]$
@@ -139,7 +143,8 @@ graph
   step : $F$ מאפיר, ושימו לב: $F$ רואה את $E$, ו־$E$ אפור בשלב הזה. אז זו קשת חוזרת.
     style E, F opaque color neutral-500
     style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green
+    style A -> B, B -> D, A -> C bold color green/40
+    style E -> F bold color green
     style A -> D dashed color blue
     style C -> D, E -> D dashed color purple
     style F -> E dashed color red
@@ -153,7 +158,8 @@ graph
   step : ואחרי זה $F$ משחיר.
     style E opaque color neutral-500
     style A, B, C, D, F opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green
+    style A -> B, B -> D, A -> C bold color green/40
+    style E -> F bold color green
     style A -> D dashed color blue
     style C -> D, E -> D dashed color purple
     style F -> E dashed color red
@@ -166,7 +172,7 @@ graph
     title : משחיר F
   step : ואז גם $E$ משחיר.\nהלולאה הראשית סיימה עם $E$ והיא עוברת ל־$F$. כמובן שאין מה לעשות עם $F$, ולכן סיימנו והאלגוריתם עוצר.
     style A, B, C, D, E, F opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green
+    style A -> B, B -> D, A -> C, E -> F bold color green/40
     style A -> D dashed color blue
     style C -> D, E -> D dashed color purple
     style F -> E dashed color red

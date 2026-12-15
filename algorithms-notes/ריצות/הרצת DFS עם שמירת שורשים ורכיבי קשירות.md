@@ -67,7 +67,7 @@ row
       d -- h
       style c, d, f, g, h opaque color white
       style a, b, e opaque color black
-      style a -> b, b -> e bold color green
+      style a -> b, b -> e bold color green/40
       layout grid
         a  b  c  d
         e  f  g  h
@@ -87,7 +87,7 @@ row
       style d, f, g, h opaque color white
       style c opaque color neutral-500
       style a, b, e opaque color black
-      style a -> b, b -> e bold color green
+      style a -> b, b -> e bold color green/40
       layout grid
         a  b  c  d
         e  f  g  h
@@ -107,7 +107,8 @@ row
       style d, g, h opaque color white
       style c, f opaque color neutral-500
       style a, b, e opaque color black
-      style a -> b, b -> e, c -> f bold color green
+      style a -> b, b -> e bold color green/40
+      style c -> f bold color green
       layout grid
         a  b  c  d
         e  f  g  h
@@ -127,7 +128,8 @@ row
       style d, h opaque color white
       style c, f, g opaque color neutral-500
       style a, b, e opaque color black
-      style a -> b, b -> e, c -> f, f -> g bold color green
+      style a -> b, b -> e bold color green/40
+      style c -> f, f -> g bold color green
       layout grid
         a  b  c  d
         e  f  g  h
@@ -147,7 +149,8 @@ row
       style d, h opaque color white
       style c, f, g opaque color neutral-500
       style a, b, e opaque color black
-      style a -> b, b -> e, c -> f, f -> g bold color green
+      style a -> b, b -> e bold color green/40
+      style c -> f, f -> g bold color green
       style g -> c dashed color red
       layout grid
         a  b  c  d
@@ -167,7 +170,7 @@ row
       d -- h
       style d, h opaque color white
       style a, b, e, c, f, g opaque color black
-      style a -> b, b -> e, c -> f, f -> g bold color green
+      style a -> b, b -> e, c -> f, f -> g bold color green/40
       style g -> c dashed color red
       layout grid
         a  b  c  d
@@ -188,7 +191,7 @@ row
       style h opaque color white
       style d opaque color neutral-500
       style a, b, e, c, f, g opaque color black
-      style a -> b, b -> e, c -> f, f -> g bold color green
+      style a -> b, b -> e, c -> f, f -> g bold color green/40
       style g -> c dashed color red
       layout grid
         a  b  c  d
@@ -208,7 +211,8 @@ row
       g -> c
       style d, h opaque color neutral-500
       style a, b, e, c, f, g opaque color black
-      style a -> b, b -> e, c -> f, f -> g, d -> h bold color green
+      style a -> b, b -> e, c -> f, f -> g bold color green/40
+      style d -> h bold color green
       style g -> c dashed color red
       layout grid
         a  b  c  d
@@ -230,7 +234,7 @@ row
       style c, f, g opaque color purple
       style d, h opaque color blue
       style a, c, d bold
-      style a -> b, b -> e, c -> f, f -> g, d -> h bold color green
+      style a -> b, b -> e, c -> f, f -> g, d -> h bold color green/40
       style g -> c dashed color red
       layout grid
         a  b  c  d

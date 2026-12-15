@@ -28,7 +28,7 @@ graph
   step : $F$ רואה את $E$, אבל $E$ אפור, כלומר הוא אב קדמון של $F$, ולכן $F \to E$ היא קשת חוזרת. $F$ מתעלם ממנו ומשחיר, ואחריו משחיר $E$. זה העץ השני: $\lbrace E,F \rbrace$.\nהלולאה הראשית עוברת על $F$, אבל הוא כבר שחור, ולכן לא מתחילים ממנו כלום.
     style B, C, D opaque color white
     style A, E, F opaque color black
-    style E -> F bold color green
+    style E -> F bold color green/40
     style F -> E dashed color red
     note A above : $[1,2]$
     note E above : $[3,6]$
@@ -37,7 +37,8 @@ graph
     style D opaque color white
     style B, C opaque color neutral-500
     style A, E, F opaque color black
-    style E -> F, B -> C bold color green
+    style E -> F bold color green/40
+    style B -> C bold color green
     style F -> E dashed color red
     style B -> A dashed color purple
     note A above : $[1,2]$
@@ -48,7 +49,8 @@ graph
   step : גם $C$ רואה את $A$, שהוא שחור, ומתעלם ממנו. זו עוד קשת חוצה. אחר כך הוא רואה את $D$, שהוא לבן, ולכן $D$ הבן שלו, ו־$D$ מאפיר.
     style B, C, D opaque color neutral-500
     style A, E, F opaque color black
-    style E -> F, B -> C, C -> D bold color green
+    style E -> F bold color green/40
+    style B -> C, C -> D bold color green
     style F -> E dashed color red
     style B -> A, C -> A dashed color purple
     note A above : $[1,2]$
@@ -59,7 +61,7 @@ graph
     note F below : $[4,5]$
   step : $D$ רואה שני שכנים, ושניהם לא לבנים. $B$ אפור, והוא אב קדמון של $D$, ולכן $D \to B$ היא קשת חוזרת. $E$ כבר שחור, והוא בעץ אחר, ולכן $D \to E$ היא קשת חוצה. שימו לב לקשת $D \to E$: היא בדיוק מה שהיה מכניס את $E$ לעץ הזה, לולא הסדר של הלולאה הראשית. $E$ כבר סיים בעץ של עצמו, ולכן הקשת הזו לא גוררת אותו לכאן. עכשיו $D$ משחיר, אחריו $C$, ואחריו $B$. זה העץ השלישי: $\lbrace B,C,D \rbrace$.\n$D$ ו־$C$ בלולאה הראשית כבר שחורים, ולכן הריצה נגמרה.
     style A, B, C, D, E, F opaque color black
-    style E -> F, B -> C, C -> D bold color green
+    style E -> F, B -> C, C -> D bold color green/40
     style F -> E, D -> B dashed color red
     style B -> A, C -> A, D -> E dashed color purple
     note A above : $[1,2]$

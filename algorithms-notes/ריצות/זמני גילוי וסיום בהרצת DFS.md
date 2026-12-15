@@ -59,8 +59,7 @@ row
       note F below color red/0 : $[10,11]$
       style C, E, F opaque color white
       style A, B, D opaque color neutral-500
-      style A -> B bold color green/40
-      style B -> D bold color green
+      style A -> B, B -> D bold color green
       title : זמן 3
       layout grid
         A  B  E
@@ -86,7 +85,7 @@ row
       style C, E, F opaque color white
       style A, B opaque color neutral-500
       style D opaque color black
-      style A -> B, B -> D bold color green/40
+      style A -> B, B -> D bold color green
       title : זמן 4
       layout grid
         A  B  E
@@ -112,7 +111,8 @@ row
       style C, E, F opaque color white
       style A opaque color neutral-500
       style B, D opaque color black
-      style A -> B, B -> D bold color green/40
+      style B -> D bold color green/40
+      style A -> B bold color green
       title : זמן 5
       layout grid
         A  B  E
@@ -167,7 +167,8 @@ row
       style E, F opaque color white
       style A opaque color neutral-500
       style B, C, D opaque color black
-      style A -> B, B -> D, A -> C bold color green/40
+      style A -> B, B -> D bold color green/40
+      style A -> C bold color green
       title : זמן 7
       layout grid
         A  B  E
@@ -277,7 +278,8 @@ row
       note F below : $[10,11]$
       style E opaque color neutral-500
       style A, B, C, D, F opaque color black
-      style A -> B, B -> D, A -> C, E -> F bold color green/40
+      style A -> B, B -> D, A -> C bold color green/40
+      style E -> F bold color green
       title : זמן 11
       layout grid
         A  B  E
