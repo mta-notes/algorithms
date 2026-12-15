@@ -11,7 +11,12 @@ graph
   layout grid
     A  B  E
     C  D  F
-  step : התחלנו מ־$A$. הוא גילה את $B$, שהיה לבן, ולכן זו קשת עץ.
+  step : הלולאה הראשית מתחילה ב־$A$. הוא לבן, ולכן הוא מאפיר, וזמן הגילוי שלו הוא 1.
+    style B, C, D, E, F opaque color white
+    style A opaque color neutral-500
+    note A above : $[1,?]$
+    note F below color red/0 : $[10,11]$
+  step : $A$ גילה את $B$, שהיה לבן, ולכן זו קשת עץ.
     style D, C, E, F opaque color white
     style A, B opaque color neutral-500
     style A -> B bold color green
@@ -103,7 +108,20 @@ graph
     note C below : $[6,7]$
     note D below : $[3,4]$
     note F below color red/0 : $[10,11]$
-  step : הלולאה הראשית מגיעה ל־$E$, והוא מאפיר. הוא רואה את $D$, שחור ובעץ אחר: קשת חוצה.
+  step : הלולאה הראשית מגיעה ל־$E$, והוא מאפיר.
+    style F opaque color white
+    style E opaque color neutral-500
+    style A, B, D, C opaque color black
+    style A -> B, B -> D, A -> C bold color green/40
+    style A -> D dashed color blue
+    style C -> D dashed color purple
+    note A above : $[1,8]$
+    note B above : $[2,5]$
+    note C below : $[6,7]$
+    note D below : $[3,4]$
+    note E above : $[9,?]$
+    note F below color red/0 : $[10,11]$
+  step : $E$ רואה את $D$, שחור ובעץ אחר: קשת חוצה.
     style F opaque color white
     style E opaque color neutral-500
     style A, B, D, C opaque color black

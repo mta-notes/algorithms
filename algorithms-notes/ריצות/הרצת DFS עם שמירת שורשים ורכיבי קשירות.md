@@ -57,7 +57,7 @@ row
       cols [a, b, c, d, e, f, g, h]
       rows [Root]
       headers plain
-  step : ל־$e$ אין שכנים חדשים, ולכן $e$, $b$ ו־$a$ משחירים בזה אחר זה. העץ הראשון הושלם.
+  step : ל־$e$ אין שכנים חדשים, ולכן הרקורסיה חוזרת ממנו עד $a$. כל קודקוד בדרך משחיר, והקשת שהובילה אליו מחווירה. העץ הראשון הושלם.
     graph
       a -> b
       b -> e
@@ -66,11 +66,18 @@ row
       f -- g
       d -- h
       style c, d, f, g, h opaque color white
-      style a, b, e opaque color black
-      style a -> b, b -> e bold color green/40
+      style a, b opaque color neutral-500
+      style e opaque color black
+      style b -> e bold color green/40
+      style a -> b bold color green
       layout grid
         a  b  c  d
         e  f  g  h
+      then
+      style b opaque color black
+      style a -> b bold color green/40
+      then
+      style a opaque color black
     matrix
       a a - - a - - -
       cols [a, b, c, d, e, f, g, h]
@@ -160,7 +167,7 @@ row
       cols [a, b, c, d, e, f, g, h]
       rows [Root]
       headers plain
-  step : $g$, $f$ ו־$c$ משחירים, והעץ השני הושלם.
+  step : ל־$g$ אין עוד שכנים לבדוק, ולכן הרקורסיה חוזרת ממנו עד $c$. כל קודקוד בדרך משחיר, והקשת שהובילה אליו מחווירה. העץ השני הושלם.
     graph
       a -> b
       b -> e
@@ -169,12 +176,20 @@ row
       g -> c
       d -- h
       style d, h opaque color white
-      style a, b, e, c, f, g opaque color black
-      style a -> b, b -> e, c -> f, f -> g bold color green/40
+      style a, b, e opaque color black
+      style c, f opaque color neutral-500
+      style g opaque color black
+      style a -> b, b -> e, f -> g bold color green/40
+      style c -> f bold color green
       style g -> c dashed color red
       layout grid
         a  b  c  d
         e  f  g  h
+      then
+      style f opaque color black
+      style c -> f bold color green/40
+      then
+      style c opaque color black
     matrix
       a a c - a c c -
       cols [a, b, c, d, e, f, g, h]
@@ -222,7 +237,31 @@ row
       cols [a, b, c, d, e, f, g, h]
       rows [Root]
       headers plain
-  step : $d$ ו־$h$ משחירים. יצאו שלושה עצים, ששורשיהם $a$, $c$ ו־$d$, והם בדיוק שלושת רכיבי הקשירות.
+  step : ל־$h$ אין שכנים חדשים, ולכן הרקורסיה חוזרת ממנו אל $d$. שניהם משחירים, והקשת שהובילה אל $h$ מחווירה. העץ השלישי הושלם.
+    graph
+      a -> b
+      b -> e
+      c -> f
+      f -> g
+      d -> h
+      g -> c
+      style a, b, e, c, f, g opaque color black
+      style d opaque color neutral-500
+      style h opaque color black
+      style a -> b, b -> e, c -> f, f -> g bold color green/40
+      style d -> h bold color green/40
+      style g -> c dashed color red
+      layout grid
+        a  b  c  d
+        e  f  g  h
+      then
+      style d opaque color black
+    matrix
+      a a c d a c c d
+      cols [a, b, c, d, e, f, g, h]
+      rows [Root]
+      headers plain
+  step : יצאו שלושה עצים, ששורשיהם $a$, $c$ ו־$d$, והם בדיוק שלושת רכיבי הקשירות.
     graph
       a -> b
       b -> e

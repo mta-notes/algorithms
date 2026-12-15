@@ -79,20 +79,51 @@ row
       E -> D, F
       F -> E
       style A, E, F opaque color white
+      style B, D opaque color neutral-500
+      style C opaque color black
+      style D -> C bold color green/40
+      style B -> D bold color green
+      style C -> B dashed color red
+      layout grid
+        A  B  E
+        C  D  F
+      then
+      style D opaque color black
+      style B -> D bold color green/40
+      then
+      style B opaque color black
+      note B above : $[1,6]$
+      note C below : $[3,4]$
+      note D below : $[2,5]$
+    then
+    array
+      | C | D | B |
+      highlight 1 .. 2
+      title : רשימת הסיום
+  step : הלולאה הראשית עוברת ל־$C$, אבל הוא כבר שחור, ולכן לא מתחילים ממנו VISIT.\nהלולאה הראשית עוברת ל־$E$, הוא לבן, ולכן מתחילה VISIT(E), ו־$E$ מאפיר.
+    graph
+      A -> B, C
+      B -> D
+      D -> C
+      C -> B
+      E -> D, F
+      F -> E
+      style A, F opaque color white
+      style E opaque color neutral-500
       style B, C, D opaque color black
       style B -> D, D -> C bold color green/40
       style C -> B dashed color red
       note B above : $[1,6]$
       note C below : $[3,4]$
       note D below : $[2,5]$
+      note E above : $[7,?]$
       layout grid
         A  B  E
         C  D  F
     array
       | C | D | B |
-      highlight 1 .. 2
       title : רשימת הסיום
-  step : הלולאה הראשית עוברת ל־$C$, אבל הוא כבר שחור, ולכן לא מתחילים ממנו VISIT.\nהלולאה הראשית עוברת ל־$E$, הוא לבן, ולכן מתחילה VISIT(E), ו־$E$ מאפיר. הוא רואה את השכן $D$, אבל $D$ שחור, ולכן $E$ עוזב אותו במנוחה. $D$ הוא לא צאצא של $E$, הוא בכלל בעץ אחר, ולכן הקשת $E \to D$ היא קשת חוצה.
+  step : $E$ רואה את השכן $D$, אבל $D$ שחור, ולכן $E$ עוזב אותו במנוחה. $D$ הוא לא צאצא של $E$, הוא בכלל בעץ אחר, ולכן הקשת $E \to D$ היא קשת חוצה.
     graph
       A -> B, C
       B -> D
@@ -151,10 +182,44 @@ row
       E -> D, F
       F -> E
       style A opaque color white
+      style B, C, D opaque color black
+      style E, F opaque color neutral-500
+      style B -> D, D -> C bold color green/40
+      style E -> F bold color green
+      style C -> B, F -> E dashed color red
+      style E -> D dashed color purple
+      layout grid
+        A  B  E
+        C  D  F
+      then
+      style F opaque color black
+      style E -> F bold color green/40
+      then
+      style E opaque color black
+      note B above : $[1,6]$
+      note C below : $[3,4]$
+      note D below : $[2,5]$
+      note E above : $[7,10]$
+      note F below : $[8,9]$
+    then
+    array
+      | C | D | B | F | E |
+      highlight 3 .. 4
+      title : רשימת הסיום
+  step : הלולאה הראשית עוברת ל־$D$, אבל הוא כבר שחור, ולכן לא מתחילים ממנו VISIT. כנ"ל לגבי $F$.\nהלולאה הראשית עוברת ל־$A$, הוא לבן, ולכן מתחילה VISIT(A), ו־$A$ מאפיר.
+    graph
+      A -> B, C
+      B -> D
+      D -> C
+      C -> B
+      E -> D, F
+      F -> E
       style B, C, D, E, F opaque color black
+      style A opaque color neutral-500
       style B -> D, D -> C, E -> F bold color green/40
       style C -> B, F -> E dashed color red
       style E -> D dashed color purple
+      note A above : $[11,?]$
       note B above : $[1,6]$
       note C below : $[3,4]$
       note D below : $[2,5]$
@@ -165,9 +230,8 @@ row
         C  D  F
     array
       | C | D | B | F | E |
-      highlight 3 .. 4
       title : רשימת הסיום
-  step : הלולאה הראשית עוברת ל־$D$, אבל הוא כבר שחור, ולכן לא מתחילים ממנו VISIT. כנ"ל לגבי $F$.\nהלולאה הראשית עוברת ל־$A$, הוא לבן, ולכן מתחילה VISIT(A), ו־$A$ מאפיר. שני השכנים שלו, $B$ ו־$C$, כבר שחורים, ולכן אין לו מה לגלות, והוא משחיר מיד. $A$ התגלה אחרי ש־$B$ ו־$C$ כבר סיימו, והם לא צאצאים שלו, ולכן שתי הקשתות $A \to B$ ו־$A \to C$ הן קשתות חוצות. $A$ הוא הקודקוד האחרון ברשימת הסיום.\nזו רשימת הסיום של הריצה הראשונה: $C, D, B, F, E, A$. את העצים של הריצה הזו אני זורקת לפח. הם לא מעניינים אותי.
+  step : שני השכנים של $A$, $B$ ו־$C$, כבר שחורים, ולכן אין לו מה לגלות, והוא משחיר מיד. $A$ התגלה אחרי ש־$B$ ו־$C$ כבר סיימו, והם לא צאצאים שלו, ולכן שתי הקשתות $A \to B$ ו־$A \to C$ הן קשתות חוצות. $A$ הוא הקודקוד האחרון ברשימת הסיום.\nזו רשימת הסיום של הריצה הראשונה: $C, D, B, F, E, A$. את העצים של הריצה הזו אני זורקת לפח. הם לא מעניינים אותי.
     graph
       A -> B, C
       B -> D

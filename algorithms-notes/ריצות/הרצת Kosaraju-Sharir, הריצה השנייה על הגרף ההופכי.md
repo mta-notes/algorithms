@@ -17,7 +17,13 @@ graph
     style B, C, D, E, F opaque color white
     style A opaque color black
     note A above : $[1,2]$
-  step : הלולאה הראשית מגיעה ל־$E$, והוא לבן, ולכן מתחיל עץ חדש ו־$E$ מאפיר. הוא רואה את $F$, שהוא לבן, ולכן $F$ הבן שלו בעץ, ו־$F$ מאפיר.
+  step : הלולאה הראשית מגיעה ל־$E$, והוא לבן, ולכן מתחיל עץ חדש ו־$E$ מאפיר.
+    style B, C, D, F opaque color white
+    style E opaque color neutral-500
+    style A opaque color black
+    note A above : $[1,2]$
+    note E above : $[3,?]$
+  step : $E$ רואה את $F$, שהוא לבן, ולכן $F$ הבן שלו בעץ, ו־$F$ מאפיר.
     style B, C, D opaque color white
     style E, F opaque color neutral-500
     style A opaque color black
@@ -27,13 +33,29 @@ graph
     note F below : $[4,?]$
   step : $F$ רואה את $E$, אבל $E$ אפור, כלומר הוא אב קדמון של $F$, ולכן $F \to E$ היא קשת חוזרת. $F$ מתעלם ממנו ומשחיר, ואחריו משחיר $E$. זה העץ השני: $\lbrace E,F \rbrace$.\nהלולאה הראשית עוברת על $F$, אבל הוא כבר שחור, ולכן לא מתחילים ממנו כלום.
     style B, C, D opaque color white
+    style A opaque color black
+    style E, F opaque color neutral-500
+    style E -> F bold color green
+    style F -> E dashed color red
+    then
+    style F opaque color black
+    style E -> F bold color green/40
+    then
+    style E opaque color black
+    note A above : $[1,2]$
+    note E above : $[3,6]$
+    note F below : $[4,5]$
+  step : הלולאה הראשית מגיעה ל־$B$, והוא לבן, ולכן מתחיל עץ שלישי ו־$B$ מאפיר.
+    style C, D opaque color white
+    style B opaque color neutral-500
     style A, E, F opaque color black
     style E -> F bold color green/40
     style F -> E dashed color red
     note A above : $[1,2]$
+    note B above : $[7,?]$
     note E above : $[3,6]$
     note F below : $[4,5]$
-  step : הלולאה הראשית מגיעה ל־$B$, והוא לבן, ולכן מתחיל עץ שלישי ו־$B$ מאפיר. הוא רואה את $A$, אבל $A$ כבר שחור, ולכן $B$ מתעלם ממנו. $A$ הוא לא צאצא של $B$, והוא בעץ אחר, ולכן $B \to A$ היא קשת חוצה. אחר כך $B$ רואה את $C$, שהוא לבן, ולכן $C$ הבן שלו, ו־$C$ מאפיר.
+  step : $B$ רואה את $A$, אבל $A$ כבר שחור, ולכן $B$ מתעלם ממנו. $A$ הוא לא צאצא של $B$, והוא בעץ אחר, ולכן $B \to A$ היא קשת חוצה. אחר כך $B$ רואה את $C$, שהוא לבן, ולכן $C$ הבן שלו, ו־$C$ מאפיר.
     style D opaque color white
     style B, C opaque color neutral-500
     style A, E, F opaque color black
@@ -59,11 +81,44 @@ graph
     note D below : $[9,?]$
     note E above : $[3,6]$
     note F below : $[4,5]$
-  step : $D$ רואה שני שכנים, ושניהם לא לבנים. $B$ אפור, והוא אב קדמון של $D$, ולכן $D \to B$ היא קשת חוזרת. $E$ כבר שחור, והוא בעץ אחר, ולכן $D \to E$ היא קשת חוצה. שימו לב לקשת $D \to E$: היא בדיוק מה שהיה מכניס את $E$ לעץ הזה, לולא הסדר של הלולאה הראשית. $E$ כבר סיים בעץ של עצמו, ולכן הקשת הזו לא גוררת אותו לכאן. עכשיו $D$ משחיר, אחריו $C$, ואחריו $B$. זה העץ השלישי: $\lbrace B,C,D \rbrace$.\n$D$ ו־$C$ בלולאה הראשית כבר שחורים, ולכן הריצה נגמרה.
-    style A, B, C, D, E, F opaque color black
-    style E -> F, B -> C, C -> D bold color green/40
+  step : $D$ רואה שני שכנים, ושניהם לא לבנים. $B$ אפור, והוא אב קדמון של $D$, ולכן $D \to B$ היא קשת חוזרת. $E$ כבר שחור, והוא בעץ אחר, ולכן $D \to E$ היא קשת חוצה.
+    style B, C, D opaque color neutral-500
+    style A, E, F opaque color black
+    style E -> F bold color green/40
+    style B -> C, C -> D bold color green
     style F -> E, D -> B dashed color red
     style B -> A, C -> A, D -> E dashed color purple
+    note A above : $[1,2]$
+    note B above : $[7,?]$
+    note C below : $[8,?]$
+    note D below : $[9,?]$
+    note E above : $[3,6]$
+    note F below : $[4,5]$
+  step : שימו לב לקשת $D \to E$: היא בדיוק מה שהיה מכניס את $E$ לעץ הזה, לולא הסדר של הלולאה הראשית. $E$ כבר סיים בעץ של עצמו, ולכן הקשת הזו לא גוררת אותו לכאן.
+    style B, C, D opaque color neutral-500
+    style A, E, F opaque color black
+    style E -> F bold color green/40
+    style B -> C, C -> D bold color green
+    style F -> E, D -> B dashed color red
+    style B -> A, C -> A, D -> E dashed color purple
+    note A above : $[1,2]$
+    note B above : $[7,?]$
+    note C below : $[8,?]$
+    note D below : $[9,?]$
+    note E above : $[3,6]$
+    note F below : $[4,5]$
+  step : עכשיו $D$ משחיר, אחריו $C$, ואחריו $B$. זה העץ השלישי: $\lbrace B,C,D \rbrace$.\n$D$ ו־$C$ בלולאה הראשית כבר שחורים, ולכן הריצה נגמרה.
+    style B, C opaque color neutral-500
+    style A, D, E, F opaque color black
+    style E -> F, C -> D bold color green/40
+    style B -> C bold color green
+    style F -> E, D -> B dashed color red
+    style B -> A, C -> A, D -> E dashed color purple
+    then
+    style C opaque color black
+    style B -> C bold color green/40
+    then
+    style B opaque color black
     note A above : $[1,2]$
     note B above : $[7,12]$
     note C below : $[8,11]$

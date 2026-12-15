@@ -6,7 +6,10 @@ graph
   layout grid
     a  b  e
     c  .  d
-  step : $a$ מאפיר ומגלה את $b$: קשת עץ $a \to b$.
+  step : הריצה מתחילה ב־$a$, והוא מאפיר.
+    style b, c, d, e opaque color white
+    style a opaque color neutral-500
+  step : $a$ מגלה את $b$: קשת עץ $a \to b$.
     remove a -- b
     a -> b
     style c, d, e opaque color white
