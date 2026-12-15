@@ -93,7 +93,7 @@ row
       note 5 above : 6
       note 6 above : 7
       highlight 3 color orange
-  step : הרשימה של 4: מגדילים ב־1 את התאים של 5, של 6 ושל 7. (הרשימות של 5, 6 ו־7 ריקות, ולכן אין עליהן מה לעבור.) והנה, במעבר אחד על כל הקשתות קיבלנו את דרגות הכניסה של כולם.
+  step : הרשימה של 4: מגדילים ב־1 את התאים של 5, של 6 ושל 7.
     graph
       1 -> 2, 3
       2 -> 4
@@ -119,4 +119,70 @@ row
       highlight 4 color orange
       highlight 5 color orange
       highlight 6 color orange
+  step : הרשימה של 5 ריקה, ולכן אין מה לעדכן.
+    graph
+      1 -> 2, 3
+      2 -> 4
+      3 -> 4
+      4 -> 5, 6, 7
+      style 5 color green
+      fade 1, 2, 3, 4
+      layout grid
+        .  2  .  5
+        1  .  4  6
+        .  3  .  7
+    -> : אין כלום
+    array
+      | 0 | 1 | 1 | 2 | 1 | 1 | 1 | : indegree
+      note 0 above : 1
+      note 1 above : 2
+      note 2 above : 3
+      note 3 above : 4
+      note 4 above : 5
+      note 5 above : 6
+      note 6 above : 7
+  step : גם ל־6 אין קשתות שיוצאות ממנו, ולכן אין מה לעדכן.
+    graph
+      1 -> 2, 3
+      2 -> 4
+      3 -> 4
+      4 -> 5, 6, 7
+      style 6 color green
+      fade 1, 2, 3, 4, 5
+      layout grid
+        .  2  .  5
+        1  .  4  6
+        .  3  .  7
+    -> : אין כלום
+    array
+      | 0 | 1 | 1 | 2 | 1 | 1 | 1 | : indegree
+      note 0 above : 1
+      note 1 above : 2
+      note 2 above : 3
+      note 3 above : 4
+      note 4 above : 5
+      note 5 above : 6
+      note 6 above : 7
+  step : הרשימה של 7 ריקה, ולכן אין מה לעדכן.\nוהנה, במעבר אחד על כל הקשתות קיבלנו את דרגות הכניסה של כולם.
+    graph
+      1 -> 2, 3
+      2 -> 4
+      3 -> 4
+      4 -> 5, 6, 7
+      style 7 color green
+      fade 1, 2, 3, 4, 5, 6
+      layout grid
+        .  2  .  5
+        1  .  4  6
+        .  3  .  7
+    -> : אין כלום
+    array
+      | 0 | 1 | 1 | 2 | 1 | 1 | 1 | : indegree
+      note 0 above : 1
+      note 1 above : 2
+      note 2 above : 3
+      note 3 above : 4
+      note 4 above : 5
+      note 5 above : 6
+      note 6 above : 7
 ```
