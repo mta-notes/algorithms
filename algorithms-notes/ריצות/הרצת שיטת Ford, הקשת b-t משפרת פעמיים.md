@@ -1,0 +1,128 @@
+```sketcode
+column
+  gap 30
+  step : האתחול: $d[s]=0$, כל השאר אינסוף, ואין הורים.
+    graph
+      s -> a : 1
+      s -> b : 10
+      a -> b : 1
+      b -> t : 1
+      layout grid
+        .  a  .  .
+        s  .  b  t
+    matrix
+      $0$ $\infty$ $\infty$ $\infty$
+      - - - -
+      cols [s, a, b, t]
+      rows [d, p]
+      headers plain
+      highlight (0,0) color orange
+      highlight (1,0) color orange
+  step : Relax על $(s,b)$: $0+10=10<\infty$. משפר: $d[b]=10$, $p[b]=s$.
+    graph
+      s -> a : 1
+      s -> b : 10
+      a -> b : 1
+      b -> t : 1
+      style s -> b bold color green
+      layout grid
+        .  a  .  .
+        s  .  b  t
+    matrix
+      $0$ $\infty$ $10$ $\infty$
+      - - s -
+      cols [s, a, b, t]
+      rows [d, p]
+      headers plain
+      highlight (0,2) color orange
+      highlight (1,2) color orange
+  step : Relax על $(b,t)$: $10+1=11<\infty$. משפר: $d[t]=11$, $p[t]=b$.
+    graph
+      s -> a : 1
+      s -> b : 10
+      a -> b : 1
+      b -> t : 1
+      style s -> b, b -> t bold color green
+      layout grid
+        .  a  .  .
+        s  .  b  t
+    matrix
+      $0$ $\infty$ $10$ $11$
+      - - s b
+      cols [s, a, b, t]
+      rows [d, p]
+      headers plain
+      highlight (0,3) color orange
+      highlight (1,3) color orange
+  step : Relax על $(s,a)$: $0+1=1<\infty$. משפר: $d[a]=1$, $p[a]=s$.
+    graph
+      s -> a : 1
+      s -> b : 10
+      a -> b : 1
+      b -> t : 1
+      style s -> a, s -> b, b -> t bold color green
+      layout grid
+        .  a  .  .
+        s  .  b  t
+    matrix
+      $0$ $1$ $10$ $11$
+      - s s b
+      cols [s, a, b, t]
+      rows [d, p]
+      headers plain
+      highlight (0,1) color orange
+      highlight (1,1) color orange
+  step : Relax על $(a,b)$: $1+1=2<10$. משפר: $d[b]=2$, $p[b]=a$. $b$ השתפר, אז אולי גם $t$ יכול.
+    graph
+      s -> a : 1
+      s -> b : 10
+      a -> b : 1
+      b -> t : 1
+      style s -> a, a -> b, b -> t bold color green
+      layout grid
+        .  a  .  .
+        s  .  b  t
+    matrix
+      $0$ $1$ $2$ $11$
+      - s a b
+      cols [s, a, b, t]
+      rows [d, p]
+      headers plain
+      highlight (0,2) color orange
+      highlight (1,2) color orange
+  step : Relax על $(b,t)$: $2+1=3<11$. משפר: $d[t]=3$, $p[t]=b$. אותה קשת שיפרה פעם שנייה.
+    graph
+      s -> a : 1
+      s -> b : 10
+      a -> b : 1
+      b -> t : 1
+      style s -> a, a -> b, b -> t bold color green
+      layout grid
+        .  a  .  .
+        s  .  b  t
+    matrix
+      $0$ $1$ $2$ $3$
+      - s a b
+      cols [s, a, b, t]
+      rows [d, p]
+      headers plain
+      highlight (0,3) color orange
+      highlight (1,3) color orange
+  step : אין עוד קשת משפרת, והשיטה עוצרת.
+    graph
+      s -> a : 1
+      s -> b : 10
+      a -> b : 1
+      b -> t : 1
+      style s -> a, a -> b, b -> t bold color green
+      style s, a, b, t color green
+      layout grid
+        .  a  .  .
+        s  .  b  t
+    matrix
+      $0$ $1$ $2$ $3$
+      - s a b
+      cols [s, a, b, t]
+      rows [d, p]
+      headers plain
+```

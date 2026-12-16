@@ -554,8 +554,11 @@ for i, line in enumerate(lines):
     if line.strip().lstrip("> ").startswith("```mermaid"):
         report("mermaid block: draw it with Sketcode instead", i)
 
-# No references to the slides/reader in reader-facing text (allowed only inside ==...== check markers)
+# No references to the slides/reader in reader-facing text (allowed only inside ==...== check markers,
+# and in a note of Niv's, which says whether something was only in the slides or only in the recording)
 for i, line in enumerate(lines):
+    if line.startswith("> **הערה של ניב:**"):
+        continue
     visible = re.sub(r"==.*?==", "", line)
     if re.search(r"שקף|שקפים|השקפים|מצגת|מצגות|מקראה|המקראה", visible):
         report(f"reference to slides/reader outside ==...==: {line[:70]}", i)
