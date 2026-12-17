@@ -2,336 +2,336 @@
 row
   gap 50
   separate line
-  step : בשתי הריצות מתחילים מקודקוד 1, שהוא ברמה 0.
+  step : בשתי הריצות מתחילים מקודקוד $a$, שהוא ברמה 0.
     graph
-      1 -- 2
-      2 -- 3
-      2 -- 4
-      3 -- 5
-      3 -- 6
-      6 -- 7
-      4 -- 6
-      style 1 color orange
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $\infty$
-      note 3 at 0, -35 : $\infty$
-      note 4 at 0, 36 : $\infty$
-      note 5 at 0, -35 : $\infty$
-      note 6 at 0, -35 : $\infty$
-      note 7 at 0, 36 : $\infty$
+      a -- b
+      b -- c
+      b -- e
+      c -- f
+      c -- g
+      g -- h
+      e -- g
+      style a color orange
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $\infty$
+      note c at 0, -35 : $\infty$
+      note e at 0, 36 : $\infty$
+      note f at 0, -35 : $\infty$
+      note g at 0, -35 : $\infty$
+      note h at 0, 36 : $\infty$
       title : גרף דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
     graph
-      1 -- 2
-      2 -- 3
-      2 -- 4
-      3 -- 5
-      3 -- 6
-      4 -- 7
-      6 -- 7
-      style 1 color orange
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $\infty$
-      note 3 at 0, -35 : $\infty$
-      note 4 at 0, 36 : $\infty$
-      note 5 at 0, -35 : $\infty$
-      note 6 at 0, -35 : $\infty$
-      note 7 at 0, 36 : $\infty$
+      a -- b
+      b -- c
+      b -- e
+      c -- f
+      c -- g
+      e -- h
+      g -- h
+      style a color orange
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $\infty$
+      note c at 0, -35 : $\infty$
+      note e at 0, 36 : $\infty$
+      note f at 0, -35 : $\infty$
+      note g at 0, -35 : $\infty$
+      note h at 0, 36 : $\infty$
       title : גרף שאינו דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
-  step : רמה 1: 1 מגלה את 2.
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
+  step : רמה 1: $a$ מגלה את $b$.
     graph
-      1 -> 2
-      2 -- 3
-      2 -- 4
-      3 -- 5
-      3 -- 6
-      6 -- 7
-      4 -- 6
-      style 1, 2 color orange
-      style 1 -> 2 bold color green
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $\infty$
-      note 4 at 0, 36 : $\infty$
-      note 5 at 0, -35 : $\infty$
-      note 6 at 0, -35 : $\infty$
-      note 7 at 0, 36 : $\infty$
+      a -> b
+      b -- c
+      b -- e
+      c -- f
+      c -- g
+      g -- h
+      e -- g
+      style a, b color orange
+      style a -> b bold color green
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $\infty$
+      note e at 0, 36 : $\infty$
+      note f at 0, -35 : $\infty$
+      note g at 0, -35 : $\infty$
+      note h at 0, 36 : $\infty$
       title : גרף דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
     graph
-      1 -> 2
-      2 -- 3
-      2 -- 4
-      3 -- 5
-      3 -- 6
-      4 -- 7
-      6 -- 7
-      style 1, 2 color orange
-      style 1 -> 2 bold color green
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $\infty$
-      note 4 at 0, 36 : $\infty$
-      note 5 at 0, -35 : $\infty$
-      note 6 at 0, -35 : $\infty$
-      note 7 at 0, 36 : $\infty$
+      a -> b
+      b -- c
+      b -- e
+      c -- f
+      c -- g
+      e -- h
+      g -- h
+      style a, b color orange
+      style a -> b bold color green
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $\infty$
+      note e at 0, 36 : $\infty$
+      note f at 0, -35 : $\infty$
+      note g at 0, -35 : $\infty$
+      note h at 0, 36 : $\infty$
       title : גרף שאינו דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
-  step : רמה 2: 2 מגלה את 3 ואת 4.
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
+  step : רמה 2: $b$ מגלה את $c$ ואת $e$.
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -- 5
-      3 -- 6
-      6 -- 7
-      4 -- 6
-      style 1, 2, 3, 4 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4 bold color green
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $\infty$
-      note 6 at 0, -35 : $\infty$
-      note 7 at 0, 36 : $\infty$
+      a -> b
+      b -> c
+      b -> e
+      c -- f
+      c -- g
+      g -- h
+      e -- g
+      style a, b, c, e color orange
+      style a -> b, b -> c, b -> e bold color green
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $\infty$
+      note g at 0, -35 : $\infty$
+      note h at 0, 36 : $\infty$
       title : גרף דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -- 5
-      3 -- 6
-      4 -- 7
-      6 -- 7
-      style 1, 2, 3, 4 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4 bold color green
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $\infty$
-      note 6 at 0, -35 : $\infty$
-      note 7 at 0, 36 : $\infty$
+      a -> b
+      b -> c
+      b -> e
+      c -- f
+      c -- g
+      e -- h
+      g -- h
+      style a, b, c, e color orange
+      style a -> b, b -> c, b -> e bold color green
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $\infty$
+      note g at 0, -35 : $\infty$
+      note h at 0, 36 : $\infty$
       title : גרף שאינו דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
-  step : רמה 3: 3 מגלה את 5 ואת 6, ובגרף השני 4 מגלה את 7.
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
+  step : רמה 3: $c$ מגלה את $f$ ואת $g$, ובגרף השני $e$ מגלה את $h$.
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -> 5
-      3 -> 6
-      6 -- 7
-      4 -- 6
-      style 1, 2, 3, 4, 5, 6 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4, 3 -> 5, 3 -> 6 bold color green
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $3$
-      note 6 at 0, -35 : $3$
-      note 7 at 0, 36 : $\infty$
+      a -> b
+      b -> c
+      b -> e
+      c -> f
+      c -> g
+      g -- h
+      e -- g
+      style a, b, c, e, f, g color orange
+      style a -> b, b -> c, b -> e, c -> f, c -> g bold color green
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $3$
+      note g at 0, -35 : $3$
+      note h at 0, 36 : $\infty$
       title : גרף דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -> 5
-      3 -> 6
-      4 -> 7
-      6 -- 7
-      style 1, 2, 3, 4, 5, 6, 7 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4, 3 -> 5, 3 -> 6, 4 -> 7 bold color green
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $3$
-      note 6 at 0, -35 : $3$
-      note 7 at 0, 36 : $3$
+      a -> b
+      b -> c
+      b -> e
+      c -> f
+      c -> g
+      e -> h
+      g -- h
+      style a, b, c, e, f, g, h color orange
+      style a -> b, b -> c, b -> e, c -> f, c -> g, e -> h bold color green
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $3$
+      note g at 0, -35 : $3$
+      note h at 0, 36 : $3$
       title : גרף שאינו דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
-  step : רמה 4: בגרף הדו־צדדי 6 מגלה את 7. בגרף השני אין יותר מה לגלות.
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
+  step : רמה 4: בגרף הדו־צדדי $g$ מגלה את $h$. בגרף השני אין יותר מה לגלות.
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -> 5
-      3 -> 6
-      6 -> 7
-      4 -- 6
-      style 1, 2, 3, 4, 5, 6, 7 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4, 3 -> 5, 3 -> 6, 6 -> 7 bold color green
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $3$
-      note 6 at 0, -35 : $3$
-      note 7 at 0, 36 : $4$
+      a -> b
+      b -> c
+      b -> e
+      c -> f
+      c -> g
+      g -> h
+      e -- g
+      style a, b, c, e, f, g, h color orange
+      style a -> b, b -> c, b -> e, c -> f, c -> g, g -> h bold color green
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $3$
+      note g at 0, -35 : $3$
+      note h at 0, 36 : $4$
       title : גרף דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -> 5
-      3 -> 6
-      4 -> 7
-      6 -- 7
-      style 1, 2, 3, 4, 5, 6, 7 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4, 3 -> 5, 3 -> 6, 4 -> 7 bold color green
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $3$
-      note 6 at 0, -35 : $3$
-      note 7 at 0, 36 : $3$
+      a -> b
+      b -> c
+      b -> e
+      c -> f
+      c -> g
+      e -> h
+      g -- h
+      style a, b, c, e, f, g, h color orange
+      style a -> b, b -> c, b -> e, c -> f, c -> g, e -> h bold color green
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $3$
+      note g at 0, -35 : $3$
+      note h at 0, 36 : $3$
       title : גרף שאינו דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
-  step : עכשיו ההבדל: הצלע $\lbrace 4,6\rbrace$ מחברת את רמה 2 לרמה 3, אבל הצלע $\lbrace 6,7\rbrace$ בגרף השני מחברת שני קודקודים באותה רמה.
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
+  step : עכשיו ההבדל: הצלע $\lbrace e,g\rbrace$ מחברת את רמה 2 לרמה 3, אבל הצלע $\lbrace g,h\rbrace$ בגרף השני מחברת שני קודקודים באותה רמה.
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -> 5
-      3 -> 6
-      6 -> 7
-      4 -- 6
-      style 1, 2, 3, 4, 5, 6, 7 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4, 3 -> 5, 3 -> 6, 6 -> 7 bold color green
-      style 4 -- 6 bold color blue
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $3$
-      note 6 at 0, -35 : $3$
-      note 7 at 0, 36 : $4$
+      a -> b
+      b -> c
+      b -> e
+      c -> f
+      c -> g
+      g -> h
+      e -- g
+      style a, b, c, e, f, g, h color orange
+      style a -> b, b -> c, b -> e, c -> f, c -> g, g -> h bold color green
+      style e -- g bold color blue
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $3$
+      note g at 0, -35 : $3$
+      note h at 0, 36 : $4$
       title : גרף דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -> 5
-      3 -> 6
-      4 -> 7
-      6 -- 7
-      style 1, 2, 3, 4, 5, 6, 7 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4, 3 -> 5, 3 -> 6, 4 -> 7 bold color green
-      style 6 -- 7 bold color red
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $3$
-      note 6 at 0, -35 : $3$
-      note 7 at 0, 36 : $3$
+      a -> b
+      b -> c
+      b -> e
+      c -> f
+      c -> g
+      e -> h
+      g -- h
+      style a, b, c, e, f, g, h color orange
+      style a -> b, b -> c, b -> e, c -> f, c -> g, e -> h bold color green
+      style g -- h bold color red
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $3$
+      note g at 0, -35 : $3$
+      note h at 0, 36 : $3$
       title : גרף שאינו דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
   step : לכן בגרף הראשון התשובה ״כן״, והצדדים הם הרמות הזוגיות (הצבועות) והאי־זוגיות. בגרף השני התשובה ״לא״.
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -> 5
-      3 -> 6
-      6 -> 7
-      4 -- 6
-      style 1, 2, 3, 4, 5, 6, 7 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4, 3 -> 5, 3 -> 6, 6 -> 7 bold color green
-      style 4 -- 6 bold color blue
-      style 1, 3, 4, 7 opaque color amber
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $3$
-      note 6 at 0, -35 : $3$
-      note 7 at 0, 36 : $4$
+      a -> b
+      b -> c
+      b -> e
+      c -> f
+      c -> g
+      g -> h
+      e -- g
+      style a, b, c, e, f, g, h color orange
+      style a -> b, b -> c, b -> e, c -> f, c -> g, g -> h bold color green
+      style e -- g bold color blue
+      style a, c, e, h opaque color amber
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $3$
+      note g at 0, -35 : $3$
+      note h at 0, 36 : $4$
       title : גרף דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
     graph
-      1 -> 2
-      2 -> 3
-      2 -> 4
-      3 -> 5
-      3 -> 6
-      4 -> 7
-      6 -- 7
-      style 1, 2, 3, 4, 5, 6, 7 color orange
-      style 1 -> 2, 2 -> 3, 2 -> 4, 3 -> 5, 3 -> 6, 4 -> 7 bold color green
-      style 6 -- 7 bold color red
-      note 1 at 0, -35 : $0$
-      note 2 at 0, -35 : $1$
-      note 3 at 0, -35 : $2$
-      note 4 at 0, 36 : $2$
-      note 5 at 0, -35 : $3$
-      note 6 at 0, -35 : $3$
-      note 7 at 0, 36 : $3$
+      a -> b
+      b -> c
+      b -> e
+      c -> f
+      c -> g
+      e -> h
+      g -- h
+      style a, b, c, e, f, g, h color orange
+      style a -> b, b -> c, b -> e, c -> f, c -> g, e -> h bold color green
+      style g -- h bold color red
+      note a at 0, -35 : $0$
+      note b at 0, -35 : $1$
+      note c at 0, -35 : $2$
+      note e at 0, 36 : $2$
+      note f at 0, -35 : $3$
+      note g at 0, -35 : $3$
+      note h at 0, 36 : $3$
       title : גרף שאינו דו־צדדי
       layout grid
-        1  .  .  5  .
-        .  .  3  .  .
-        .  2  .  6  .
-        .  .  4  .  7
+        a  .  .  f  .
+        .  .  c  .  .
+        .  b  .  g  .
+        .  .  e  .  h
 ```

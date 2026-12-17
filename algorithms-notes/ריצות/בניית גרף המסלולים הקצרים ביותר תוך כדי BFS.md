@@ -3,380 +3,380 @@ column
   gap 34
   step : קשת שנכנסת גם לעץ וגם לגרף תיצבע בירוק, וקשת שנכנסת רק לגרף תיצבע בסגול. בהתחלה רק $s$ בתור.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
       style s color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $\infty$
-      note 2 at -27, -25 : $\infty$
-      note 3 at 0, 36 : $\infty$
-      note 4 at 0, -35 : $\infty$
-      note 5 at 30, 26 : $\infty$
-      note 6 at 0, 36 : $\infty$
-      note 7 at 0, -35 : $\infty$
-      note 8 at 36, 0 : $\infty$
+      note a at 0, -35 : $\infty$
+      note b at -27, -25 : $\infty$
+      note c at 0, 36 : $\infty$
+      note e at 0, -35 : $\infty$
+      note f at 30, 26 : $\infty$
+      note g at 0, 36 : $\infty$
+      note h at 0, -35 : $\infty$
+      note i at 36, 0 : $\infty$
       ring s color orange
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
       [s]
       title : התור Q
-  step : $s$ רואה את 1, 2 ו־3, שהם אינסוף. כולם הבנים שלו, והקשתות נכנסות גם לעץ וגם לגרף.
+  step : $s$ רואה את $a$, $b$ ו־$c$, שהם אינסוף. כולם הבנים שלו, והקשתות נכנסות גם לעץ וגם לגרף.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3 color orange
-      style s -> 1, s -> 2, s -> 3 bold color green
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c color orange
+      style s -> a, s -> b, s -> c bold color green
       ring s color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $\infty$
-      note 5 at 30, 26 : $\infty$
-      note 6 at 0, 36 : $\infty$
-      note 7 at 0, -35 : $\infty$
-      note 8 at 36, 0 : $\infty$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $\infty$
+      note f at 30, 26 : $\infty$
+      note g at 0, 36 : $\infty$
+      note h at 0, -35 : $\infty$
+      note i at 36, 0 : $\infty$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
-      [1, 2, 3]
+      [a, b, c]
       title : התור Q
-  step : 1 מגלה את 4 ו־5. את 2 הוא לא מוסיף: $d[2]=1$, ולא $d[1]+1=2$.
+  step : $a$ מגלה את $e$ ו־$f$. את $b$ הוא לא מוסיף: $d[b]=1$, ולא $d[a]+1=2$.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3, 4, 5 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5 bold color green
-      style 1 -> 2 dashed color red
-      ring 1 color orange
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c, e, f color orange
+      style s -> a, s -> b, s -> c, a -> e, a -> f bold color green
+      style a -> b dashed color red
+      ring a color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $2$
-      note 5 at 30, 26 : $2$
-      note 6 at 0, 36 : $\infty$
-      note 7 at 0, -35 : $\infty$
-      note 8 at 36, 0 : $\infty$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $2$
+      note f at 30, 26 : $2$
+      note g at 0, 36 : $\infty$
+      note h at 0, -35 : $\infty$
+      note i at 36, 0 : $\infty$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
-      [2, 3, 4, 5]
+      [b, c, e, f]
       title : התור Q
-  step : 2 רואה ש־5 לא אינסוף, אבל $d[5]=d[2]+1$, ולכן הקשת נכנסת לגרף בלבד: ל־5 כבר יש הורה. את 6 הוא מגלה.
+  step : $b$ רואה ש־$f$ לא אינסוף, אבל $d[f]=d[b]+1$, ולכן הקשת נכנסת לגרף בלבד: ל־$f$ כבר יש הורה. את $g$ הוא מגלה.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3, 4, 5, 6 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6 bold color green
-      style 2 -> 5 bold color purple
-      ring 2 color orange
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c, e, f, g color orange
+      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g bold color green
+      style b -> f bold color purple
+      ring b color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $2$
-      note 5 at 30, 26 : $2$
-      note 6 at 0, 36 : $2$
-      note 7 at 0, -35 : $\infty$
-      note 8 at 36, 0 : $\infty$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $2$
+      note f at 30, 26 : $2$
+      note g at 0, 36 : $2$
+      note h at 0, -35 : $\infty$
+      note i at 36, 0 : $\infty$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
-      [3, 4, 5, 6]
+      [c, e, f, g]
       title : התור Q
-  step : 3 רואה את 6 ברמה העוקבת שלו, אבל 2 הקדים אותו. הקשת נכנסת לגרף בלבד.
+  step : $c$ רואה את $g$ ברמה העוקבת שלו, אבל $b$ הקדים אותו. הקשת נכנסת לגרף בלבד.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3, 4, 5, 6 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6 bold color green
-      style 2 -> 5, 3 -> 6 bold color purple
-      ring 3 color orange
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c, e, f, g color orange
+      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g bold color green
+      style b -> f, c -> g bold color purple
+      ring c color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $2$
-      note 5 at 30, 26 : $2$
-      note 6 at 0, 36 : $2$
-      note 7 at 0, -35 : $\infty$
-      note 8 at 36, 0 : $\infty$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $2$
+      note f at 30, 26 : $2$
+      note g at 0, 36 : $2$
+      note h at 0, -35 : $\infty$
+      note i at 36, 0 : $\infty$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
-      [4, 5, 6]
+      [e, f, g]
       title : התור Q
-  step : 4 מגלה את 7. את 5 הוא לא מוסיף: 4 ו־5 באותה רמה.
+  step : $e$ מגלה את $h$. את $f$ הוא לא מוסיף: $e$ ו־$f$ באותה רמה.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3, 4, 5, 6, 7 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7 bold color green
-      style 2 -> 5, 3 -> 6 bold color purple
-      style 4 -> 5 dashed color red
-      ring 4 color orange
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c, e, f, g, h color orange
+      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h bold color green
+      style b -> f, c -> g bold color purple
+      style e -> f dashed color red
+      ring e color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $2$
-      note 5 at 30, 26 : $2$
-      note 6 at 0, 36 : $2$
-      note 7 at 0, -35 : $3$
-      note 8 at 36, 0 : $\infty$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $2$
+      note f at 30, 26 : $2$
+      note g at 0, 36 : $2$
+      note h at 0, -35 : $3$
+      note i at 36, 0 : $\infty$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
-      [5, 6, 7]
+      [f, g, h]
       title : התור Q
-  step : 5 מגלה את 8. את 6 הוא לא מוסיף: 5 ו־6 באותה רמה.
+  step : $f$ מגלה את $i$. את $g$ הוא לא מוסיף: $f$ ו־$g$ באותה רמה.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
-      style 2 -> 5, 3 -> 6 bold color purple
-      style 5 -> 6 dashed color red
-      ring 5 color orange
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c, e, f, g, h, i color orange
+      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
+      style b -> f, c -> g bold color purple
+      style f -> g dashed color red
+      ring f color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $2$
-      note 5 at 30, 26 : $2$
-      note 6 at 0, 36 : $2$
-      note 7 at 0, -35 : $3$
-      note 8 at 36, 0 : $3$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $2$
+      note f at 30, 26 : $2$
+      note g at 0, 36 : $2$
+      note h at 0, -35 : $3$
+      note i at 36, 0 : $3$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
-      [6, 7, 8]
+      [g, h, i]
       title : התור Q
-  step : 6 רואה את 8, שהוא לא אינסוף, אבל $d[8]=d[6]+1$. הקשת נכנסת לגרף בלבד.
+  step : $g$ רואה את $i$, שהוא לא אינסוף, אבל $d[i]=d[g]+1$. הקשת נכנסת לגרף בלבד.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
-      style 2 -> 5, 3 -> 6, 6 -> 8 bold color purple
-      ring 6 color orange
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c, e, f, g, h, i color orange
+      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
+      style b -> f, c -> g, g -> i bold color purple
+      ring g color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $2$
-      note 5 at 30, 26 : $2$
-      note 6 at 0, 36 : $2$
-      note 7 at 0, -35 : $3$
-      note 8 at 36, 0 : $3$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $2$
+      note f at 30, 26 : $2$
+      note g at 0, 36 : $2$
+      note h at 0, -35 : $3$
+      note i at 36, 0 : $3$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
-      [7, 8]
+      [h, i]
       title : התור Q
-  step : 7 רואה את 5 ואת 8. אף אחד מהם לא ברמה העוקבת שלו, ולכן שום קשת לא נוספת.
+  step : $h$ רואה את $f$ ואת $i$. אף אחד מהם לא ברמה העוקבת שלו, ולכן שום קשת לא נוספת.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
-      style 2 -> 5, 3 -> 6, 6 -> 8 bold color purple
-      style 7 -> 5, 7 -> 8 dashed color red
-      ring 7 color orange
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c, e, f, g, h, i color orange
+      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
+      style b -> f, c -> g, g -> i bold color purple
+      style h -> f, h -> i dashed color red
+      ring h color orange
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $2$
-      note 5 at 30, 26 : $2$
-      note 6 at 0, 36 : $2$
-      note 7 at 0, -35 : $3$
-      note 8 at 36, 0 : $3$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $2$
+      note f at 30, 26 : $2$
+      note g at 0, 36 : $2$
+      note h at 0, -35 : $3$
+      note i at 36, 0 : $3$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
-      [8]
+      [i]
       title : התור Q
-  step : ל־8 אין שכנים, והתור התרוקן. כל הקשתות הצבועות, הירוקות והסגולות, הן גרף המק״בים. הירוקות לבדן הן העץ.
+  step : ל־$i$ אין שכנים, והתור התרוקן. כל הקשתות הצבועות, הירוקות והסגולות, הן גרף המק״בים. הירוקות לבדן הן העץ.
     graph
-      s -> 1
-      s -> 2
-      s -> 3
-      1 -> 2
-      1 -> 4
-      1 -> 5
-      2 -> 5
-      2 -> 6
-      3 -> 6
-      4 -> 5
-      4 -> 7
-      5 -> 6
-      5 -> 8
-      6 -> 8
-      7 -> 5
-      7 -> 8
-      style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
-      style 2 -> 5, 3 -> 6, 6 -> 8 bold color purple
+      s -> a
+      s -> b
+      s -> c
+      a -> b
+      a -> e
+      a -> f
+      b -> f
+      b -> g
+      c -> g
+      e -> f
+      e -> h
+      f -> g
+      f -> i
+      g -> i
+      h -> f
+      h -> i
+      style s, a, b, c, e, f, g, h, i color orange
+      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
+      style b -> f, c -> g, g -> i bold color purple
       note s at -36, 0 : $0$
-      note 1 at 0, -35 : $1$
-      note 2 at -27, -25 : $1$
-      note 3 at 0, 36 : $1$
-      note 4 at 0, -35 : $2$
-      note 5 at 30, 26 : $2$
-      note 6 at 0, 36 : $2$
-      note 7 at 0, -35 : $3$
-      note 8 at 36, 0 : $3$
+      note a at 0, -35 : $1$
+      note b at -27, -25 : $1$
+      note c at 0, 36 : $1$
+      note e at 0, -35 : $2$
+      note f at 30, 26 : $2$
+      note g at 0, 36 : $2$
+      note h at 0, -35 : $3$
+      note i at 36, 0 : $3$
       layout grid
-        .  1  4  7
-        s  2  5  8
-        .  3  6  .
+        .  a  e  h
+        s  b  f  i
+        .  c  g  .
     queue
       []
       title : התור Q
