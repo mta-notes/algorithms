@@ -1,7 +1,7 @@
 ```sketcode
 column
   gap 30
-  step : $S$ מקבל, מן הסתם, 0, ונכנס לתור. בינתיים כל השאר אינסוף.
+  step : $S$ מקבל 0, ונכנס לתור. בינתיים כל השאר אינסוף.
     graph
       B -- S
       A -- B
@@ -114,7 +114,7 @@ column
       [C, D, E]
       title : התור Q
       highlight 2 color orange
-  step : $C$ יוצא. גם הוא רואה את $E$, אבל כבר הוענק לו הערך 3, ו־$C$ לא ייגע בו.
+  step : $C$ יוצא. הוא מסתכל גם על $B$ וגם על $E$, אבל שניהם לא אינסוף כי כבר ביקרו בהם, ולכן $C$ לא יעשה להם כלום.
     graph
       S -> B
       B -> A
@@ -137,11 +137,12 @@ column
       cols [S, A, B, C, D, E, F]
       rows [$d$]
       headers plain
+      highlight (0,2) color red
       highlight (0,5) color red
     queue
       [D, E]
       title : התור Q
-  step : $D$ יוצא, ואותו דבר קורה גם לו: $E$ כבר לא אינסוף.
+  step : $D$ יוצא, ואותו דבר קורה גם לו: הוא מסתכל גם על $B$ וגם על $E$, אבל שניהם כבר לא אינסוף.
     graph
       S -> B
       B -> A
@@ -164,11 +165,12 @@ column
       cols [S, A, B, C, D, E, F]
       rows [$d$]
       headers plain
+      highlight (0,2) color red
       highlight (0,5) color red
     queue
       [E]
       title : התור Q
-  step : $E$ יוצא, ואין לו שכנים שהם אינסוף. התור ריק, והאלגוריתם מסתיים.
+  step : $E$ יוצא. הוא מסתכל על $C$ , על $D$ ועל $A$, אבל אין לו שכנים שהם אינסוף. התור ריק, והאלגוריתם מסתיים.
     graph
       S -> B
       B -> A
@@ -190,6 +192,9 @@ column
       cols [S, A, B, C, D, E, F]
       rows [$d$]
       headers plain
+      highlight (0,1) color red
+      highlight (0,3) color red
+      highlight (0,4) color red
     queue
       []
       title : התור Q

@@ -15,9 +15,9 @@ row
       note c at 0, 36 : $\infty$
       note x at 0, -35 : $\infty$
       layout grid
-        .  a  .  x
-        s  .  .  .
-        .  b  c  .
+        .  a  x
+        s  .  .
+        .  b  c
     stack
       [s]
       title : המחסנית
@@ -37,9 +37,9 @@ row
       note c at 0, 36 : $\infty$
       note x at 0, -35 : $\infty$
       layout grid
-        .  a  .  x
-        s  .  .  .
-        .  b  c  .
+        .  a  x
+        s  .  .
+        .  b  c
     stack
       [a, b]
       title : המחסנית
@@ -59,9 +59,9 @@ row
       note c at 0, 36 : $2$
       note x at 0, -35 : $\infty$
       layout grid
-        .  a  .  x
-        s  .  .  .
-        .  b  c  .
+        .  a  x
+        s  .  .
+        .  b  c
     stack
       [a, c]
       title : המחסנית
@@ -81,13 +81,13 @@ row
       note c at 0, 36 : $2$
       note x at 0, -35 : $3$
       layout grid
-        .  a  .  x
-        s  .  .  .
-        .  b  c  .
+        .  a  x
+        s  .  .
+        .  b  c
     stack
       [a, x]
       title : המחסנית
-  step : $x$ יוצא, ואין לו שכנים.
+  step : $x$ יוצא, ואין לו שכנים שצריך לטפל בהם.
     graph
       s -> a
       s -> b
@@ -103,9 +103,9 @@ row
       note c at 0, 36 : $2$
       note x at 0, -35 : $3$
       layout grid
-        .  a  .  x
-        s  .  .  .
-        .  b  c  .
+        .  a  x
+        s  .  .
+        .  b  c
     stack
       [a]
       title : המחסנית
@@ -127,9 +127,9 @@ row
       note c at 0, 36 : $2$
       note x at 0, -35 : $3$
       layout grid
-        .  a  .  x
-        s  .  .  .
-        .  b  c  .
+        .  a  x
+        s  .  .
+        .  b  c
     stack
       []
       title : המחסנית
