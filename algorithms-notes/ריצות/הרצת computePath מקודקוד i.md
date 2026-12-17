@@ -36,7 +36,7 @@ column
       e -> h
       f -> i
       style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
-      style f -> i bold color orange
+      style i -> f bold color orange
       style i color orange
       ptr u -> f at 36, -38
       layout grid
@@ -62,7 +62,7 @@ column
       e -> h
       f -> i
       style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
-      style a -> f, f -> i bold color orange
+      style i -> f -> a bold color orange
       style f, i color orange
       ptr u -> a above
       layout grid
@@ -88,7 +88,7 @@ column
       e -> h
       f -> i
       style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
-      style s -> a, a -> f, f -> i bold color orange
+      style i -> f -> a -> s bold color orange
       style a, f, i color orange
       ptr u -> s left
       layout grid
@@ -114,7 +114,7 @@ column
       e -> h
       f -> i
       style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
-      style s -> a, a -> f, f -> i bold color orange
+      style i -> f -> a -> s bold color orange
       style s, a, f, i color orange
       layout grid
         .  a  e  h
