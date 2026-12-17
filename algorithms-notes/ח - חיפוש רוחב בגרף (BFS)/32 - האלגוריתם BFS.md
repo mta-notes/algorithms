@@ -1,5 +1,5 @@
 ---
-publish: false
+publish: true
 url: bfs/32-the-bfs-algorithm
 ---
 # חלק 32: האלגוריתם BFS
