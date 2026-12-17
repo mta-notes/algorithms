@@ -12,6 +12,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
+      ring s color orange
       layout grid
         .  a  .  b
         s  .  .  .

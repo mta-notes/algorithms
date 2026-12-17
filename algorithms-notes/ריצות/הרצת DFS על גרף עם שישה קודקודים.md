@@ -1,142 +1,142 @@
 ```sketcode
 graph
-  A -> B
-  A -> D
-  A -> C
-  B -> D
-  C -> D
-  E -> D
-  E -> F
+  a -> b
+  a -> d
+  a -> c
+  b -> d
+  c -> d
+  e -> d
+  e -> f
   layout grid
-    A  B  E
-    C  D  F
-  step : הלולאה הראשית מתחילה ב־$A$. הוא לבן, ולכן היא מפעילה VISIT(A), ו־$A$ נצבע באפור.
-    style B, D, C, E, F opaque color white
-    style A opaque color neutral-500
-    ring A color orange
-  step : עכשיו VISIT(A) עוברת על השכנים של $A$ לפי הסדר. הראשון הוא $B$, והוא לבן, ולכן קוראים ל־VISIT(B), ו־$B$ נצבע באפור.
-    style D, C, E, F opaque color white
-    style A, B opaque color neutral-500
-    style A -> B bold color green
-    ring B color orange
-  step : השכן היחיד של $B$ הוא $D$, והוא לבן, ולכן VISIT(D), ו־$D$ נצבע באפור. שימו לב לעומק של הרקורסיה: הלולאה הראשית קראה ל־$A$, שקרא ברקורסיה ל־$B$, שקרא ברקורסיה ל־$D$. אני כבר נמצאת בעומק 4.
-    style C, E, F opaque color white
-    style A, B, D opaque color neutral-500
-    style A -> B, B -> D bold color green
-    ring D color orange
-  step : ל־$D$ אין שכנים, ולכן הוא נצבע בשחור.
-    style C, E, F opaque color white
-    style A, B opaque color neutral-500
-    style D opaque color black
-    style A -> B, B -> D bold color green
-    ring D color orange
-  step : והרקורסיה חוזרת ל־$B$.
-    style C, E, F opaque color white
-    style A, B opaque color neutral-500
-    style D opaque color black
-    style B -> D bold color green/40
-    style A -> B bold color green
-    ring B color orange
-  step : גם ל־$B$ אין עוד שכנים, ולכן הוא נצבע בשחור.
-    style C, E, F opaque color white
-    style A opaque color neutral-500
-    style B, D opaque color black
-    style B -> D bold color green/40
-    style A -> B bold color green
-    ring B color orange
-  step : והרקורסיה חוזרת ל־$A$.
-    style C, E, F opaque color white
-    style A opaque color neutral-500
-    style B, D opaque color black
-    style A -> B, B -> D bold color green/40
-    ring A color orange
-  step : עכשיו $A$ ממשיך לשכן הבא שלו, $D$, ו־$D$ כבר שחור, ולכן לא נוגעים בו.
-    style C, E, F opaque color white
-    style A opaque color neutral-500
-    style B, D opaque color black
-    style A -> B, B -> D bold color green/40
-    ring A color orange
-  step : השכן הבא של $A$ הוא $C$, והוא לבן, ולכן VISIT(C), ו־$C$ נצבע באפור.
-    style E, F opaque color white
-    style A, C opaque color neutral-500
-    style B, D opaque color black
-    style A -> B, B -> D bold color green/40
-    style A -> C bold color green
-    ring C color orange
-  step : השכן היחיד של $C$ הוא $D$, אבל הוא שחור, ולכן לא נוגעים בו.
-    style E, F opaque color white
-    style A, C opaque color neutral-500
-    style B, D opaque color black
-    style A -> B, B -> D bold color green/40
-    style A -> C bold color green
-    ring C color orange
-  step : אין ל־$C$ עוד שכנים, ולכן הוא נצבע בשחור.
-    style E, F opaque color white
-    style A opaque color neutral-500
-    style B, D, C opaque color black
-    style A -> B, B -> D bold color green/40
-    style A -> C bold color green
-    ring C color orange
-  step : הרקורסיה חוזרת ל־$A$.
-    style E, F opaque color white
-    style A opaque color neutral-500
-    style B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-    ring A color orange
-  step : ל־$A$ אין עוד שכנים, ולכן גם הוא נצבע בשחור.
-    style E, F opaque color white
-    style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-    ring A color orange
-  step : סיימנו עם $A$. חוזרים ללולאה הראשית. $B$ שחור, ולכן אין מה לעשות איתו.
-    style E, F opaque color white
-    style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-  step : גם $C$ שחור, ולכן אין מה לעשות איתו.
-    style E, F opaque color white
-    style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-  step : וגם $D$ שחור, ולכן אין מה לעשות איתו.
-    style E, F opaque color white
-    style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-  step : ואז הלולאה הראשית מגיעה ל־$E$, וסוף סוף נתקלנו שוב בקודקוד לבן: VISIT(E), ו־$E$ נצבע באפור.
-    style F opaque color white
-    style E opaque color neutral-500
-    style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-    ring E color orange
-  step : $E$ מסתכל על $D$, ו־$D$ שחור, ולכן לא נוגעים בו.
-    style F opaque color white
-    style E opaque color neutral-500
-    style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-    ring E color orange
-  step : אחר כך $E$ מסתכל על $F$, ו־$F$ לבן, ולכן VISIT(F), ו־$F$ נצבע באפור.
-    style E, F opaque color neutral-500
-    style A, B, D, C opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-    style E -> F bold color green
-    ring F color orange
-  step : ל־$F$ אין שכנים, ולכן הוא נצבע בשחור.
-    style E opaque color neutral-500
-    style A, B, D, C, F opaque color black
-    style A -> B, B -> D, A -> C bold color green/40
-    style E -> F bold color green
-    ring F color orange
-  step : והרקורסיה חוזרת ל־$E$.
-    style E opaque color neutral-500
-    style A, B, D, C, F opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green/40
-    ring E color orange
-  step : אין ל־$E$ עוד שכנים, ולכן גם הוא נצבע בשחור.
-    style A, B, D, C, E, F opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green/40
-    ring E color orange
-  step : הלולאה הראשית סיימה עם $E$ והיא עוברת ל־$F$.
-    style A, B, D, C, E, F opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green/40
-  step : קודקוד $F$ כבר שחור, ולכן הלולאה הראשית יוצאת מ־$F$, וזהו. היא נעצרת. אין יותר קודקודים שהיא לא עברה עליהם. נגמר האלגוריתם. כולם שחורים.
-    style A, B, D, C, E, F opaque color black
-    style A -> B, B -> D, A -> C, E -> F bold color green/40
+    a  b  e
+    c  d  f
+  step : הלולאה הראשית מתחילה ב־$a$. הוא לבן, ולכן היא מפעילה VISIT(a), ו־$a$ נצבע באפור.
+    style b, d, c, e, f opaque color white
+    style a opaque color neutral-500
+    ring a color orange
+  step : עכשיו VISIT(a) עוברת על השכנים של $a$ לפי הסדר. הראשון הוא $b$, והוא לבן, ולכן קוראים ל־VISIT(b), ו־$b$ נצבע באפור.
+    style d, c, e, f opaque color white
+    style a, b opaque color neutral-500
+    style a -> b bold color green
+    ring b color orange
+  step : השכן היחיד של $b$ הוא $d$, והוא לבן, ולכן VISIT(d), ו־$d$ נצבע באפור. שימו לב לעומק של הרקורסיה: הלולאה הראשית קראה ל־$a$, שקרא ברקורסיה ל־$b$, שקרא ברקורסיה ל־$d$. אני כבר נמצאת בעומק 4.
+    style c, e, f opaque color white
+    style a, b, d opaque color neutral-500
+    style a -> b, b -> d bold color green
+    ring d color orange
+  step : ל־$d$ אין שכנים, ולכן הוא נצבע בשחור.
+    style c, e, f opaque color white
+    style a, b opaque color neutral-500
+    style d opaque color black
+    style a -> b, b -> d bold color green
+    ring d color orange
+  step : והרקורסיה חוזרת ל־$b$.
+    style c, e, f opaque color white
+    style a, b opaque color neutral-500
+    style d opaque color black
+    style b -> d bold color green/40
+    style a -> b bold color green
+    ring b color orange
+  step : גם ל־$b$ אין עוד שכנים, ולכן הוא נצבע בשחור.
+    style c, e, f opaque color white
+    style a opaque color neutral-500
+    style b, d opaque color black
+    style b -> d bold color green/40
+    style a -> b bold color green
+    ring b color orange
+  step : והרקורסיה חוזרת ל־$a$.
+    style c, e, f opaque color white
+    style a opaque color neutral-500
+    style b, d opaque color black
+    style a -> b, b -> d bold color green/40
+    ring a color orange
+  step : עכשיו $a$ ממשיך לשכן הבא שלו, $d$, ו־$d$ כבר שחור, ולכן לא נוגעים בו.
+    style c, e, f opaque color white
+    style a opaque color neutral-500
+    style b, d opaque color black
+    style a -> b, b -> d bold color green/40
+    ring a color orange
+  step : השכן הבא של $a$ הוא $c$, והוא לבן, ולכן VISIT(c), ו־$c$ נצבע באפור.
+    style e, f opaque color white
+    style a, c opaque color neutral-500
+    style b, d opaque color black
+    style a -> b, b -> d bold color green/40
+    style a -> c bold color green
+    ring c color orange
+  step : השכן היחיד של $c$ הוא $d$, אבל הוא שחור, ולכן לא נוגעים בו.
+    style e, f opaque color white
+    style a, c opaque color neutral-500
+    style b, d opaque color black
+    style a -> b, b -> d bold color green/40
+    style a -> c bold color green
+    ring c color orange
+  step : אין ל־$c$ עוד שכנים, ולכן הוא נצבע בשחור.
+    style e, f opaque color white
+    style a opaque color neutral-500
+    style b, d, c opaque color black
+    style a -> b, b -> d bold color green/40
+    style a -> c bold color green
+    ring c color orange
+  step : הרקורסיה חוזרת ל־$a$.
+    style e, f opaque color white
+    style a opaque color neutral-500
+    style b, d, c opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+    ring a color orange
+  step : ל־$a$ אין עוד שכנים, ולכן גם הוא נצבע בשחור.
+    style e, f opaque color white
+    style a, b, d, c opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+    ring a color orange
+  step : סיימנו עם $a$. חוזרים ללולאה הראשית. $b$ שחור, ולכן אין מה לעשות איתו.
+    style e, f opaque color white
+    style a, b, d, c opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+  step : גם $c$ שחור, ולכן אין מה לעשות איתו.
+    style e, f opaque color white
+    style a, b, d, c opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+  step : וגם $d$ שחור, ולכן אין מה לעשות איתו.
+    style e, f opaque color white
+    style a, b, d, c opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+  step : ואז הלולאה הראשית מגיעה ל־$e$, וסוף סוף נתקלנו שוב בקודקוד לבן: VISIT(e), ו־$e$ נצבע באפור.
+    style f opaque color white
+    style e opaque color neutral-500
+    style a, b, d, c opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+    ring e color orange
+  step : $e$ מסתכל על $d$, ו־$d$ שחור, ולכן לא נוגעים בו.
+    style f opaque color white
+    style e opaque color neutral-500
+    style a, b, d, c opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+    ring e color orange
+  step : אחר כך $e$ מסתכל על $f$, ו־$f$ לבן, ולכן VISIT(f), ו־$f$ נצבע באפור.
+    style e, f opaque color neutral-500
+    style a, b, d, c opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+    style e -> f bold color green
+    ring f color orange
+  step : ל־$f$ אין שכנים, ולכן הוא נצבע בשחור.
+    style e opaque color neutral-500
+    style a, b, d, c, f opaque color black
+    style a -> b, b -> d, a -> c bold color green/40
+    style e -> f bold color green
+    ring f color orange
+  step : והרקורסיה חוזרת ל־$e$.
+    style e opaque color neutral-500
+    style a, b, d, c, f opaque color black
+    style a -> b, b -> d, a -> c, e -> f bold color green/40
+    ring e color orange
+  step : אין ל־$e$ עוד שכנים, ולכן גם הוא נצבע בשחור.
+    style a, b, d, c, e, f opaque color black
+    style a -> b, b -> d, a -> c, e -> f bold color green/40
+    ring e color orange
+  step : הלולאה הראשית סיימה עם $e$ והיא עוברת ל־$f$.
+    style a, b, d, c, e, f opaque color black
+    style a -> b, b -> d, a -> c, e -> f bold color green/40
+  step : קודקוד $f$ כבר שחור, ולכן הלולאה הראשית יוצאת מ־$f$, וזהו. היא נעצרת. אין יותר קודקודים שהיא לא עברה עליהם. נגמר האלגוריתם. כולם שחורים.
+    style a, b, d, c, e, f opaque color black
+    style a -> b, b -> d, a -> c, e -> f bold color green/40
 ```

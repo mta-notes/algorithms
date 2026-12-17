@@ -7,6 +7,7 @@ column
       s -> b : 1
       b -> a : 2
       a -> v : 7
+      ring s color orange
       layout grid
         .  a  .
         s  .  v

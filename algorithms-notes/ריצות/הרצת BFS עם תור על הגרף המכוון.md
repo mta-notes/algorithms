@@ -189,7 +189,7 @@ column
     queue
       []
       title : התור Q
-  step : התור ריק, ואין לי יותר מה לעשות. האלגוריתם מסתיים. $a$ לא נכנס לתור באף שלב, ולכן הוא נשאר אינסוף, וזה באמת מה שהיה צריך לקרות, כי אי אפשר להגיע מ־$s$ ל־$a$.
+  step : התור ריק, ואין לי יותר מה לעשות. האלגוריתם מסתיים.
     graph
       a -> s
       s -> b
@@ -210,6 +210,32 @@ column
       cols [s, a, b, c, d, e, f]
       rows [$d$]
       headers plain
+    queue
+      []
+      title : התור Q
+  step : ומה עם $a$? יש ממנו קשת אל $s$, אבל אין אף קשת שנכנסת אליו. לכן הוא לא נכנס לתור באף שלב, ו־$d[a]$ נשאר אינסוף. וזה באמת מה שהיה צריך לקרות, כי אי אפשר להגיע מ־$s$ ל־$a$.
+    graph
+      a -> s
+      s -> b
+      s -> c
+      b -> e
+      b -> d
+      d -> c
+      d -> f
+      style s, b, c, e, d, f color orange
+      style s -> b, s -> c, b -> e, b -> d, d -> f bold color green
+      style a opaque color red
+      layout grid
+        a  .  .  e  .
+        .  .  b  .  .
+        .  s  .  d  .
+        .  .  c  .  f
+    matrix
+      $0$ $\infty$ $1$ $1$ $2$ $2$ $3$
+      cols [s, a, b, c, d, e, f]
+      rows [$d$]
+      headers plain
+      highlight (0,1) color red
     queue
       []
       title : התור Q

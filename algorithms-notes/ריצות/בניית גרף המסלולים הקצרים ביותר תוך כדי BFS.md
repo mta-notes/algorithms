@@ -1,7 +1,7 @@
 ```sketcode
 column
   gap 34
-  step : קשת שנכנסת גם לעץ וגם לגרף תיצבע בכחול, וקשת שנכנסת רק לגרף תיצבע בסגול. בהתחלה רק $s$ בתור.
+  step : קשת שנכנסת גם לעץ וגם לגרף תיצבע בירוק, וקשת שנכנסת רק לגרף תיצבע בסגול. בהתחלה רק $s$ בתור.
     graph
       s -> 1
       s -> 2
@@ -29,6 +29,7 @@ column
       note 6 at 0, 36 : $\infty$
       note 7 at 0, -35 : $\infty$
       note 8 at 36, 0 : $\infty$
+      ring s color orange
       layout grid
         .  1  4  7
         s  2  5  8
@@ -55,7 +56,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3 color orange
-      style s -> 1, s -> 2, s -> 3 bold color blue
+      style s -> 1, s -> 2, s -> 3 bold color green
       ring s color orange
       note s at -36, 0 : $0$
       note 1 at 0, -35 : $1$
@@ -92,7 +93,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3, 4, 5 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5 bold color green
       style 1 -> 2 dashed color red
       ring 1 color orange
       note s at -36, 0 : $0$
@@ -130,7 +131,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3, 4, 5, 6 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6 bold color green
       style 2 -> 5 bold color purple
       ring 2 color orange
       note s at -36, 0 : $0$
@@ -168,7 +169,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3, 4, 5, 6 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6 bold color green
       style 2 -> 5, 3 -> 6 bold color purple
       ring 3 color orange
       note s at -36, 0 : $0$
@@ -206,7 +207,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3, 4, 5, 6, 7 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7 bold color green
       style 2 -> 5, 3 -> 6 bold color purple
       style 4 -> 5 dashed color red
       ring 4 color orange
@@ -245,7 +246,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
       style 2 -> 5, 3 -> 6 bold color purple
       style 5 -> 6 dashed color red
       ring 5 color orange
@@ -284,7 +285,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
       style 2 -> 5, 3 -> 6, 6 -> 8 bold color purple
       ring 6 color orange
       note s at -36, 0 : $0$
@@ -322,7 +323,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
       style 2 -> 5, 3 -> 6, 6 -> 8 bold color purple
       style 7 -> 5, 7 -> 8 dashed color red
       ring 7 color orange
@@ -342,7 +343,7 @@ column
     queue
       [8]
       title : התור Q
-  step : ל־8 אין שכנים, והתור התרוקן. כל הקשתות הצבועות, הכחולות והסגולות, הן גרף המק״בים. הכחולות לבדן הן העץ.
+  step : ל־8 אין שכנים, והתור התרוקן. כל הקשתות הצבועות, הירוקות והסגולות, הן גרף המק״בים. הירוקות לבדן הן העץ.
     graph
       s -> 1
       s -> 2
@@ -361,7 +362,7 @@ column
       7 -> 5
       7 -> 8
       style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
       style 2 -> 5, 3 -> 6, 6 -> 8 bold color purple
       note s at -36, 0 : $0$
       note 1 at 0, -35 : $1$

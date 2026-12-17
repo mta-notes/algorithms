@@ -31,6 +31,7 @@ column
       note 6 at 0, 36 : $\infty$
       note 7 at 0, -35 : $\infty$
       note 8 at 36, 0 : $\infty$
+      ring s color orange
       layout grid
         .  1  4  7
         s  2  5  8
@@ -59,7 +60,7 @@ column
       6 -> s
       8 -> s
       style s, 1, 2, 3 color orange
-      style s -> 1, s -> 2, s -> 3 bold color blue
+      style s -> 1, s -> 2, s -> 3 bold color green
       ring s color orange
       note s at -36, 0 : $0$
       note 1 at 0, -35 : $1$
@@ -98,7 +99,7 @@ column
       6 -> s
       8 -> s
       style s, 1, 2, 3, 4, 5, 6 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6 bold color green
       ring 1, 2, 3 color orange
       note s at -36, 0 : $0$
       note 1 at 0, -35 : $1$
@@ -137,7 +138,7 @@ column
       6 -> s
       8 -> s
       style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
       ring 4, 5 color orange
       note s at -36, 0 : $0$
       note 1 at 0, -35 : $1$
@@ -176,7 +177,7 @@ column
       6 -> s
       8 -> s
       style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
       style s -> 2, 2 -> 6, 6 -> s bold color red
       ring 6 color orange
       note s at -36, 0 : $0$
@@ -216,7 +217,7 @@ column
       6 -> s
       8 -> s
       style s, 1, 2, 3, 4, 5, 6, 7, 8 color orange
-      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color blue
+      style s -> 1, s -> 2, s -> 3, 1 -> 4, 1 -> 5, 2 -> 6, 4 -> 7, 5 -> 8 bold color green
       style s -> 2, 2 -> 6, 6 -> s bold color red
       style 8 -> s dashed color purple
       ring 8 color orange

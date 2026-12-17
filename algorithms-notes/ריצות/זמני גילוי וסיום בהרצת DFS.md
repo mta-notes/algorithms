@@ -1,312 +1,312 @@
 ```sketcode
 row
   align start
-  step : $A$ הוא הראשון שהתגלה, בזמן 1.
+  step : $a$ הוא הראשון שהתגלה, בזמן 1.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,?]$
-      note F below color red/0 : $[10,11]$
-      style B, C, D, E, F opaque color white
-      style A opaque color neutral-500
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,?]$
+      note f below color red/0 : $[10,11]$
+      style b, c, d, e, f opaque color white
+      style a opaque color neutral-500
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A |   |   |   |   |   |
+        | a |   |   |   |   |   |
         highlight 0 color orange
         title : רשימת גילוי
       array
         |   |   |   |   |   |   |
         title : רשימת סיום
-  step : אחריו $B$ התגלה בזמן 2.
+  step : אחריו $b$ התגלה בזמן 2.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,?]$
-      note B above : $[2,?]$
-      note F below color red/0 : $[10,11]$
-      style C, D, E, F opaque color white
-      style A, B opaque color neutral-500
-      style A -> B bold color green
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,?]$
+      note b above : $[2,?]$
+      note f below color red/0 : $[10,11]$
+      style c, d, e, f opaque color white
+      style a, b opaque color neutral-500
+      style a -> b bold color green
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B |   |   |   |   |
+        | a | b |   |   |   |   |
         highlight 1 color orange
         title : רשימת גילוי
       array
         |   |   |   |   |   |   |
         title : רשימת סיום
-  step : ו־$D$ התגלה בזמן 3.
+  step : ו־$d$ התגלה בזמן 3.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,?]$
-      note B above : $[2,?]$
-      note D below : $[3,?]$
-      note F below color red/0 : $[10,11]$
-      style C, E, F opaque color white
-      style A, B, D opaque color neutral-500
-      style A -> B, B -> D bold color green
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,?]$
+      note b above : $[2,?]$
+      note d below : $[3,?]$
+      note f below color red/0 : $[10,11]$
+      style c, e, f opaque color white
+      style a, b, d opaque color neutral-500
+      style a -> b, b -> d bold color green
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D |   |   |   |
+        | a | b | d |   |   |   |
         highlight 2 color orange
         title : רשימת גילוי
       array
         |   |   |   |   |   |   |
         title : רשימת סיום
-  step : ל־$D$ לא היו שכנים, ולכן הוא הושחר בזמן 4.
+  step : ל־$d$ לא היו שכנים, ולכן הוא הושחר בזמן 4.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,?]$
-      note B above : $[2,?]$
-      note D below : $[3,4]$
-      note F below color red/0 : $[10,11]$
-      style C, E, F opaque color white
-      style A, B opaque color neutral-500
-      style D opaque color black
-      style A -> B, B -> D bold color green
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,?]$
+      note b above : $[2,?]$
+      note d below : $[3,4]$
+      note f below color red/0 : $[10,11]$
+      style c, e, f opaque color white
+      style a, b opaque color neutral-500
+      style d opaque color black
+      style a -> b, b -> d bold color green
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D |   |   |   |
+        | a | b | d |   |   |   |
         title : רשימת גילוי
       array
-        | D |   |   |   |   |   |
+        | d |   |   |   |   |   |
         highlight 0 color orange
         title : רשימת סיום
-  step : הרקורסיה חזרה ל־$B$, והוא הושחר בזמן 5.
+  step : הרקורסיה חזרה ל־$b$, והוא הושחר בזמן 5.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,?]$
-      note B above : $[2,5]$
-      note D below : $[3,4]$
-      note F below color red/0 : $[10,11]$
-      style C, E, F opaque color white
-      style A opaque color neutral-500
-      style B, D opaque color black
-      style B -> D bold color green/40
-      style A -> B bold color green
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,?]$
+      note b above : $[2,5]$
+      note d below : $[3,4]$
+      note f below color red/0 : $[10,11]$
+      style c, e, f opaque color white
+      style a opaque color neutral-500
+      style b, d opaque color black
+      style b -> d bold color green/40
+      style a -> b bold color green
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D |   |   |   |
+        | a | b | d |   |   |   |
         title : רשימת גילוי
       array
-        | D | B |   |   |   |   |
+        | d | b |   |   |   |   |
         highlight 1 color orange
         title : רשימת סיום
-  step : אחר כך חזרנו ל־$A$, ו־$A$ גילה את $C$, כלומר $C$ התגלה בזמן 6.\n(שימו לב: הביקור חזרה ב־$A$ לא גרם לשעון לתקתק. אנחנו מזיזים את האינדקסים של השעון רק כשהופכים קודקוד לאפור או שהופכים קודקוד לשחור!)
+  step : אחר כך חזרנו ל־$a$, ו־$a$ גילה את $c$, כלומר $c$ התגלה בזמן 6.\n(שימו לב: הביקור חזרה ב־$a$ לא גרם לשעון לתקתק. אנחנו מזיזים את האינדקסים של השעון רק כשהופכים קודקוד לאפור או שהופכים קודקוד לשחור!)
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,?]$
-      note B above : $[2,5]$
-      note D below : $[3,4]$
-      note F below color red/0 : $[10,11]$
-      style C, E, F opaque color white
-      style A opaque color neutral-500
-      style B, D opaque color black
-      style A -> B, B -> D bold color green/40
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,?]$
+      note b above : $[2,5]$
+      note d below : $[3,4]$
+      note f below color red/0 : $[10,11]$
+      style c, e, f opaque color white
+      style a opaque color neutral-500
+      style b, d opaque color black
+      style a -> b, b -> d bold color green/40
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
       then
-      note C below : $[6,?]$
-      style C opaque color neutral-500
-      style A -> C bold color green
+      note c below : $[6,?]$
+      style c opaque color neutral-500
+      style a -> c bold color green
     then
     column
       array
-        | A | B | D | C |   |   |
+        | a | b | d | c |   |   |
         highlight 3 color orange
         title : רשימת גילוי
       array
-        | D | B |   |   |   |   |
+        | d | b |   |   |   |   |
         title : רשימת סיום
-  step : ל־$C$ לא היו שכנים לבנים, ולכן הוא הושחר בזמן 7.
+  step : ל־$c$ לא היו שכנים לבנים, ולכן הוא הושחר בזמן 7.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,?]$
-      note B above : $[2,5]$
-      note C below : $[6,7]$
-      note D below : $[3,4]$
-      note F below color red/0 : $[10,11]$
-      style E, F opaque color white
-      style A opaque color neutral-500
-      style B, C, D opaque color black
-      style A -> B, B -> D bold color green/40
-      style A -> C bold color green
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,?]$
+      note b above : $[2,5]$
+      note c below : $[6,7]$
+      note d below : $[3,4]$
+      note f below color red/0 : $[10,11]$
+      style e, f opaque color white
+      style a opaque color neutral-500
+      style b, c, d opaque color black
+      style a -> b, b -> d bold color green/40
+      style a -> c bold color green
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D | C |   |   |
+        | a | b | d | c |   |   |
         title : רשימת גילוי
       array
-        | D | B | C |   |   |   |
+        | d | b | c |   |   |   |
         highlight 2 color orange
         title : רשימת סיום
-  step : הרקורסיה חזרה ל־$A$, והוא הושחר בזמן 8.
+  step : הרקורסיה חזרה ל־$a$, והוא הושחר בזמן 8.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,8]$
-      note B above : $[2,5]$
-      note C below : $[6,7]$
-      note D below : $[3,4]$
-      note F below color red/0 : $[10,11]$
-      style E, F opaque color white
-      style A, B, C, D opaque color black
-      style A -> B, B -> D, A -> C bold color green/40
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,8]$
+      note b above : $[2,5]$
+      note c below : $[6,7]$
+      note d below : $[3,4]$
+      note f below color red/0 : $[10,11]$
+      style e, f opaque color white
+      style a, b, c, d opaque color black
+      style a -> b, b -> d, a -> c bold color green/40
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D | C |   |   |
+        | a | b | d | c |   |   |
         title : רשימת גילוי
       array
-        | D | B | C | A |   |   |
+        | d | b | c | a |   |   |
         highlight 3 color orange
         title : רשימת סיום
-  step : בזמן 9 הגענו ל־$E$.
+  step : בזמן 9 הגענו ל־$e$.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,8]$
-      note B above : $[2,5]$
-      note C below : $[6,7]$
-      note D below : $[3,4]$
-      note E above : $[9,?]$
-      note F below color red/0 : $[10,11]$
-      style F opaque color white
-      style E opaque color neutral-500
-      style A, B, C, D opaque color black
-      style A -> B, B -> D, A -> C bold color green/40
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,8]$
+      note b above : $[2,5]$
+      note c below : $[6,7]$
+      note d below : $[3,4]$
+      note e above : $[9,?]$
+      note f below color red/0 : $[10,11]$
+      style f opaque color white
+      style e opaque color neutral-500
+      style a, b, c, d opaque color black
+      style a -> b, b -> d, a -> c bold color green/40
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D | C | E |   |
+        | a | b | d | c | e |   |
         highlight 4 color orange
         title : רשימת גילוי
       array
-        | D | B | C | A |   |   |
+        | d | b | c | a |   |   |
         title : רשימת סיום
-  step : בזמן 10 הגענו ל־$F$.
+  step : בזמן 10 הגענו ל־$f$.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,8]$
-      note B above : $[2,5]$
-      note C below : $[6,7]$
-      note D below : $[3,4]$
-      note E above : $[9,?]$
-      note F below : $[10,?]$
-      note F below color red/0 : $[10,11]$
-      style E, F opaque color neutral-500
-      style A, B, C, D opaque color black
-      style A -> B, B -> D, A -> C bold color green/40
-      style E -> F bold color green
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,8]$
+      note b above : $[2,5]$
+      note c below : $[6,7]$
+      note d below : $[3,4]$
+      note e above : $[9,?]$
+      note f below : $[10,?]$
+      note f below color red/0 : $[10,11]$
+      style e, f opaque color neutral-500
+      style a, b, c, d opaque color black
+      style a -> b, b -> d, a -> c bold color green/40
+      style e -> f bold color green
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D | C | E | F |
+        | a | b | d | c | e | f |
         highlight 5 color orange
         title : רשימת גילוי
       array
-        | D | B | C | A |   |   |
+        | d | b | c | a |   |   |
         title : רשימת סיום
-  step : $F$ הושחר בזמן 11.
+  step : $f$ הושחר בזמן 11.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,8]$
-      note B above : $[2,5]$
-      note C below : $[6,7]$
-      note D below : $[3,4]$
-      note E above : $[9,?]$
-      note F below : $[10,11]$
-      style E opaque color neutral-500
-      style A, B, C, D, F opaque color black
-      style A -> B, B -> D, A -> C bold color green/40
-      style E -> F bold color green
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,8]$
+      note b above : $[2,5]$
+      note c below : $[6,7]$
+      note d below : $[3,4]$
+      note e above : $[9,?]$
+      note f below : $[10,11]$
+      style e opaque color neutral-500
+      style a, b, c, d, f opaque color black
+      style a -> b, b -> d, a -> c bold color green/40
+      style e -> f bold color green
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D | C | E | F |
+        | a | b | d | c | e | f |
         title : רשימת גילוי
       array
-        | D | B | C | A | F |   |
+        | d | b | c | a | f |   |
         highlight 4 color orange
         title : רשימת סיום
-  step : ואז $E$ הושחר בזמן 12.
+  step : ואז $e$ הושחר בזמן 12.
     graph
-      A -> B, D, C
-      B -> D
-      C -> D
-      E -> D, F
-      note A above : $[1,8]$
-      note B above : $[2,5]$
-      note C below : $[6,7]$
-      note D below : $[3,4]$
-      note E above : $[9,12]$
-      note F below : $[10,11]$
-      style A, B, C, D, E, F opaque color black
-      style A -> B, B -> D, A -> C, E -> F bold color green/40
+      a -> b, d, c
+      b -> d
+      c -> d
+      e -> d, f
+      note a above : $[1,8]$
+      note b above : $[2,5]$
+      note c below : $[6,7]$
+      note d below : $[3,4]$
+      note e above : $[9,12]$
+      note f below : $[10,11]$
+      style a, b, c, d, e, f opaque color black
+      style a -> b, b -> d, a -> c, e -> f bold color green/40
       layout grid
-        A  B  E
-        C  D  F
+        a  b  e
+        c  d  f
     column
       array
-        | A | B | D | C | E | F |
+        | a | b | d | c | e | f |
         title : רשימת גילוי
       array
-        | D | B | C | A | F | E |
+        | d | b | c | a | f | e |
         highlight 5 color orange
         title : רשימת סיום
 ```

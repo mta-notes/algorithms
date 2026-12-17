@@ -18,6 +18,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
+      ring s color orange
       layout grid
         a  b  c  .  t
         .  .  .  .  .

@@ -8,6 +8,7 @@ column
       b -> a : -2
       b -> c : -3
       a -> c : -4
+      ring s color orange
       layout grid
         .  b  .
         s  .  c

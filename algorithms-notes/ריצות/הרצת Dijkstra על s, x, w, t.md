@@ -9,6 +9,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
+      ring s color orange
       layout grid
         s  .  x  .  t
         .  .  .  .  .

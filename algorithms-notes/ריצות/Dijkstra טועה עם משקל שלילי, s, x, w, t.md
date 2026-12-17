@@ -7,6 +7,7 @@ column
       s -> w : 1
       x -> w : -2
       w -> t : 2
+      ring s color orange
       layout grid
         s  .  x  .  .
         .  .  .  .  .

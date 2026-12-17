@@ -12,6 +12,7 @@ column
       a -- e
       route a -- e bend -45
       style s color orange
+      ring s color orange
       layout grid
         s  b  d
         a  c  e

@@ -15,6 +15,7 @@ column
       route a -> b bend -75
       route e -> f bend 45
       style all inline
+      ring s color orange
       layout grid
         s  a  d  e  b  f
     matrix
