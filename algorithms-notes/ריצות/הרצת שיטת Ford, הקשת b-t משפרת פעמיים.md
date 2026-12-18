@@ -18,7 +18,7 @@ column
       headers plain
       highlight (0,0) color orange
       highlight (1,0) color orange
-  step : Relax על $(s,b)$: $0+10=10<\infty$. משפר: $d[b]=10$, $p[b]=s$.
+  step : Relax על $(s,b)$:\n $0+{\color{#00c65a}10}={\color{#00c65a}10}<\infty$\nמשפר: $d[b]=10$, $p[b]=s$.
     graph
       s -> a : 1
       s -> b : 10
@@ -36,7 +36,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : Relax על $(b,t)$: $10+1=11<\infty$. משפר: $d[t]=11$, $p[t]=b$.
+  step : Relax על $(b,t)$:\n $10+{\color{#00c65a}1}={\color{#00c65a}11}<\infty$\nמשפר: $d[t]=11$, $p[t]=b$.
     graph
       s -> a : 1
       s -> b : 10
@@ -54,7 +54,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : Relax על $(s,a)$: $0+1=1<\infty$. משפר: $d[a]=1$, $p[a]=s$.
+  step : Relax על $(s,a)$:\n $0+{\color{#00c65a}1}={\color{#00c65a}1}<\infty$\nמשפר: $d[a]=1$, $p[a]=s$.
     graph
       s -> a : 1
       s -> b : 10
@@ -72,7 +72,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : Relax על $(a,b)$: $1+1=2<10$. משפר: $d[b]=2$, $p[b]=a$. $b$ השתפר, אז אולי גם $t$ יכול.
+  step : Relax על $(a,b)$:\n $1+{\color{#00c65a}1}={\color{#00c65a}2}<10$\nמשפר: $d[b]=2$, $p[b]=a$. $b$ השתפר, אז אולי גם $t$ יכול.
     graph
       s -> a : 1
       s -> b : 10
@@ -90,7 +90,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : Relax על $(b,t)$: $2+1=3<11$. משפר: $d[t]=3$, $p[t]=b$. אותה קשת שיפרה פעם שנייה.
+  step : Relax על $(b,t)$:\n $2+{\color{#00c65a}1}={\color{#00c65a}3}<11$\nמשפר: $d[t]=3$, $p[t]=b$. אותה קשת שיפרה פעם שנייה.
     graph
       s -> a : 1
       s -> b : 10

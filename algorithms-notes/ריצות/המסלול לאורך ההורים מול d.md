@@ -18,7 +18,7 @@ column
       headers plain
       highlight (0,0) color orange
       highlight (1,0) color orange
-  step : Relax על $(s,a)$: $0+3=3<\infty$. משפר: $d[a]=3$, $p[a]=s$.
+  step : Relax על $(s,a)$:\n $0+{\color{#00c65a}3}={\color{#00c65a}3}<\infty$\nמשפר: $d[a]=3$, $p[a]=s$.
     graph
       s -> a : 3
       a -> b : 2
@@ -36,7 +36,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : Relax על $(a,b)$: $3+2=5<\infty$. משפר: $d[b]=5$, $p[b]=a$.
+  step : Relax על $(a,b)$:\n $3+{\color{#00c65a}2}={\color{#00c65a}5}<\infty$\nמשפר: $d[b]=5$, $p[b]=a$.
     graph
       s -> a : 3
       a -> b : 2
@@ -54,7 +54,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : Relax על $(b,v)$: $5+8=13<\infty$. משפר: $d[v]=13$, $p[v]=b$. המסלול לפי ההורים, $s, a, b, v$, שוקל בדיוק $13$.
+  step : Relax על $(b,v)$:\n $5+{\color{#00c65a}8}={\color{#00c65a}13}<\infty$\nמשפר: $d[v]=13$, $p[v]=b$. המסלול לפי ההורים, $s, a, b, v$, שוקל בדיוק ${\color{#00c65a}13}$.
     graph
       s -> a : 3
       a -> b : 2
@@ -72,7 +72,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : Relax על $(s,b)$: $0+4=4<5$. משפר: $d[b]=4$, $p[b]=s$. עכשיו המסלול לפי ההורים הוא $s, b, v$, והוא שוקל $12$, אבל $d[v]$ עדיין $13$.
+  step : Relax על $(s,b)$:\n $0+{\color{#00c65a}4}={\color{#00c65a}4}<5$\nמשפר: $d[b]=4$, $p[b]=s$. עכשיו המסלול לפי ההורים הוא $s, b, v$, והוא שוקל ${\color{#00c65a}12}$, אבל $d[v]$ עדיין $13$.
     graph
       s -> a : 3
       a -> b : 2
@@ -90,7 +90,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : Relax על $(b,v)$: $4+8=12<13$. משפר: $d[v]=12$, $p[v]=b$. $d[v]$ שוב שווה למשקל של המסלול.
+  step : Relax על $(b,v)$:\n $4+{\color{#00c65a}8}={\color{#00c65a}12}<13$\nמשפר: $d[v]=12$, $p[v]=b$. $d[v]$ שוב שווה למשקל של המסלול.
     graph
       s -> a : 3
       a -> b : 2

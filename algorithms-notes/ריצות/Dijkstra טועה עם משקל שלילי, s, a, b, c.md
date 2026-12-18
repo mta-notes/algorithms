@@ -43,7 +43,7 @@ column
     queue
       [a:∞, b:∞, c:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,a)$: $0+2=2<\infty$. משפר: $d[a]=2$, $p[a]=s$.
+  step : Relax על $(s,a)$:\n $0+{\color{#00c65a}2}={\color{#00c65a}2}<\infty$\nמשפר: $d[a]=2$, $p[a]=s$.
     graph
       s -> a : 2
       s -> b : 1
@@ -66,7 +66,7 @@ column
     queue
       [a:2, b:∞, c:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,b)$: $0+1=1<\infty$. משפר: $d[b]=1$, $p[b]=s$.
+  step : Relax על $(s,b)$:\n $0+{\color{#00c65a}1}={\color{#00c65a}1}<\infty$\nמשפר: $d[b]=1$, $p[b]=s$.
     graph
       s -> a : 2
       s -> b : 1
@@ -89,7 +89,7 @@ column
     queue
       [b:1, a:2, c:∞]
       title : תור הקדימויות Q
-  step : $b$ יוצא מהתור, עם $d[b]=1$. אבל הוא לא מסודר: $\delta(s,b)=2-3=-1$.
+  step : $b$ יוצא מהתור, עם $d[b]=1$. אבל הוא לא מסודר:\n $\delta(s,b)={\color{#00c65a}2}-3=-1$
     graph
       s -> a : 2
       s -> b : 1
@@ -111,7 +111,7 @@ column
     queue
       [a:2, c:∞]
       title : תור הקדימויות Q
-  step : Relax על $(b,c)$: $1+1=2<\infty$. משפר: $d[c]=2$, $p[c]=b$. ה־Relax הזה הקדים את זמנו.
+  step : Relax על $(b,c)$:\n $1+{\color{#00c65a}1}={\color{#00c65a}2}<\infty$\nמשפר: $d[c]=2$, $p[c]=b$. ה־Relax הזה הקדים את זמנו.
     graph
       s -> a : 2
       s -> b : 1
@@ -179,7 +179,7 @@ column
     queue
       []
       title : תור הקדימויות Q
-  step : Relax על $(a,b)$: $2-3=-1<1$. משפר: $d[b]=-1$, $p[b]=a$. $b$ כבר יצא, ול־$c$ זה לא יגיע.
+  step : Relax על $(a,b)$:\n $2-{\color{#00c65a}3}={\color{#00c65a}-1}<1$\nמשפר: $d[b]=-1$, $p[b]=a$. $b$ כבר יצא, ול־$c$ זה לא יגיע.
     graph
       s -> a : 2
       s -> b : 1
@@ -203,7 +203,7 @@ column
     queue
       []
       title : תור הקדימויות Q
-  step : $d[c]=2$, אבל המסלול $s, a, b, c$ שוקל $2-3+1=0$.
+  step : $d[c]={\color{#fb2c36}2}$, אבל המסלול $s, a, b, c$ שוקל:\n ${\color{#00c65a}2}-{\color{#00c65a}3}+{\color{#00c65a}1}={\color{#00c65a}0}$
     graph
       s -> a : 2
       s -> b : 1

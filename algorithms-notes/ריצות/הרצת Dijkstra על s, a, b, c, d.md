@@ -53,7 +53,7 @@ column
     queue
       [a:∞, b:∞, c:∞, d:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,a)$: $0+10=10<\infty$. משפר: $d[a]=10$, $p[a]=s$.
+  step : Relax על $(s,a)$:\n $0+{\color{#00c65a}10}={\color{#00c65a}10}<\infty$\nמשפר: $d[a]=10$, $p[a]=s$.
     graph
       s -> a : 10
       s -> c : 5
@@ -81,7 +81,7 @@ column
     queue
       [a:10, b:∞, c:∞, d:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,c)$: $0+5=5<\infty$. משפר: $d[c]=5$, $p[c]=s$.
+  step : Relax על $(s,c)$:\n $0+{\color{#00c65a}5}={\color{#00c65a}5}<\infty$\nמשפר: $d[c]=5$, $p[c]=s$.
     graph
       s -> a : 10
       s -> c : 5
@@ -136,7 +136,7 @@ column
     queue
       [a:10, b:∞, d:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,b)$: $5+9=14<\infty$. משפר: $d[b]=14$, $p[b]=c$.
+  step : Relax על $(c,b)$:\n $5+{\color{#00c65a}9}={\color{#00c65a}14}<\infty$\nמשפר: $d[b]=14$, $p[b]=c$.
     graph
       s -> a : 10
       s -> c : 5
@@ -165,7 +165,7 @@ column
     queue
       [a:10, b:14, d:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,d)$: $5+2=7<\infty$. משפר: $d[d]=7$, $p[d]=c$.
+  step : Relax על $(c,d)$:\n $5+{\color{#00c65a}2}={\color{#00c65a}7}<\infty$\nמשפר: $d[d]=7$, $p[d]=c$.
     graph
       s -> a : 10
       s -> c : 5
@@ -194,7 +194,7 @@ column
     queue
       [d:7, a:10, b:14]
       title : תור הקדימויות Q
-  step : Relax על $(c,a)$: $5+3=8<10$. משפר: $d[a]=8$, $p[a]=c$.
+  step : Relax על $(c,a)$:\n $5+{\color{#00c65a}3}={\color{#00c65a}8}<10$\nמשפר: $d[a]=8$, $p[a]=c$.
     graph
       s -> a : 10
       s -> c : 5
@@ -250,7 +250,7 @@ column
     queue
       [a:8, b:14]
       title : תור הקדימויות Q
-  step : Relax על $(d,b)$: $7+3=10<14$. משפר: $d[b]=10$, $p[b]=d$.
+  step : Relax על $(d,b)$:\n $7+{\color{#00c65a}3}={\color{#00c65a}10}<14$\nמשפר: $d[b]=10$, $p[b]=d$.
     graph
       s -> a : 10
       s -> c : 5
@@ -306,7 +306,7 @@ column
     queue
       [b:10]
       title : תור הקדימויות Q
-  step : Relax על $(a,b)$: $8+1=9<10$. משפר: $d[b]=9$, $p[b]=a$.
+  step : Relax על $(a,b)$:\n $8+{\color{#00c65a}1}={\color{#00c65a}9}<10$\nמשפר: $d[b]=9$, $p[b]=a$.
     graph
       s -> a : 10
       s -> c : 5
@@ -335,7 +335,7 @@ column
     queue
       [b:9]
       title : תור הקדימויות Q
-  step : Relax על $(a,c)$: $8+2=10\ge 5$, לא משפר.
+  step : Relax על $(a,c)$:\n $8+{\color{#fb2c36}2}={\color{#fb2c36}10}\ge 5$\nלא משפר.
     graph
       s -> a : 10
       s -> c : 5
@@ -390,7 +390,7 @@ column
     queue
       []
       title : תור הקדימויות Q
-  step : Relax על $(b,d)$: $9+2=11\ge 7$, לא משפר.
+  step : Relax על $(b,d)$:\n $9+{\color{#fb2c36}2}={\color{#fb2c36}11}\ge 7$\nלא משפר.
     graph
       s -> a : 10
       s -> c : 5

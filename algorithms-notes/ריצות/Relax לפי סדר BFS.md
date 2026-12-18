@@ -20,7 +20,7 @@ column
       headers plain
       highlight (0,0) color orange
       highlight (1,0) color orange
-  step : רמה 0: Relax על $(s,a)$: $0+5=5<\infty$. משפר: $d[a]=5$, $p[a]=s$. אבל $a$ עוד לא מסודר.
+  step : רמה 0: Relax על $(s,a)$:\n $0+{\color{#00c65a}5}={\color{#00c65a}5}<\infty$\nמשפר: $d[a]=5$, $p[a]=s$. אבל $a$ עוד לא מסודר.
     graph
       s -> a : 5
       s -> b : 1
@@ -40,7 +40,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : רמה 0: Relax על $(s,b)$: $0+1=1<\infty$. משפר: $d[b]=1$, $p[b]=s$.
+  step : רמה 0: Relax על $(s,b)$:\n $0+{\color{#00c65a}1}={\color{#00c65a}1}<\infty$\nמשפר: $d[b]=1$, $p[b]=s$.
     graph
       s -> a : 5
       s -> b : 1
@@ -60,7 +60,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : רמה 1: Relax על $(a,v)$: $5+7=12<\infty$. משפר: $d[v]=12$, $p[v]=a$. הקדים את זמנו.
+  step : רמה 1: Relax על $(a,v)$:\n $5+{\color{#00c65a}7}={\color{#00c65a}12}<\infty$\nמשפר: $d[v]=12$, $p[v]=a$. הקדים את זמנו.
     graph
       s -> a : 5
       s -> b : 1
@@ -80,7 +80,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : רמה 1: Relax על $(b,a)$: $1+2=3<5$. משפר: $d[a]=3$, $p[a]=b$. עכשיו $a$ מסודר, אבל מאוחר מדי.
+  step : רמה 1: Relax על $(b,a)$:\n $1+{\color{#00c65a}2}={\color{#00c65a}3}<5$\nמשפר: $d[a]=3$, $p[a]=b$. עכשיו $a$ מסודר, אבל מאוחר מדי.
     graph
       s -> a : 5
       s -> b : 1
@@ -100,7 +100,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : נגמרו הקשתות. $d[v]=12$, אבל המסלול $s, b, a, v$ שוקל $1+2+7=10$.
+  step : נגמרו הקשתות. $d[v]={\color{#fb2c36}12}$, אבל המסלול $s, b, a, v$ שוקל:\n ${\color{#00c65a}1}+{\color{#00c65a}2}+{\color{#00c65a}7}={\color{#00c65a}10}$
     graph
       s -> a : 5
       s -> b : 1

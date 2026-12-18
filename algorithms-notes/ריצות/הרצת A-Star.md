@@ -1,7 +1,7 @@
 ```sketcode
 column
   gap 30
-  step : האתחול: $d[s]=0$, ו־$q[s]=0+h(s)=\sqrt{5}$. כל השאר אינסוף.
+  step : האתחול: $d[s]=0$, וגם:\n $q[s]=0+h(s)=\sqrt{5}$\nכל השאר אינסוף.
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -71,7 +71,7 @@ column
     queue
       [a:∞, b:∞, c:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,a)$: $d[a]=\sqrt{2}$, ולכן $q[a]=d[a]+h(a)=\sqrt{2}+3\approx 4.41$.
+  step : Relax על $(s,a)$: $d[a]={\color{#00c65a}\sqrt{2}}$, ולכן:\n $q[a]=d[a]+h(a)=\sqrt{2}+3\approx 4.41$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -108,7 +108,7 @@ column
     queue
       [a:4.41, b:∞, c:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,c)$: $d[c]=\sqrt{2}$, ולכן $q[c]=d[c]+h(c)=\sqrt{2}+1\approx 2.41$.
+  step : Relax על $(s,c)$: $d[c]={\color{#00c65a}\sqrt{2}}$, ולכן:\n $q[c]=d[c]+h(c)=\sqrt{2}+1\approx 2.41$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -181,7 +181,7 @@ column
     queue
       [a:4.41, b:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,b)$: $d[b]=\sqrt{2}+1$, ולכן $q[b]=d[b]+h(b)=\sqrt{2}+3\approx 4.41$.
+  step : Relax על $(c,b)$: $d[b]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$, ולכן:\n $q[b]=d[b]+h(b)=\sqrt{2}+3\approx 4.41$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -219,7 +219,7 @@ column
     queue
       [a:4.41, b:4.41, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,t)$: $d[t]=\sqrt{2}+1$, ולכן $q[t]=d[t]+h(t)=\sqrt{2}+1\approx 2.41$.
+  step : Relax על $(c,t)$: $d[t]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$, ולכן:\n $q[t]=d[t]+h(t)=\sqrt{2}+1\approx 2.41$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -257,7 +257,7 @@ column
     queue
       [t:2.41, a:4.41, b:4.41, x:∞, y:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,x)$: $d[x]=\sqrt{2}+2$, ולכן $q[x]=d[x]+h(x)=\sqrt{2}+2+\sqrt{5}\approx 5.65$.
+  step : Relax על $(c,x)$: $d[x]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}2}$, ולכן:\n $q[x]=d[x]+h(x)=\sqrt{2}+2+\sqrt{5}\approx 5.65$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -331,7 +331,7 @@ column
     queue
       [a:4.41, b:4.41, x:5.65, y:∞]
       title : תור הקדימויות Q
-  step : $\delta(s,t)=\sqrt{2}+1$. $a$, $b$, $x$ ו־$y$ לא יצאו מהתור בכלל.
+  step : $\delta(s,t)={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$\n$a$, $b$, $x$ ו־$y$ לא יצאו מהתור בכלל.
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$

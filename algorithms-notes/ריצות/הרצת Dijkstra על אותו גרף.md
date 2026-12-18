@@ -66,7 +66,7 @@ column
     queue
       [a:∞, b:∞, c:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,a)$: $d[a]=\sqrt{2}$, בערך $1.41$.
+  step : Relax על $(s,a)$:\n $d[a]={\color{#00c65a}\sqrt{2}}$\nבערך ${\color{#00c65a}1.41}$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -100,7 +100,7 @@ column
     queue
       [a:1.41, b:∞, c:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,c)$: $d[c]=\sqrt{2}$, בערך $1.41$.
+  step : Relax על $(s,c)$:\n $d[c]={\color{#00c65a}\sqrt{2}}$\nבערך ${\color{#00c65a}1.41}$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -202,7 +202,7 @@ column
     queue
       [b:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,b)$: $d[b]=\sqrt{2}+1$, בערך $2.41$.
+  step : Relax על $(c,b)$:\n $d[b]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$\nבערך ${\color{#00c65a}2.41}$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -237,7 +237,7 @@ column
     queue
       [b:2.41, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,t)$: $d[t]=\sqrt{2}+1$, בערך $2.41$.
+  step : Relax על $(c,t)$:\n $d[t]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$\nבערך ${\color{#00c65a}2.41}$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -272,7 +272,7 @@ column
     queue
       [b:2.41, t:2.41, x:∞, y:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,x)$: $d[x]=\sqrt{2}+2$, בערך $3.41$.
+  step : Relax על $(c,x)$:\n $d[x]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}2}$\nבערך ${\color{#00c65a}3.41}$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -410,7 +410,7 @@ column
     queue
       [x:3.41, y:∞]
       title : תור הקדימויות Q
-  step : אותה תשובה, $\sqrt{2}+1$, אבל עד 5 קודקודים יצאו מהתור, ולא 3.
+  step : אותה תשובה:\n ${\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$\nאבל עד 5 קודקודים יצאו מהתור, ולא 3.
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$

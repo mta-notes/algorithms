@@ -21,7 +21,7 @@ column
       headers plain
       highlight (0,0) color orange
       highlight (1,0) color orange
-  step : תורו של $s$. Relax על $(s,a)$: $0+5=5<\infty$. משפר: $d[a]=5$, $p[a]=s$.
+  step : תורו של $s$. Relax על $(s,a)$:\n $0+{\color{#00c65a}5}={\color{#00c65a}5}<\infty$\nמשפר: $d[a]=5$, $p[a]=s$.
     graph
       s -> a : 5
       s -> b : 6
@@ -42,7 +42,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : תורו של $s$. Relax על $(s,b)$: $0+6=6<\infty$. משפר: $d[b]=6$, $p[b]=s$.
+  step : תורו של $s$. Relax על $(s,b)$:\n $0+{\color{#00c65a}6}={\color{#00c65a}6}<\infty$\nמשפר: $d[b]=6$, $p[b]=s$.
     graph
       s -> a : 5
       s -> b : 6
@@ -63,7 +63,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : תורו של $b$. Relax על $(b,a)$: $6-2=4<5$. משפר: $d[a]=4$, $p[a]=b$.
+  step : תורו של $b$. Relax על $(b,a)$:\n $6-{\color{#00c65a}2}={\color{#00c65a}4}<5$\nמשפר: $d[a]=4$, $p[a]=b$.
     graph
       s -> a : 5
       s -> b : 6
@@ -84,7 +84,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : תורו של $b$. Relax על $(b,c)$: $6-3=3<\infty$. משפר: $d[c]=3$, $p[c]=b$.
+  step : תורו של $b$. Relax על $(b,c)$:\n $6-{\color{#00c65a}3}={\color{#00c65a}3}<\infty$\nמשפר: $d[c]=3$, $p[c]=b$.
     graph
       s -> a : 5
       s -> b : 6
@@ -105,7 +105,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : תורו של $a$. Relax על $(a,c)$: $4-4=0<3$. משפר: $d[c]=0$, $p[c]=a$.
+  step : תורו של $a$. Relax על $(a,c)$:\n $4-{\color{#00c65a}4}={\color{#00c65a}0}<3$\nמשפר: $d[c]=0$, $p[c]=a$.
     graph
       s -> a : 5
       s -> b : 6

@@ -26,7 +26,7 @@ column
       headers plain
       highlight (0,0) color orange
       highlight (1,0) color orange
-  step : תורו של $s$. Relax על $(s,a)$: $0+6=6<\infty$. משפר: $d[a]=6$, $p[a]=s$.
+  step : תורו של $s$. Relax על $(s,a)$:\n $0+{\color{#00c65a}6}={\color{#00c65a}6}<\infty$\nמשפר: $d[a]=6$, $p[a]=s$.
     graph
       s -> a : 6
       s -> d : 1
@@ -52,7 +52,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : תורו של $s$. Relax על $(s,d)$: $0+1=1<\infty$. משפר: $d[d]=1$, $p[d]=s$.
+  step : תורו של $s$. Relax על $(s,d)$:\n $0+{\color{#00c65a}1}={\color{#00c65a}1}<\infty$\nמשפר: $d[d]=1$, $p[d]=s$.
     graph
       s -> a : 6
       s -> d : 1
@@ -78,7 +78,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : תורו של $a$. Relax על $(a,e)$: $6+2=8<\infty$. משפר: $d[e]=8$, $p[e]=a$.
+  step : תורו של $a$. Relax על $(a,e)$:\n $6+{\color{#00c65a}2}={\color{#00c65a}8}<\infty$\nמשפר: $d[e]=8$, $p[e]=a$.
     graph
       s -> a : 6
       s -> d : 1
@@ -104,7 +104,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : תורו של $a$. Relax על $(a,b)$: $6+2=8<\infty$. משפר: $d[b]=8$, $p[b]=a$.
+  step : תורו של $a$. Relax על $(a,b)$:\n $6+{\color{#00c65a}2}={\color{#00c65a}8}<\infty$\nמשפר: $d[b]=8$, $p[b]=a$.
     graph
       s -> a : 6
       s -> d : 1
@@ -130,7 +130,7 @@ column
       headers plain
       highlight (0,4) color orange
       highlight (1,4) color orange
-  step : תורו של $d$. Relax על $(d,e)$: $1+1=2<8$. משפר: $d[e]=2$, $p[e]=d$.
+  step : תורו של $d$. Relax על $(d,e)$:\n $1+{\color{#00c65a}1}={\color{#00c65a}2}<8$\nמשפר: $d[e]=2$, $p[e]=d$.
     graph
       s -> a : 6
       s -> d : 1
@@ -156,7 +156,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : תורו של $e$. Relax על $(e,b)$: $2+1=3<8$. משפר: $d[b]=3$, $p[b]=e$.
+  step : תורו של $e$. Relax על $(e,b)$:\n $2+{\color{#00c65a}1}={\color{#00c65a}3}<8$\nמשפר: $d[b]=3$, $p[b]=e$.
     graph
       s -> a : 6
       s -> d : 1
@@ -182,7 +182,7 @@ column
       headers plain
       highlight (0,4) color orange
       highlight (1,4) color orange
-  step : תורו של $e$. Relax על $(e,f)$: $2+3=5<\infty$. משפר: $d[f]=5$, $p[f]=e$.
+  step : תורו של $e$. Relax על $(e,f)$:\n $2+{\color{#00c65a}3}={\color{#00c65a}5}<\infty$\nמשפר: $d[f]=5$, $p[f]=e$.
     graph
       s -> a : 6
       s -> d : 1

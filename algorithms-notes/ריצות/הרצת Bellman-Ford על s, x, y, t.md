@@ -24,7 +24,7 @@ column
       headers plain
       highlight (0,0) color orange
       highlight (1,0) color orange
-  step : איטרציה 1: Relax על $(s,x)$: $0+5=5<\infty$. משפר: $d[x]=5$, $p[x]=s$.
+  step : איטרציה 1: Relax על $(s,x)$:\n $0+{\color{#00c65a}5}={\color{#00c65a}5}<\infty$\nמשפר: $d[x]=5$, $p[x]=s$.
     graph
       s -> x : 5
       x -> s : -2
@@ -48,7 +48,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : איטרציה 1: Relax על $(x,s)$: $5-2=3\ge 0$, לא משפר.
+  step : איטרציה 1: Relax על $(x,s)$:\n $5-{\color{#fb2c36}2}={\color{#fb2c36}3}\ge 0$\nלא משפר.
     graph
       s -> x : 5
       x -> s : -2
@@ -71,7 +71,7 @@ column
       cols [s, x, y, t]
       rows [d, p]
       headers plain
-  step : איטרציה 1: Relax על $(s,y)$: $0+8=8<\infty$. משפר: $d[y]=8$, $p[y]=s$.
+  step : איטרציה 1: Relax על $(s,y)$:\n $0+{\color{#00c65a}8}={\color{#00c65a}8}<\infty$\nמשפר: $d[y]=8$, $p[y]=s$.
     graph
       s -> x : 5
       x -> s : -2
@@ -95,7 +95,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : איטרציה 1: Relax על $(y,t)$: $8+1=9<\infty$. משפר: $d[t]=9$, $p[t]=y$.
+  step : איטרציה 1: Relax על $(y,t)$:\n $8+{\color{#00c65a}1}={\color{#00c65a}9}<\infty$\nמשפר: $d[t]=9$, $p[t]=y$.
     graph
       s -> x : 5
       x -> s : -2
@@ -119,7 +119,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : איטרציה 1: Relax על $(t,x)$: $9+7=16\ge 5$, לא משפר.
+  step : איטרציה 1: Relax על $(t,x)$:\n $9+{\color{#fb2c36}7}={\color{#fb2c36}16}\ge 5$\nלא משפר.
     graph
       s -> x : 5
       x -> s : -2
@@ -142,7 +142,7 @@ column
       cols [s, x, y, t]
       rows [d, p]
       headers plain
-  step : איטרציה 1: Relax על $(s,t)$: $0-4=-4<9$. משפר: $d[t]=-4$, $p[t]=s$.
+  step : איטרציה 1: Relax על $(s,t)$:\n $0-{\color{#00c65a}4}={\color{#00c65a}-4}<9$\nמשפר: $d[t]=-4$, $p[t]=s$.
     graph
       s -> x : 5
       x -> s : -2
@@ -166,7 +166,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : איטרציה 1: Relax על $(y,x)$: $8-3=5\ge 5$, לא משפר.
+  step : איטרציה 1: Relax על $(y,x)$:\n $8-{\color{#fb2c36}3}={\color{#fb2c36}5}\ge 5$\nלא משפר.
     graph
       s -> x : 5
       x -> s : -2
@@ -212,7 +212,7 @@ column
       cols [s, x, y, t]
       rows [d, p]
       headers plain
-  step : איטרציה 2: Relax על $(t,x)$: $-4+7=3<5$. משפר: $d[x]=3$, $p[x]=t$.
+  step : איטרציה 2: Relax על $(t,x)$:\n $-4+{\color{#00c65a}7}={\color{#00c65a}3}<5$\nמשפר: $d[x]=3$, $p[x]=t$.
     graph
       s -> x : 5
       x -> s : -2

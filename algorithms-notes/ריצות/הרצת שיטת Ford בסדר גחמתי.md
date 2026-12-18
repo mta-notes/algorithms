@@ -32,7 +32,7 @@ column
       cols [s, a, b]
       rows [d, p]
       headers plain
-  step : Relax על $(s,b)$: $0+10=10<\infty$. משפר: $d[b]=10$, $p[b]=s$. יצא true, והכול נפתח מחדש.
+  step : Relax על $(s,b)$:\n $0+{\color{#00c65a}10}={\color{#00c65a}10}<\infty$\nמשפר: $d[b]=10$, $p[b]=s$. יצא true, והכול נפתח מחדש.
     graph
       s -> a : 3
       a -> b : 2
@@ -65,7 +65,7 @@ column
       cols [s, a, b]
       rows [d, p]
       headers plain
-  step : Relax על $(s,b)$: $0+10=10\ge 10$, לא משפר. נשארה רק $(s,a)$.
+  step : Relax על $(s,b)$:\n $0+{\color{#fb2c36}10}={\color{#fb2c36}10}\ge 10$\nלא משפר. נשארה רק $(s,a)$.
     graph
       s -> a : 3
       a -> b : 2
@@ -80,7 +80,7 @@ column
       cols [s, a, b]
       rows [d, p]
       headers plain
-  step : Relax על $(s,a)$: $0+3=3<\infty$. משפר: $d[a]=3$, $p[a]=s$. שוב true, והכול פתוח.
+  step : Relax על $(s,a)$:\n $0+{\color{#00c65a}3}={\color{#00c65a}3}<\infty$\nמשפר: $d[a]=3$, $p[a]=s$. שוב true, והכול פתוח.
     graph
       s -> a : 3
       a -> b : 2
@@ -97,7 +97,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : Relax על $(s,b)$: $0+10=10\ge 10$, לא משפר.
+  step : Relax על $(s,b)$:\n $0+{\color{#fb2c36}10}={\color{#fb2c36}10}\ge 10$\nלא משפר.
     graph
       s -> a : 3
       a -> b : 2
@@ -113,7 +113,7 @@ column
       cols [s, a, b]
       rows [d, p]
       headers plain
-  step : Relax על $(s,a)$: $0+3=3\ge 3$, לא משפר.
+  step : Relax על $(s,a)$:\n $0+{\color{#fb2c36}3}={\color{#fb2c36}3}\ge 3$\nלא משפר.
     graph
       s -> a : 3
       a -> b : 2
@@ -129,7 +129,7 @@ column
       cols [s, a, b]
       rows [d, p]
       headers plain
-  step : Relax על $(a,b)$: $3+2=5<10$. משפר: $d[b]=5$, $p[b]=a$.
+  step : Relax על $(a,b)$:\n $3+{\color{#00c65a}2}={\color{#00c65a}5}<10$\nמשפר: $d[b]=5$, $p[b]=a$.
     graph
       s -> a : 3
       a -> b : 2
