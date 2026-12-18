@@ -47,7 +47,7 @@ column
     queue
       [x:∞, t:∞, w:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,x)$:\n $0+{\color{#00c65a}4}={\color{#00c65a}4}<\infty$\nמשפר: $d[x]=4$, $p[x]=s$.
+  step : Relax על $(s,x)$:\n $0+4=4<\infty$\nמשפר: $d[x]=4$, $p[x]=s$.
     graph
       s -> x : 4
       s -> w : 8
@@ -55,7 +55,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x bold color green
+      style s -> x bold color green text-color green
       ring s color orange
       layout grid
         s  .  x  .  t
@@ -72,7 +72,7 @@ column
     queue
       [x:4, t:∞, w:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,w)$:\n $0+{\color{#00c65a}8}={\color{#00c65a}8}<\infty$\nמשפר: $d[w]=8$, $p[w]=s$.
+  step : Relax על $(s,w)$:\n $0+8=8<\infty$\nמשפר: $d[w]=8$, $p[w]=s$.
     graph
       s -> x : 4
       s -> w : 8
@@ -80,7 +80,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, s -> w bold color green
+      style s -> x, s -> w bold color green text-color green
       ring s color orange
       layout grid
         s  .  x  .  t
@@ -105,7 +105,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, s -> w bold color green
+      style s -> x, s -> w bold color green text-color green
       style s color neutral-500
       ring x color orange
       layout grid
@@ -121,7 +121,7 @@ column
     queue
       [w:8, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(x,s)$:\n $4+{\color{#fb2c36}2}={\color{#fb2c36}6}\ge 0$\nלא משפר.
+  step : Relax על $(x,s)$:\n $4+2=6\ge 0$\nלא משפר.
     graph
       s -> x : 4
       s -> w : 8
@@ -129,8 +129,8 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, s -> w bold color green
-      style x -> s dashed color red
+      style s -> x, s -> w bold color green text-color green
+      style x -> s dashed color red text-color red
       style s color neutral-500
       ring x color orange
       layout grid
@@ -146,7 +146,7 @@ column
     queue
       [w:8, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(x,t)$:\n $4+{\color{#00c65a}20}={\color{#00c65a}24}<\infty$\nמשפר: $d[t]=24$, $p[t]=x$.
+  step : Relax על $(x,t)$:\n $4+20=24<\infty$\nמשפר: $d[t]=24$, $p[t]=x$.
     graph
       s -> x : 4
       s -> w : 8
@@ -154,7 +154,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, x -> t, s -> w bold color green
+      style s -> x, x -> t, s -> w bold color green text-color green
       style s color neutral-500
       ring x color orange
       layout grid
@@ -180,7 +180,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, x -> t, s -> w bold color green
+      style s -> x, x -> t, s -> w bold color green text-color green
       style s, x color neutral-500
       ring w color orange
       layout grid
@@ -196,7 +196,7 @@ column
     queue
       [t:24]
       title : תור הקדימויות Q
-  step : Relax על $(w,t)$:\n $8+{\color{#00c65a}7}={\color{#00c65a}15}<24$\nמשפר: $d[t]=15$, $p[t]=w$.
+  step : Relax על $(w,t)$:\n $8+7=15<24$\nמשפר: $d[t]=15$, $p[t]=w$.
     graph
       s -> x : 4
       s -> w : 8
@@ -204,7 +204,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, w -> t, s -> w bold color green
+      style s -> x, w -> t, s -> w bold color green text-color green
       style s, x color neutral-500
       ring w color orange
       layout grid
@@ -230,7 +230,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, w -> t, s -> w bold color green
+      style s -> x, w -> t, s -> w bold color green text-color green
       style s, x, w color neutral-500
       ring t color orange
       layout grid
@@ -246,7 +246,7 @@ column
     queue
       []
       title : תור הקדימויות Q
-  step : Relax על $(t,x)$:\n $15+{\color{#fb2c36}3}={\color{#fb2c36}18}\ge 4$\nלא משפר.
+  step : Relax על $(t,x)$:\n $15+3=18\ge 4$\nלא משפר.
     graph
       s -> x : 4
       s -> w : 8
@@ -254,8 +254,8 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, w -> t, s -> w bold color green
-      style t -> x dashed color red
+      style s -> x, w -> t, s -> w bold color green text-color green
+      style t -> x dashed color red text-color red
       style s, x, w color neutral-500
       ring t color orange
       layout grid
@@ -279,7 +279,7 @@ column
       x -> t : 20
       w -> t : 7
       t -> x : 3
-      style s -> x, w -> t, s -> w bold color green
+      style s -> x, w -> t, s -> w bold color green text-color green
       style s, x, t, w color green
       layout grid
         s  .  x  .  t

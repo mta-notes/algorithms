@@ -32,7 +32,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1 bold color green
+      style 0 -> 1 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -53,7 +53,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 1 -> 2 bold color green
+      style 0 -> 1, 1 -> 2 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -74,7 +74,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 1 -> 2, 2 -> 3 bold color green
+      style 0 -> 1, 1 -> 2, 2 -> 3 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -95,7 +95,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 1 -> 2, 2 -> 3, 2 -> 6 bold color green
+      style 0 -> 1, 1 -> 2, 2 -> 3, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -116,7 +116,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 1 -> 2, 6 -> 3, 2 -> 6 bold color green
+      style 0 -> 1, 1 -> 2, 6 -> 3, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -137,7 +137,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 1 -> 2, 6 -> 3, 1 -> 5, 2 -> 6 bold color green
+      style 0 -> 1, 1 -> 2, 6 -> 3, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -158,7 +158,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 5 -> 2, 6 -> 3, 1 -> 5, 2 -> 6 bold color green
+      style 0 -> 1, 5 -> 2, 6 -> 3, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -179,7 +179,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 5 -> 2, 2 -> 3, 1 -> 5, 2 -> 6 bold color green
+      style 0 -> 1, 5 -> 2, 2 -> 3, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -200,7 +200,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 5 -> 2, 2 -> 3, 1 -> 5, 2 -> 6 bold color green
+      style 0 -> 1, 5 -> 2, 2 -> 3, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -221,7 +221,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 5 -> 2, 6 -> 3, 1 -> 5, 2 -> 6 bold color green
+      style 0 -> 1, 5 -> 2, 6 -> 3, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -242,7 +242,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 0 -> 1, 5 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 0 -> 1, 5 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -263,7 +263,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 5 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 5 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -284,7 +284,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 1 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 1 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -305,7 +305,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 1 -> 2, 2 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 1 -> 2, 2 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -326,7 +326,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 1 -> 2, 2 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 1 -> 2, 2 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -347,7 +347,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 1 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 1 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -368,7 +368,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 1 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 1 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -389,7 +389,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 5 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 5 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -410,7 +410,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 5 -> 2, 2 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 5 -> 2, 2 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -431,7 +431,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 5 -> 2, 2 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 5 -> 2, 2 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .
@@ -452,7 +452,7 @@ column
       5 -> 2 : 0
       2 -> 6 : 0
       6 -> 3 : 0
-      style 4 -> 1, 5 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green
+      style 4 -> 1, 5 -> 2, 6 -> 3, 0 -> 4, 1 -> 5, 2 -> 6 bold color green text-color green
       layout grid
         0  .  1  .  2  .  3
         .  4  .  5  .  6  .

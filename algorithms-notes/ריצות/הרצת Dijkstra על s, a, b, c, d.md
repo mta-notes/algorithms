@@ -53,7 +53,7 @@ column
     queue
       [a:∞, b:∞, c:∞, d:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,a)$:\n $0+{\color{#00c65a}10}={\color{#00c65a}10}<\infty$\nמשפר: $d[a]=10$, $p[a]=s$.
+  step : Relax על $(s,a)$:\n $0+10=10<\infty$\nמשפר: $d[a]=10$, $p[a]=s$.
     graph
       s -> a : 10
       s -> c : 5
@@ -64,7 +64,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style s -> a bold color green
+      style s -> a bold color green text-color green
       ring s color orange
       layout grid
         .  a  .  b
@@ -81,7 +81,7 @@ column
     queue
       [a:10, b:∞, c:∞, d:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,c)$:\n $0+{\color{#00c65a}5}={\color{#00c65a}5}<\infty$\nמשפר: $d[c]=5$, $p[c]=s$.
+  step : Relax על $(s,c)$:\n $0+5=5<\infty$\nמשפר: $d[c]=5$, $p[c]=s$.
     graph
       s -> a : 10
       s -> c : 5
@@ -92,7 +92,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style s -> a, s -> c bold color green
+      style s -> a, s -> c bold color green text-color green
       ring s color orange
       layout grid
         .  a  .  b
@@ -120,7 +120,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style s -> a, s -> c bold color green
+      style s -> a, s -> c bold color green text-color green
       style s color neutral-500
       ring c color orange
       layout grid
@@ -136,7 +136,7 @@ column
     queue
       [a:10, b:∞, d:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,b)$:\n $5+{\color{#00c65a}9}={\color{#00c65a}14}<\infty$\nמשפר: $d[b]=14$, $p[b]=c$.
+  step : Relax על $(c,b)$:\n $5+9=14<\infty$\nמשפר: $d[b]=14$, $p[b]=c$.
     graph
       s -> a : 10
       s -> c : 5
@@ -147,7 +147,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style s -> a, c -> b, s -> c bold color green
+      style s -> a, c -> b, s -> c bold color green text-color green
       style s color neutral-500
       ring c color orange
       layout grid
@@ -165,7 +165,7 @@ column
     queue
       [a:10, b:14, d:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,d)$:\n $5+{\color{#00c65a}2}={\color{#00c65a}7}<\infty$\nמשפר: $d[d]=7$, $p[d]=c$.
+  step : Relax על $(c,d)$:\n $5+2=7<\infty$\nמשפר: $d[d]=7$, $p[d]=c$.
     graph
       s -> a : 10
       s -> c : 5
@@ -176,7 +176,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style s -> a, c -> b, s -> c, c -> d bold color green
+      style s -> a, c -> b, s -> c, c -> d bold color green text-color green
       style s color neutral-500
       ring c color orange
       layout grid
@@ -194,7 +194,7 @@ column
     queue
       [d:7, a:10, b:14]
       title : תור הקדימויות Q
-  step : Relax על $(c,a)$:\n $5+{\color{#00c65a}3}={\color{#00c65a}8}<10$\nמשפר: $d[a]=8$, $p[a]=c$.
+  step : Relax על $(c,a)$:\n $5+3=8<10$\nמשפר: $d[a]=8$, $p[a]=c$.
     graph
       s -> a : 10
       s -> c : 5
@@ -205,7 +205,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, c -> b, s -> c, c -> d bold color green
+      style c -> a, c -> b, s -> c, c -> d bold color green text-color green
       style s color neutral-500
       ring c color orange
       layout grid
@@ -234,7 +234,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, c -> b, s -> c, c -> d bold color green
+      style c -> a, c -> b, s -> c, c -> d bold color green text-color green
       style s, c color neutral-500
       ring d color orange
       layout grid
@@ -250,7 +250,7 @@ column
     queue
       [a:8, b:14]
       title : תור הקדימויות Q
-  step : Relax על $(d,b)$:\n $7+{\color{#00c65a}3}={\color{#00c65a}10}<14$\nמשפר: $d[b]=10$, $p[b]=d$.
+  step : Relax על $(d,b)$:\n $7+3=10<14$\nמשפר: $d[b]=10$, $p[b]=d$.
     graph
       s -> a : 10
       s -> c : 5
@@ -261,7 +261,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, d -> b, s -> c, c -> d bold color green
+      style c -> a, d -> b, s -> c, c -> d bold color green text-color green
       style s, c color neutral-500
       ring d color orange
       layout grid
@@ -290,7 +290,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, d -> b, s -> c, c -> d bold color green
+      style c -> a, d -> b, s -> c, c -> d bold color green text-color green
       style s, c, d color neutral-500
       ring a color orange
       layout grid
@@ -306,7 +306,7 @@ column
     queue
       [b:10]
       title : תור הקדימויות Q
-  step : Relax על $(a,b)$:\n $8+{\color{#00c65a}1}={\color{#00c65a}9}<10$\nמשפר: $d[b]=9$, $p[b]=a$.
+  step : Relax על $(a,b)$:\n $8+1=9<10$\nמשפר: $d[b]=9$, $p[b]=a$.
     graph
       s -> a : 10
       s -> c : 5
@@ -317,7 +317,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, a -> b, s -> c, c -> d bold color green
+      style c -> a, a -> b, s -> c, c -> d bold color green text-color green
       style s, c, d color neutral-500
       ring a color orange
       layout grid
@@ -335,7 +335,7 @@ column
     queue
       [b:9]
       title : תור הקדימויות Q
-  step : Relax על $(a,c)$:\n $8+{\color{#fb2c36}2}={\color{#fb2c36}10}\ge 5$\nלא משפר.
+  step : Relax על $(a,c)$:\n $8+2=10\ge 5$\nלא משפר.
     graph
       s -> a : 10
       s -> c : 5
@@ -346,8 +346,8 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, a -> b, s -> c, c -> d bold color green
-      style a -> c dashed color red
+      style c -> a, a -> b, s -> c, c -> d bold color green text-color green
+      style a -> c dashed color red text-color red
       style s, c, d color neutral-500
       ring a color orange
       layout grid
@@ -374,7 +374,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, a -> b, s -> c, c -> d bold color green
+      style c -> a, a -> b, s -> c, c -> d bold color green text-color green
       style s, c, d, a color neutral-500
       ring b color orange
       layout grid
@@ -390,7 +390,7 @@ column
     queue
       []
       title : תור הקדימויות Q
-  step : Relax על $(b,d)$:\n $9+{\color{#fb2c36}2}={\color{#fb2c36}11}\ge 7$\nלא משפר.
+  step : Relax על $(b,d)$:\n $9+2=11\ge 7$\nלא משפר.
     graph
       s -> a : 10
       s -> c : 5
@@ -401,8 +401,8 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, a -> b, s -> c, c -> d bold color green
-      style b -> d dashed color red
+      style c -> a, a -> b, s -> c, c -> d bold color green text-color green
+      style b -> d dashed color red text-color red
       style s, c, d, a color neutral-500
       ring b color orange
       layout grid
@@ -429,7 +429,7 @@ column
       a -> c : 2
       d -> b : 3
       b -> d : 2
-      style c -> a, a -> b, s -> c, c -> d bold color green
+      style c -> a, a -> b, s -> c, c -> d bold color green text-color green
       style s, a, b, c, d color green
       layout grid
         .  a  .  b

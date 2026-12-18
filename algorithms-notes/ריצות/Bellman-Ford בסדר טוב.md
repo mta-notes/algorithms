@@ -16,12 +16,12 @@ column
       headers plain
       highlight (0,0) color orange
       highlight (1,0) color orange
-  step : איטרציה 1: Relax על $(s,a)$:\n $0+{\color{#00c65a}1}={\color{#00c65a}1}<\infty$\nמשפר: $d[a]=1$, $p[a]=s$.
+  step : איטרציה 1: Relax על $(s,a)$:\n $0+1=1<\infty$\nמשפר: $d[a]=1$, $p[a]=s$.
     graph
       s -> a : 1
       a -> b : 0
       b -> v : 3
-      style s -> a bold color green
+      style s -> a bold color green text-color green
       layout grid
         s  a  b  v
     matrix
@@ -32,12 +32,12 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : איטרציה 1: Relax על $(a,b)$:\n $1+{\color{#00c65a}0}={\color{#00c65a}1}<\infty$\nמשפר: $d[b]=1$, $p[b]=a$.
+  step : איטרציה 1: Relax על $(a,b)$:\n $1+0=1<\infty$\nמשפר: $d[b]=1$, $p[b]=a$.
     graph
       s -> a : 1
       a -> b : 0
       b -> v : 3
-      style s -> a, a -> b bold color green
+      style s -> a, a -> b bold color green text-color green
       layout grid
         s  a  b  v
     matrix
@@ -48,12 +48,12 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : איטרציה 1: Relax על $(b,v)$:\n $1+{\color{#00c65a}3}={\color{#00c65a}4}<\infty$\nמשפר: $d[v]=4$, $p[v]=b$.
+  step : איטרציה 1: Relax על $(b,v)$:\n $1+3=4<\infty$\nמשפר: $d[v]=4$, $p[v]=b$.
     graph
       s -> a : 1
       a -> b : 0
       b -> v : 3
-      style s -> a, a -> b, b -> v bold color green
+      style s -> a, a -> b, b -> v bold color green text-color green
       layout grid
         s  a  b  v
     matrix
@@ -69,7 +69,7 @@ column
       s -> a : 1
       a -> b : 0
       b -> v : 3
-      style s -> a, a -> b, b -> v bold color green
+      style s -> a, a -> b, b -> v bold color green text-color green
       style s, a, b, v color green
       layout grid
         s  a  b  v

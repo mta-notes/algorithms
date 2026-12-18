@@ -33,7 +33,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style b -> e, a -> b, d -> a, c -> d dashed color red
+      style b -> e, a -> b, d -> a, c -> d dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -44,7 +44,7 @@ column
       cols [s, a, b, c, d, e]
       rows [d, p]
       headers plain
-  step : מעבר 1: $(s,c)$ משפרת:\n $0+{\color{#00c65a}2}={\color{#00c65a}2}<\infty$
+  step : מעבר 1: $(s,c)$ משפרת:\n $0+2=2<\infty$
     graph
       s -> a : 6
       a -> b : -2
@@ -54,7 +54,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> c bold color green
+      style s -> c bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -67,7 +67,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : מעבר 1: $(s,a)$ משפרת:\n $0+{\color{#00c65a}6}={\color{#00c65a}6}<\infty$
+  step : מעבר 1: $(s,a)$ משפרת:\n $0+6=6<\infty$
     graph
       s -> a : 6
       a -> b : -2
@@ -77,7 +77,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, s -> c bold color green
+      style s -> a, s -> c bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -100,8 +100,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, s -> c bold color green
-      style d -> e, b -> d dashed color red
+      style s -> a, s -> c bold color green text-color green
+      style d -> e, b -> d dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -122,8 +122,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, s -> c bold color green
-      style b -> e dashed color red
+      style s -> a, s -> c bold color green text-color green
+      style b -> e dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -134,7 +134,7 @@ column
       cols [s, a, b, c, d, e]
       rows [d, p]
       headers plain
-  step : מעבר 2: $(a,b)$ משפרת:\n $6-{\color{#00c65a}2}={\color{#00c65a}4}<\infty$
+  step : מעבר 2: $(a,b)$ משפרת:\n $6-2=4<\infty$
     graph
       s -> a : 6
       a -> b : -2
@@ -144,7 +144,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, a -> b, s -> c bold color green
+      style s -> a, a -> b, s -> c bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -167,8 +167,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, a -> b, s -> c bold color green
-      style d -> a dashed color red
+      style s -> a, a -> b, s -> c bold color green text-color green
+      style d -> a dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -179,7 +179,7 @@ column
       cols [s, a, b, c, d, e]
       rows [d, p]
       headers plain
-  step : מעבר 2: $(c,d)$ משפרת:\n $2+{\color{#00c65a}3}={\color{#00c65a}5}<\infty$
+  step : מעבר 2: $(c,d)$ משפרת:\n $2+3=5<\infty$
     graph
       s -> a : 6
       a -> b : -2
@@ -189,7 +189,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, a -> b, s -> c, c -> d bold color green
+      style s -> a, a -> b, s -> c, c -> d bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -212,8 +212,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style a -> b, c -> d bold color green
-      style s -> c, s -> a dashed color red
+      style a -> b, c -> d bold color green text-color green
+      style s -> c, s -> a dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -224,7 +224,7 @@ column
       cols [s, a, b, c, d, e]
       rows [d, p]
       headers plain
-  step : מעבר 2: $(d,e)$ משפרת:\n $5+{\color{#00c65a}2}={\color{#00c65a}7}<\infty$
+  step : מעבר 2: $(d,e)$ משפרת:\n $5+2=7<\infty$
     graph
       s -> a : 6
       a -> b : -2
@@ -234,7 +234,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, a -> b, s -> c, c -> d, d -> e bold color green
+      style s -> a, a -> b, s -> c, c -> d, d -> e bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -257,8 +257,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, a -> b, s -> c, c -> d, d -> e bold color green
-      style b -> d dashed color red
+      style s -> a, a -> b, s -> c, c -> d, d -> e bold color green text-color green
+      style b -> d dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -269,7 +269,7 @@ column
       cols [s, a, b, c, d, e]
       rows [d, p]
       headers plain
-  step : מעבר 3: $(b,e)$ משפרת:\n $4+{\color{#00c65a}1}={\color{#00c65a}5}<7$
+  step : מעבר 3: $(b,e)$ משפרת:\n $4+1=5<7$
     graph
       s -> a : 6
       a -> b : -2
@@ -279,7 +279,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, a -> b, s -> c, c -> d, b -> e bold color green
+      style s -> a, a -> b, s -> c, c -> d, b -> e bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -302,8 +302,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style s -> a, s -> c, c -> d, b -> e bold color green
-      style a -> b dashed color red
+      style s -> a, s -> c, c -> d, b -> e bold color green text-color green
+      style a -> b dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -314,7 +314,7 @@ column
       cols [s, a, b, c, d, e]
       rows [d, p]
       headers plain
-  step : מעבר 3: $(d,a)$ משפרת:\n $5-{\color{#00c65a}1}={\color{#00c65a}4}<6$
+  step : מעבר 3: $(d,a)$ משפרת:\n $5-1=4<6$
     graph
       s -> a : 6
       a -> b : -2
@@ -324,7 +324,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style d -> a, a -> b, s -> c, c -> d, b -> e bold color green
+      style d -> a, a -> b, s -> c, c -> d, b -> e bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -347,8 +347,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style d -> a, a -> b, b -> e bold color green
-      style c -> d, s -> c, s -> a, d -> e, b -> d dashed color red
+      style d -> a, a -> b, b -> e bold color green text-color green
+      style c -> d, s -> c, s -> a, d -> e, b -> d dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -369,8 +369,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style d -> a, a -> b, s -> c, c -> d bold color green
-      style b -> e dashed color red
+      style d -> a, a -> b, s -> c, c -> d bold color green text-color green
+      style b -> e dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -381,7 +381,7 @@ column
       cols [s, a, b, c, d, e]
       rows [d, p]
       headers plain
-  step : מעבר 4: $(a,b)$ משפרת:\n $4-{\color{#00c65a}2}={\color{#00c65a}2}<4$
+  step : מעבר 4: $(a,b)$ משפרת:\n $4-2=2<4$
     graph
       s -> a : 6
       a -> b : -2
@@ -391,7 +391,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style d -> a, a -> b, s -> c, c -> d, b -> e bold color green
+      style d -> a, a -> b, s -> c, c -> d, b -> e bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -414,8 +414,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style a -> b, b -> e bold color green
-      style d -> a, c -> d, s -> c, s -> a, d -> e, b -> d dashed color red
+      style a -> b, b -> e bold color green text-color green
+      style d -> a, c -> d, s -> c, s -> a, d -> e, b -> d dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -426,7 +426,7 @@ column
       cols [s, a, b, c, d, e]
       rows [d, p]
       headers plain
-  step : מעבר 5: $(b,e)$ משפרת:\n $2+{\color{#00c65a}1}={\color{#00c65a}3}<5$
+  step : מעבר 5: $(b,e)$ משפרת:\n $2+1=3<5$
     graph
       s -> a : 6
       a -> b : -2
@@ -436,7 +436,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style d -> a, a -> b, s -> c, c -> d, b -> e bold color green
+      style d -> a, a -> b, s -> c, c -> d, b -> e bold color green text-color green
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -459,8 +459,8 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style b -> e bold color green
-      style a -> b, d -> a, c -> d, s -> c, s -> a, d -> e, b -> d dashed color red
+      style b -> e bold color green text-color green
+      style a -> b, d -> a, c -> d, s -> c, s -> a, d -> e, b -> d dashed color red text-color red
       layout grid
         s  .  a  .  b
         .  .  .  .  .
@@ -481,7 +481,7 @@ column
       b -> d : 4
       b -> e : 1
       d -> e : 2
-      style d -> a, a -> b, s -> c, c -> d, b -> e bold color green
+      style d -> a, a -> b, s -> c, c -> d, b -> e bold color green text-color green
       style s, a, b, c, d, e color green
       layout grid
         s  .  a  .  b

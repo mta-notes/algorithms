@@ -71,7 +71,7 @@ column
     queue
       [a:∞, b:∞, c:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,a)$: $d[a]={\color{#00c65a}\sqrt{2}}$, ולכן:\n $q[a]=d[a]+h(a)=\sqrt{2}+3\approx 4.41$
+  step : Relax על $(s,a)$: $d[a]=\sqrt{2}$, ולכן:\n $q[a]=d[a]+h(a)=\sqrt{2}+3\approx 4.41$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -88,7 +88,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
-      style s -> a bold color green
+      style s -> a bold color green text-color green
       ring s color orange
       layout grid
         a  b  c  .  t
@@ -108,7 +108,7 @@ column
     queue
       [a:4.41, b:∞, c:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(s,c)$: $d[c]={\color{#00c65a}\sqrt{2}}$, ולכן:\n $q[c]=d[c]+h(c)=\sqrt{2}+1\approx 2.41$
+  step : Relax על $(s,c)$: $d[c]=\sqrt{2}$, ולכן:\n $q[c]=d[c]+h(c)=\sqrt{2}+1\approx 2.41$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -125,7 +125,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
-      style s -> a, s -> c bold color green
+      style s -> a, s -> c bold color green text-color green
       ring s color orange
       layout grid
         a  b  c  .  t
@@ -162,7 +162,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
-      style s -> a, s -> c bold color green
+      style s -> a, s -> c bold color green text-color green
       style s color neutral-500
       ring c color orange
       layout grid
@@ -181,7 +181,7 @@ column
     queue
       [a:4.41, b:∞, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,b)$: $d[b]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$, ולכן:\n $q[b]=d[b]+h(b)=\sqrt{2}+3\approx 4.41$
+  step : Relax על $(c,b)$: $d[b]=\sqrt{2}+1$, ולכן:\n $q[b]=d[b]+h(b)=\sqrt{2}+3\approx 4.41$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -198,7 +198,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
-      style s -> a, c -> b, s -> c bold color green
+      style s -> a, c -> b, s -> c bold color green text-color green
       style s color neutral-500
       ring c color orange
       layout grid
@@ -219,7 +219,7 @@ column
     queue
       [a:4.41, b:4.41, x:∞, y:∞, t:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,t)$: $d[t]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$, ולכן:\n $q[t]=d[t]+h(t)=\sqrt{2}+1\approx 2.41$
+  step : Relax על $(c,t)$: $d[t]=\sqrt{2}+1$, ולכן:\n $q[t]=d[t]+h(t)=\sqrt{2}+1\approx 2.41$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -236,7 +236,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
-      style s -> a, c -> b, s -> c, c -> t bold color green
+      style s -> a, c -> b, s -> c, c -> t bold color green text-color green
       style s color neutral-500
       ring c color orange
       layout grid
@@ -257,7 +257,7 @@ column
     queue
       [t:2.41, a:4.41, b:4.41, x:∞, y:∞]
       title : תור הקדימויות Q
-  step : Relax על $(c,x)$: $d[x]={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}2}$, ולכן:\n $q[x]=d[x]+h(x)=\sqrt{2}+2+\sqrt{5}\approx 5.65$
+  step : Relax על $(c,x)$: $d[x]=\sqrt{2}+2$, ולכן:\n $q[x]=d[x]+h(x)=\sqrt{2}+2+\sqrt{5}\approx 5.65$
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -274,7 +274,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
-      style s -> a, c -> b, s -> c, c -> x, c -> t bold color green
+      style s -> a, c -> b, s -> c, c -> x, c -> t bold color green text-color green
       style s color neutral-500
       ring c color orange
       layout grid
@@ -312,7 +312,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
-      style s -> a, c -> b, s -> c, c -> x, c -> t bold color green
+      style s -> a, c -> b, s -> c, c -> x, c -> t bold color green text-color green
       style s, c color neutral-500
       ring t color orange
       layout grid
@@ -331,7 +331,7 @@ column
     queue
       [a:4.41, b:4.41, x:5.65, y:∞]
       title : תור הקדימויות Q
-  step : $\delta(s,t)={\color{#00c65a}\sqrt{2}}+{\color{#00c65a}1}$\n$a$, $b$, $x$ ו־$y$ לא יצאו מהתור בכלל.
+  step : $\delta(s,t)=\sqrt{2}+1$\n$a$, $b$, $x$ ו־$y$ לא יצאו מהתור בכלל.
     graph
       s -> a : $\sqrt{2}$
       s -> c : $\sqrt{2}$
@@ -348,7 +348,7 @@ column
       note x below : $(1,-1)$
       note y below : $(2,-1)$
       note t above : $(2,1)$
-      style s -> a, c -> b, s -> c, c -> x, c -> t bold color green
+      style s -> a, c -> b, s -> c, c -> x, c -> t bold color green text-color green
       style t, c, s color green
       layout grid
         a  b  c  .  t

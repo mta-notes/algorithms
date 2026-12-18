@@ -26,7 +26,7 @@ column
         cols, rows [1, 2, 3]
         headers plain
         title : p
-  step : $k=1$. $d[2,3]$:\n $d[2,1]+d[1,3]={\color{#3280ff}3}+{\color{#3280ff}5}={\color{#fc7100}8}<\infty$\nמשפר, ו־$p[2,3]=p[1,3]=1$.
+  step : $k=1$. $d[2,3]$:\n $d[2,1]+d[1,3]=3+5=8<\infty$\nמשפר, ו־$p[2,3]=p[1,3]=1$.
     graph
       1 -> 2 : 8
       1 -> 3 : 5
@@ -84,7 +84,7 @@ column
         cols, rows [1, 2, 3]
         headers plain
         title : p
-  step : $k=2$. $d[1,3]$:\n $d[1,2]+d[2,3]={\color{#3280ff}8}+{\color{#3280ff}8}=16\ge 5$\nלא משפר.
+  step : $k=2$. $d[1,3]$:\n $d[1,2]+d[2,3]=8+8=16\ge 5$\nלא משפר.
     graph
       1 -> 2 : 8
       1 -> 3 : 5
@@ -112,7 +112,7 @@ column
         cols, rows [1, 2, 3]
         headers plain
         title : p
-  step : $k=2$. $d[3,1]$:\n $d[3,2]+d[2,1]={\color{#3280ff}2}+{\color{#3280ff}3}={\color{#fc7100}5}<\infty$\nמשפר, ו־$p[3,1]=p[2,1]=2$.
+  step : $k=2$. $d[3,1]$:\n $d[3,2]+d[2,1]=2+3=5<\infty$\nמשפר, ו־$p[3,1]=p[2,1]=2$.
     graph
       1 -> 2 : 8
       1 -> 3 : 5
@@ -142,7 +142,7 @@ column
         headers plain
         title : p
         highlight (2,0) color orange
-  step : $k=3$. $d[1,2]$:\n $d[1,3]+d[3,2]={\color{#3280ff}5}+{\color{#3280ff}2}={\color{#fc7100}7}<8$\nמשפר, ו־$p[1,2]=p[3,2]=3$.
+  step : $k=3$. $d[1,2]$:\n $d[1,3]+d[3,2]=5+2=7<8$\nמשפר, ו־$p[1,2]=p[3,2]=3$.
     graph
       1 -> 2 : 8
       1 -> 3 : 5
@@ -172,7 +172,7 @@ column
         headers plain
         title : p
         highlight (0,1) color orange
-  step : $k=3$. $d[2,1]$:\n $d[2,3]+d[3,1]={\color{#3280ff}8}+{\color{#3280ff}5}=13\ge 3$\nלא משפר.
+  step : $k=3$. $d[2,1]$:\n $d[2,3]+d[3,1]=8+5=13\ge 3$\nלא משפר.
     graph
       1 -> 2 : 8
       1 -> 3 : 5

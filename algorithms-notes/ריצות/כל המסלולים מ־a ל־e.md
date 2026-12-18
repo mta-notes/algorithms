@@ -11,10 +11,10 @@ graph
   layout grid
     a  b  c
     d  e  f
-  step : מ־$a$ ל־$e$ יש שני מסלולים. הראשון: $a, b, e$, ומשקלו:\n ${\color{#fc7100}5}+{\color{#fc7100}3}={\color{#fc7100}8}$
-    style a -> b, b -> e bold color orange
-  step : השני: $a, b, d, e$, ומשקלו:\n ${\color{#fc7100}5}+{\color{#fc7100}2.5}+{\color{#fc7100}0}={\color{#fc7100}7.5}$\nיש בו יותר קשתות, אבל משקלו קטן יותר.
-    style a -> b, b -> d, d -> e bold color orange
-  step : הקל ביותר הוא $a, b, d, e$, ולכן:\n $\delta(a,e)={\color{#00c65a}7.5}$
-    style a -> b, b -> d, d -> e bold color green
+  step : מ־$a$ ל־$e$ יש שני מסלולים. הראשון: $a, b, e$, ומשקלו:\n $5+3=8$
+    style a -> b, b -> e bold color orange text-color orange
+  step : השני: $a, b, d, e$, ומשקלו:\n $5+2.5+0=7.5$\nיש בו יותר קשתות, אבל משקלו קטן יותר.
+    style a -> b, b -> d, d -> e bold color orange text-color orange
+  step : הקל ביותר הוא $a, b, d, e$, ולכן:\n $\delta(a,e)=7.5$
+    style a -> b, b -> d, d -> e bold color green text-color green
 ```
