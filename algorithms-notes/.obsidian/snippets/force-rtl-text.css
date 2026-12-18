@@ -42,3 +42,14 @@
   direction: ltr !important;
   text-align: center !important;
 }
+
+/* --- Sketcode: הטקסט של כל שלב (step : ...) ---
+   Sketcode בונה אותו כ-<figcaption dir="auto">, והדפדפן קובע את הכיוון לפי
+   התו החזק הראשון. במשפט שפותח באנגלית ("Relax על ...") יוצא כיוון LTR,
+   והמשפט העברי מוצג הפוך (Relax בשמאל, הנקודה בימין).
+   direction עם !important עוקף את dir="auto" (נבדק ב-Chrome, שהוא גם המנוע של
+   Obsidian). הנוסחאות בתוך הטקסט הן SVG בשורה, ולכן הכיוון לא משפיע עליהן.
+   הכיתוב יישאר ממורכז, כמו בסגנון של Sketcode. */
+.sketcode-step-text {
+  direction: rtl !important;
+}

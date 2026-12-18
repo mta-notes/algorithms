@@ -1,7 +1,7 @@
 ```sketcode
 column
   gap 30
-  step : האתחול: $d[s]=0$, $a$ ו־$b$ אינסוף, ואין הורים.
+  step : יש לי בסך הכול שלושה קודקודים, $s$, $a$ ו־$b$.\n $d[s] = 0$, $d[a] = d[b] = \infty$, וכל ההורים NULL.
     graph
       s -> a : 3
       a -> b : 2
