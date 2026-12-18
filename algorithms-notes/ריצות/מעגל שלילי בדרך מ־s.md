@@ -5,6 +5,7 @@ graph
   c -> a : 2
   a -> b : 2
   b -> c : -10
+  label b -> c at -11, -11
   layout grid
     .  s  .
     d  .  c

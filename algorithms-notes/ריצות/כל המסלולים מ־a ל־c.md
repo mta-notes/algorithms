@@ -1,0 +1,25 @@
+```sketcode
+graph
+  a -> b : 5
+  b -> c : 2
+  b -> d : 2.5
+  b -> e : 3
+  d -> e : 0
+  e -> c : 1
+  c -> f : 3
+  f -> c : 1
+  layout grid
+    a  b  c
+    d  e  f
+  step : נעבור על כל המסלולים מ־$a$ ל־$c$. הראשון: $a, b, c$, ומשקלו $5+2=7$.
+    style a -> b, b -> c bold color orange
+  step : השני: $a, b, e, c$, ומשקלו $5+3+1=9$.
+    style a -> b, b -> e, e -> c bold color orange
+  step : השלישי: $a, b, d, e, c$, ומשקלו $5+2.5+0+1=8.5$.
+    style a -> b, b -> d, d -> e, e -> c bold color orange
+  step : אפשר גם להסתובב במעגל $c, f$, אבל כל סיבוב מוסיף $3+1=4$. למשל $a, b, c, f, c$ שוקל $7+4=11$, ובלי משקלים שליליים סיבוב כזה אף פעם לא יקל.
+    style a -> b, b -> c bold color orange
+    style c -> f, f -> c bold color red
+  step : הקל ביותר הוא $a, b, c$, ולכן $\delta(a,c)=7$.
+    style a -> b, b -> c bold color green
+```
