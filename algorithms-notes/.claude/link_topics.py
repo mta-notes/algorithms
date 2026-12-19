@@ -1,5 +1,6 @@
 # Converts textual references to other topics ("בנושא 4", "מנושא 9, בפרק 2.2", "בנושא 1, בחלק 2")
-# into Obsidian links. Dry run by default; pass --apply to rewrite the part files.
+# into Obsidian links. A reference to a whole topic keeps its text ("בנושא 4"); one to a chapter or a part
+# keeps only the number, because those are unique in the book: "מנושא 9, בפרק 2.2" becomes [[...|מפרק 2.2]]. Dry run by default; pass --apply to rewrite the part files.
 # Every topic is a folder "L - <name>" (L = a Hebrew letter, א=topic 1) and every part is a file "GG - <part name>.md" in it (GG = the part's
 # number in the whole book), so a link is [[<topic folder>/<part file>#<heading>|text]]; a reference to a
 # whole topic links to its first part. Chapter and part numbers are book-wide, so "בנושא 4, בפרק 12.2"
@@ -84,7 +85,7 @@ def convert(line, cur, where):
             if c1 not in chapters or (c2 and c2 not in chapters):
                 problems.append(f"{where} chapter not found {m.group(0)}")
                 return m.group(0)
-            head = m.group("pre") + "נושא " + n + ", " + m.group("cp") + ("פרקים " if c2 else "פרק ") + c1
+            head = ("מ" if m.group("pre") == "מ" else m.group("cp")) + ("פרקים " if c2 else "פרק ") + c1
             out = link(*chapters[c1], head)
             if c2:
                 out += " ו־" + link(*chapters[c2], c2)
@@ -93,7 +94,7 @@ def convert(line, cur, where):
         if p not in parts:
             problems.append(f"{where} part not found {m.group(0)}")
             return m.group(0)
-        return link(*parts[p], m.group(0))
+        return link(*parts[p], ("מ" if m.group("pre") == "מ" else m.group("pp")) + "חלק " + p)
     # only touch text outside existing [[...]] links, so the script is safe to run again
     pieces = re.split(r"(\[\[[^\]]*\]\])", line)
     new = "".join(x if x.startswith("[[") else REF.sub(sub, x) for x in pieces)

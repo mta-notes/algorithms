@@ -351,6 +351,107 @@ for i, line in enumerate(lines):
         elif n == own_number:
             report(f"textual reference to the note itself ({n}); write 'בנושא הזה' instead: {line[:70]}", i)
 
+# The words of a link must agree with where it goes. The book names its units like this: a topic is a folder
+# ("בנושא 4"), a part is a whole file and its number is the book-wide G ("בחלק 12", the link goes to the heading
+# "# חלק 12"), a chapter is a "## G.N" heading ("בפרק 12.3", the link goes to that heading). A text that says
+# "part" must not go to a chapter, and a text that says "chapter" must not go to a part. Chapter and part numbers
+# are unique in the whole book, so a reference to either says only its number ("בפרק 9.2", "בחלק 27"), never the
+# topic ("בנושא 3, בפרק 9.2"); only a reference to a whole topic says "בנושא N".
+def has_word(word, s):
+    """The word with the optional one-letter prefixes Hebrew puts in front of it (ב, מ, ה, ו, כ, ש, ל)."""
+    return re.search(r"(?<![א-ת])[בלמהוכש]{0,2}" + word + r"(?![א-ת])", s) is not None
+
+
+LINK_WITH_TEXT = re.compile(r"(?<!!)\[\[([^#\]|]*)(?:#([^\]|]+))?\|([^\]]*)\]\]")
+own_note = own_folder + "/" + os.path.basename(path)[:-3]
+own_part_m = re.match(r"^(\d+) - ", os.path.basename(path))
+own_part_no = int(own_part_m.group(1)) if own_part_m else None
+chapter_lines = [i for i, level, _ in headings if level == 2]  # the chapters of this file, in order
+chapter_titles = [re.sub(r"\s+", " ", t.replace(":", "")) for _, level, t in headings if level == 2]
+first_part_of_topic = {}  # topic folder -> the number of its first part
+for p in existing_parts:
+    folder, stem = p.split("/")
+    n = int(stem.split(" ")[0])
+    first_part_of_topic[folder] = min(n, first_part_of_topic.get(folder, n))
+
+for i, line in enumerate(lines):
+    if in_code[i]:
+        continue
+    for m in LINK_WITH_TEXT.finditer(line):
+        note, heading, alias = m.group(1) or own_note, m.group(2), m.group(3)
+        if note not in existing_parts or (heading and heading.startswith("^")):
+            continue  # already reported above
+        heading = re.sub(r"\s+", " ", heading.strip()) if heading else None
+        t_part = int(note.split("/")[1].split(" ")[0])
+        t_topic = topic_number(note.split("/")[0])
+        chap = re.match(r"^(\d+)\.(\d+) ", heading) if heading else None
+        part_head = re.match(r"^חלק (\d+) ", heading) if heading else None
+        says_part, says_chapter = has_word(r"חלק(?:ים)?", alias), has_word(r"פרק(?:ים)?", alias)
+        where = f"[[...{('#' + heading) if heading else ''}|{alias}]]"
+        for n in re.findall(r"נושא (\d+)", alias):
+            if int(n) != t_topic:
+                report(f"the text says topic {n} but the link goes to topic {t_topic}: {where}", i)
+        if re.search(r"נושא \d+", alias) and (chap or part_head):
+            report("a reference to a chapter or a part does not name its topic, because their numbers are unique "
+                   f"in the whole book: write just 'בפרק G.N' or 'בחלק G': {where}", i)
+        for g, c in re.findall(r"פרק(?:ים)? (\d+)\.(\d+)", alias):
+            if not chap:
+                report(f"the text names chapter {g}.{c} but the link does not go to a chapter heading: {where}", i)
+            elif (int(g), int(c)) != (int(chap.group(1)), int(chap.group(2))):
+                report(f"the text names chapter {g}.{c} but the link goes to chapter {chap.group(1)}.{chap.group(2)}: {where}", i)
+        if says_part and chap:
+            report(f"the text says 'part' but the link goes to chapter {chap.group(1)}.{chap.group(2)}: say 'בפרק "
+                   f"{chap.group(1)}.{chap.group(2)}', or link the part heading '#חלק G <name>': {where}", i)
+        if says_chapter and not chap:
+            report(f"the text says 'chapter' but the link does not go to a chapter heading: {where}", i)
+        if says_part and not chap:
+            if not part_head:
+                report(f"a link to a whole part must go to its heading '#חלק {t_part} <name>': {where}", i)
+            for n in re.findall(r"חלק (\d+)(?![\d.])", alias):
+                if int(n) != t_part:
+                    report(f"the text says part {n} but the link goes to part {t_part}: {where}", i)
+        if own_part_no is not None and not chap and re.search(r"חלק הקודם", alias) and t_part != own_part_no - 1:
+            report(f"'the previous part' must be part {own_part_no - 1}, but the link goes to part {t_part}: {where}", i)
+        if own_part_no is not None and not chap and re.search(r"חלק הבא", alias) and t_part != own_part_no + 1:
+            report(f"'the next part' must be part {own_part_no + 1}, but the link goes to part {t_part}: {where}", i)
+        if re.search(r"נושא \d+", alias) and not chap and not part_head:
+            if t_part != first_part_of_topic.get(note.split("/")[0]):
+                report(f"a link to a whole topic goes to the file of its first part, not part {t_part}: {where}", i)
+        # "the previous chapter" / "the next chapter" is the neighbour of the chapter the link sits in
+        for word, step in (("הקודם", -1), ("הבא", 1)):
+            if re.search(r"פרק " + word, alias):
+                here = max((k for k, j in enumerate(chapter_lines) if j <= i), default=None)
+                if note != own_note or not chap or here is None:
+                    report(f"'the {'previous' if step < 0 else 'next'} chapter' must be a chapter of this part "
+                           f"(for another part say 'בחלק {word}'): {where}", i)
+                elif not 0 <= here + step < len(chapter_titles) or chapter_titles[here + step] != heading:
+                    report(f"'the {'previous' if step < 0 else 'next'} chapter' is not the chapter next to this one: {where}", i)
+
+# Plain-text references: a chapter reference is a link, "סעיף" is not a name for a chapter, and the first chapter of a
+# part has no "previous chapter" (the part before it is "the previous part"), nor the last one a "next chapter"
+def bare_text(line):
+    return re.sub(r"==.*?==", "", re.sub(r"\[\[[^\]]*\]\]", "", line))
+
+
+for i, line in enumerate(lines):
+    if in_code[i] or line.startswith("#") or line.lstrip().startswith("<"):
+        continue
+    bare = bare_text(line)
+    if re.search(r"פרק(?:ים)? \d+\.\d+", bare):
+        report(f"a chapter reference must be a link, [[#G.N <heading>|בפרק G.N]]: {line[:70]}", i)
+    if re.search(r"סעיף \d+\.\d+", re.sub(r"==.*?==", "", line)):  # also inside the text of a link
+        report(f"a chapter is called 'פרק', not 'סעיף': {line[:70]}", i)
+if chapter_lines:
+    end_first = chapter_lines[1] if len(chapter_lines) > 1 else len(lines)
+    for i in range(chapter_lines[0], end_first):
+        if not in_code[i] and not lines[i].startswith("#") and re.search(r"פרק(?:ים)? (?:הקודם|הקודמים)", bare_text(lines[i])):
+            report("this is the first chapter of the part, so there is no previous chapter before it: "
+                   f"say 'בחלק הקודם': {lines[i][:70]}", i)
+    for i in range(chapter_lines[-1], len(lines)):
+        if not in_code[i] and not lines[i].startswith("#") and re.search(r"פרק(?:ים)? (?:הבא|הבאים)", bare_text(lines[i])):
+            report("this is the last chapter of the part, so there is no next chapter after it: "
+                   f"say 'בחלק הבא': {lines[i][:70]}", i)
+
 # $$ rules
 for i, line in enumerate(lines):
     if in_code[i]:
