@@ -18,7 +18,7 @@ column
       headers plain
       highlight (0,0) color orange
       highlight (1,0) color orange
-  step : Relax על $(s,b)$:\n $0+10=10<\infty$\nמשפר: $d[b]=10$, $p[b]=s$.
+  step : Relax על $(s,b)$:\nבודקים אם הקשת הישירה $(s,b)$ נותנת ל־$b$ מסלול קל יותר, ועד עכשיו אין לו בכלל מסלול.\n $0+10=10<\infty$\nמשפר: $d[b]=10$, $p[b]=s$.
     graph
       s -> a : 1
       s -> b : 10
@@ -36,7 +36,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : Relax על $(b,t)$:\n $10+1=11<\infty$\nמשפר: $d[t]=11$, $p[t]=b$.
+  step : Relax על $(b,t)$:\nבודקים אם $b$ נותן ל־$t$ מסלול קל יותר. $b$ כבר קיבל ערך, ול־$t$ עדיין אין שום מסלול.\n $10+1=11<\infty$\nמשפר: $d[t]=11$, $p[t]=b$.
     graph
       s -> a : 1
       s -> b : 10
@@ -54,7 +54,7 @@ column
       headers plain
       highlight (0,3) color orange
       highlight (1,3) color orange
-  step : Relax על $(s,a)$:\n $0+1=1<\infty$\nמשפר: $d[a]=1$, $p[a]=s$.
+  step : Relax על $(s,a)$:\nבודקים אם הקשת הישירה $(s,a)$ נותנת ל־$a$ מסלול קל יותר, ועד עכשיו אין לו בכלל מסלול.\n $0+1=1<\infty$\nמשפר: $d[a]=1$, $p[a]=s$.
     graph
       s -> a : 1
       s -> b : 10
@@ -72,7 +72,7 @@ column
       headers plain
       highlight (0,1) color orange
       highlight (1,1) color orange
-  step : Relax על $(a,b)$:\n $1+1=2<10$\nמשפר: $d[b]=2$, $p[b]=a$. $b$ השתפר, אז אולי גם $t$ יכול.
+  step : Relax על $(a,b)$:\nבודקים אם $a$, שזה עתה קיבל מסלול, נותן ל־$b$ מסלול קל יותר מהקשת הישירה $(s,b)$ שנתנה לו 10.\n $1+1=2<10$\nמשפר: $d[b]=2$, $p[b]=a$. $b$ השתפר, אז אולי גם $t$ יכול.
     graph
       s -> a : 1
       s -> b : 10
@@ -90,7 +90,7 @@ column
       headers plain
       highlight (0,2) color orange
       highlight (1,2) color orange
-  step : Relax על $(b,t)$:\n $2+1=3<11$\nמשפר: $d[t]=3$, $p[t]=b$. אותה קשת שיפרה פעם שנייה.
+  step : Relax על $(b,t)$:\nבודקים שוב את $(b,t)$, כי $d[b]$ ירד מ־10 ל־2, ואולי גם $t$ יכול להשתפר.\n $2+1=3<11$\nמשפר: $d[t]=3$, $p[t]=b$. אותה קשת שיפרה פעם שנייה.
     graph
       s -> a : 1
       s -> b : 10
