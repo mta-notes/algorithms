@@ -14,10 +14,7 @@ graph
   step : מ־$a$ ל־$c$: המסלול $a, b, e, c$ שוקל:\n $5-1+1=5$\nאבל לא חייבים לעצור.
     style a -> b, b -> e, e -> c bold color orange text-color orange
   step : מ־$c$ יוצא מעגל, $c, f, c$, ששוקל:\n $3-4=-1$\nסיבוב אחד, והמסלול ל־$c$ שוקל $4$.
-    style a -> b, b -> e, e -> c bold color orange text-color orange
     style c -> f, f -> c bold color red text-color red
   step : עוד סיבוב: $3$. עוד סיבוב: $2$. כל סיבוב מוריד עוד $1$, בלי סוף, ולכן אין מסלול קל ביותר מ־$a$ ל־$c$.
-    style a -> b, b -> e, e -> c bold color orange text-color orange
-    style c -> f, f -> c bold color red text-color red
     style c, f color red
 ```

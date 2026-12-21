@@ -39,345 +39,87 @@ column
       title : התור Q
   step : $s$ רואה את $a$, $b$ ו־$c$, שהם אינסוף. כולם הבנים שלו, והקשתות נכנסות גם לעץ וגם לגרף.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c color orange
+      style a, b, c color orange
       style s -> a, s -> b, s -> c bold color green
-      ring s color orange
-      note s at -36, 0 : $0$
       note a at 0, -35 : $1$
       note b at -27, -25 : $1$
       note c at 0, 36 : $1$
-      note e at 0, -35 : $\infty$
-      note f at 30, 26 : $\infty$
-      note g at 0, 36 : $\infty$
-      note h at 0, -35 : $\infty$
-      note i at 36, 0 : $\infty$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
     queue
-      [a, b, c]
-      title : התור Q
+      dequeue
+      enqueue a, b, c
   step : $a$ מגלה את $e$ ו־$f$. את $b$ הוא לא מוסיף: $d[b]=1$, ולא $d[a]+1=2$.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c, e, f color orange
-      style s -> a, s -> b, s -> c, a -> e, a -> f bold color green
+      remove ring s
+      style e, f color orange
+      style a -> e, a -> f bold color green
       style a -> b dashed color red
       ring a color orange
-      note s at -36, 0 : $0$
-      note a at 0, -35 : $1$
-      note b at -27, -25 : $1$
-      note c at 0, 36 : $1$
       note e at 0, -35 : $2$
       note f at 30, 26 : $2$
-      note g at 0, 36 : $\infty$
-      note h at 0, -35 : $\infty$
-      note i at 36, 0 : $\infty$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
     queue
-      [b, c, e, f]
-      title : התור Q
+      dequeue
+      enqueue e, f
   step : $b$ רואה ש־$f$ לא אינסוף, אבל $d[f]=d[b]+1$, ולכן הקשת נכנסת לגרף בלבד: ל־$f$ כבר יש הורה. את $g$ הוא מגלה.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c, e, f, g color orange
-      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g bold color green
+      remove style a -> b
+      remove ring a
+      style g color orange
+      style b -> g bold color green
       style b -> f bold color purple
       ring b color orange
-      note s at -36, 0 : $0$
-      note a at 0, -35 : $1$
-      note b at -27, -25 : $1$
-      note c at 0, 36 : $1$
-      note e at 0, -35 : $2$
-      note f at 30, 26 : $2$
       note g at 0, 36 : $2$
-      note h at 0, -35 : $\infty$
-      note i at 36, 0 : $\infty$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
     queue
-      [c, e, f, g]
-      title : התור Q
+      dequeue
+      enqueue g
   step : $c$ רואה את $g$ ברמה העוקבת שלו, אבל $b$ הקדים אותו. הקשת נכנסת לגרף בלבד.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c, e, f, g color orange
-      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g bold color green
-      style b -> f, c -> g bold color purple
+      remove ring b
+      style c -> g bold color purple
       ring c color orange
-      note s at -36, 0 : $0$
-      note a at 0, -35 : $1$
-      note b at -27, -25 : $1$
-      note c at 0, 36 : $1$
-      note e at 0, -35 : $2$
-      note f at 30, 26 : $2$
-      note g at 0, 36 : $2$
-      note h at 0, -35 : $\infty$
-      note i at 36, 0 : $\infty$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
     queue
-      [e, f, g]
-      title : התור Q
+      dequeue
   step : $e$ מגלה את $h$. את $f$ הוא לא מוסיף: $e$ ו־$f$ באותה רמה.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c, e, f, g, h color orange
-      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h bold color green
-      style b -> f, c -> g bold color purple
+      remove ring c
+      style h color orange
+      style e -> h bold color green
       style e -> f dashed color red
       ring e color orange
-      note s at -36, 0 : $0$
-      note a at 0, -35 : $1$
-      note b at -27, -25 : $1$
-      note c at 0, 36 : $1$
-      note e at 0, -35 : $2$
-      note f at 30, 26 : $2$
-      note g at 0, 36 : $2$
       note h at 0, -35 : $3$
-      note i at 36, 0 : $\infty$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
     queue
-      [f, g, h]
-      title : התור Q
+      dequeue
+      enqueue h
   step : $f$ מגלה את $i$. את $g$ הוא לא מוסיף: $f$ ו־$g$ באותה רמה.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c, e, f, g, h, i color orange
-      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
-      style b -> f, c -> g bold color purple
+      remove style e -> f
+      remove ring e
+      style i color orange
+      style f -> i bold color green
       style f -> g dashed color red
       ring f color orange
-      note s at -36, 0 : $0$
-      note a at 0, -35 : $1$
-      note b at -27, -25 : $1$
-      note c at 0, 36 : $1$
-      note e at 0, -35 : $2$
-      note f at 30, 26 : $2$
-      note g at 0, 36 : $2$
-      note h at 0, -35 : $3$
       note i at 36, 0 : $3$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
     queue
-      [g, h, i]
-      title : התור Q
+      dequeue
+      enqueue i
   step : $g$ רואה את $i$, שהוא לא אינסוף, אבל $d[i]=d[g]+1$. הקשת נכנסת לגרף בלבד.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c, e, f, g, h, i color orange
-      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
-      style b -> f, c -> g, g -> i bold color purple
+      remove style f -> g
+      remove ring f
+      style g -> i bold color purple
       ring g color orange
-      note s at -36, 0 : $0$
-      note a at 0, -35 : $1$
-      note b at -27, -25 : $1$
-      note c at 0, 36 : $1$
-      note e at 0, -35 : $2$
-      note f at 30, 26 : $2$
-      note g at 0, 36 : $2$
-      note h at 0, -35 : $3$
-      note i at 36, 0 : $3$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
     queue
-      [h, i]
-      title : התור Q
+      dequeue
   step : $h$ רואה את $f$ ואת $i$. אף אחד מהם לא ברמה העוקבת שלו, ולכן שום קשת לא נוספת.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c, e, f, g, h, i color orange
-      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
-      style b -> f, c -> g, g -> i bold color purple
+      remove ring g
       style h -> f, h -> i dashed color red
       ring h color orange
-      note s at -36, 0 : $0$
-      note a at 0, -35 : $1$
-      note b at -27, -25 : $1$
-      note c at 0, 36 : $1$
-      note e at 0, -35 : $2$
-      note f at 30, 26 : $2$
-      note g at 0, 36 : $2$
-      note h at 0, -35 : $3$
-      note i at 36, 0 : $3$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
     queue
-      [i]
-      title : התור Q
+      dequeue
   step : ל־$i$ אין שכנים, והתור התרוקן. כל הקשתות הצבועות, הירוקות והסגולות, הן גרף המק״בים. הירוקות לבדן הן העץ.
     graph
-      s -> a
-      s -> b
-      s -> c
-      a -> b
-      a -> e
-      a -> f
-      b -> f
-      b -> g
-      c -> g
-      e -> f
-      e -> h
-      f -> g
-      f -> i
-      g -> i
-      h -> f
-      h -> i
-      style s, a, b, c, e, f, g, h, i color orange
-      style s -> a, s -> b, s -> c, a -> e, a -> f, b -> g, e -> h, f -> i bold color green
-      style b -> f, c -> g, g -> i bold color purple
-      note s at -36, 0 : $0$
-      note a at 0, -35 : $1$
-      note b at -27, -25 : $1$
-      note c at 0, 36 : $1$
-      note e at 0, -35 : $2$
-      note f at 30, 26 : $2$
-      note g at 0, 36 : $2$
-      note h at 0, -35 : $3$
-      note i at 36, 0 : $3$
-      layout grid
-        .  a  e  h
-        s  b  f  i
-        .  c  g  .
+      remove style h -> f, h -> i
+      remove ring h
     queue
-      []
-      title : התור Q
+      dequeue
 ```

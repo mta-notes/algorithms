@@ -20,92 +20,50 @@ column
       highlight (1,0) color orange
   step : Relax על $(s,a)$:\n $0+3=3<\infty$\nמשפר: $d[a]=3$, $p[a]=s$.
     graph
-      s -> a : 3
-      a -> b : 2
-      b -> v : 8
-      s -> b : 4
       style s -> a bold color green text-color green
-      layout grid
-        .  a  .  .
-        s  .  b  v
     matrix
-      $0$ $3$ $\infty$ $\infty$
-      - s - -
-      cols [s, a, b, v]
-      rows [d, p]
-      headers plain
+      (d,a) = $3$
+      (p,a) = s
+      remove highlight (0,0)
+      remove highlight (1,0)
       highlight (0,1) color orange
       highlight (1,1) color orange
   step : Relax על $(a,b)$:\n $3+2=5<\infty$\nמשפר: $d[b]=5$, $p[b]=a$.
     graph
-      s -> a : 3
-      a -> b : 2
-      b -> v : 8
-      s -> b : 4
-      style s -> a, a -> b bold color green text-color green
-      layout grid
-        .  a  .  .
-        s  .  b  v
+      style a -> b bold color green text-color green
     matrix
-      $0$ $3$ $5$ $\infty$
-      - s a -
-      cols [s, a, b, v]
-      rows [d, p]
-      headers plain
+      (d,b) = $5$
+      (p,b) = a
+      remove highlight (0,1)
+      remove highlight (1,1)
       highlight (0,2) color orange
       highlight (1,2) color orange
   step : Relax על $(b,v)$:\n $5+8=13<\infty$\nמשפר: $d[v]=13$, $p[v]=b$. המסלול לפי ההורים, $s, a, b, v$, שוקל בדיוק $13$.
     graph
-      s -> a : 3
-      a -> b : 2
-      b -> v : 8
-      s -> b : 4
-      style s -> a, a -> b, b -> v bold color green text-color green
-      layout grid
-        .  a  .  .
-        s  .  b  v
+      style b -> v bold color green text-color green
     matrix
-      $0$ $3$ $5$ $13$
-      - s a b
-      cols [s, a, b, v]
-      rows [d, p]
-      headers plain
+      (d,v) = $13$
+      (p,v) = b
+      remove highlight (0,2)
+      remove highlight (1,2)
       highlight (0,3) color orange
       highlight (1,3) color orange
   step : Relax על $(s,b)$:\n $0+4=4<5$\nמשפר: $d[b]=4$, $p[b]=s$. עכשיו המסלול לפי ההורים הוא $s, b, v$, והוא שוקל $12$, אבל $d[v]$ עדיין $13$.
     graph
-      s -> a : 3
-      a -> b : 2
-      b -> v : 8
-      s -> b : 4
+      remove style s -> a, a -> b, b -> v
       style s -> a, s -> b, b -> v bold color green text-color green
-      layout grid
-        .  a  .  .
-        s  .  b  v
     matrix
-      $0$ $3$ $4$ $13$
-      - s s b
-      cols [s, a, b, v]
-      rows [d, p]
-      headers plain
+      (d,b) = $4$
+      (p,b) = s
+      remove highlight (0,3)
+      remove highlight (1,3)
       highlight (0,2) color orange
       highlight (1,2) color orange
   step : Relax על $(b,v)$:\n $4+8=12<13$\nמשפר: $d[v]=12$, $p[v]=b$. $d[v]$ שוב שווה למשקל של המסלול.
-    graph
-      s -> a : 3
-      a -> b : 2
-      b -> v : 8
-      s -> b : 4
-      style s -> a, s -> b, b -> v bold color green text-color green
-      layout grid
-        .  a  .  .
-        s  .  b  v
     matrix
-      $0$ $3$ $4$ $12$
-      - s s b
-      cols [s, a, b, v]
-      rows [d, p]
-      headers plain
+      (d,v) = $12$
+      remove highlight (0,2)
+      remove highlight (1,2)
       highlight (0,3) color orange
       highlight (1,3) color orange
 ```

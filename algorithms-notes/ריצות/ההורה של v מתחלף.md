@@ -11,13 +11,9 @@ graph
     note u2 left : $d[u_2]=8$
     note v right : $d[v]=22$
   step : Relax על $(u_1,v)$:\n $10+5=15<22$\nלכן $d[v]=15$, $p[v]=u_1$.
-    note u1 left : $d[u_1]=10$
-    note u2 left : $d[u_2]=8$
     note v right : $d[v]=15$
-    style u1 -> v bold color green text-color green
+    style u1 -> v bold color green text-color green once
   step : Relax על $(u_2,v)$:\n $8+6=14<15$\nלכן $d[v]=14$, $p[v]=u_2$.
-    note u1 left : $d[u_1]=10$
-    note u2 left : $d[u_2]=8$
     note v right : $d[v]=14$
     style u2 -> v bold color green text-color green
 ```

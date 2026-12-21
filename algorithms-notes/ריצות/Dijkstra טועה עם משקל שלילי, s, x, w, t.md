@@ -24,26 +24,15 @@ column
       [s:0, x:∞, w:∞, t:∞]
       title : תור הקדימויות Q
   step : $s$ יוצא מהתור, עם $d[s]=0$.
-    graph
-      s -> x : 2
-      s -> w : 1
-      x -> w : -2
-      w -> t : 2
-      ring s color orange
-      layout grid
-        s  .  x  .  .
-        .  .  .  .  .
-        .  .  w  .  t
     matrix
-      $0$ $\infty$ $\infty$ $\infty$
-      - - - -
-      cols [s, x, w, t]
-      rows [d, p]
-      headers plain
+      remove highlight (0,0)
+      remove highlight (1,0)
     queue
-      [x:∞, w:∞, t:∞]
-      title : תור הקדימויות Q
+      dequeue
   step : Relax על $(s,x)$:\n $0+2=2<\infty$\nמשפר: $d[x]=2$, $p[x]=s$.
+    remove graph
+    remove matrix
+    remove queue
     graph
       s -> x : 2
       s -> w : 1
@@ -67,6 +56,9 @@ column
       [x:2, w:∞, t:∞]
       title : תור הקדימויות Q
   step : Relax על $(s,w)$:\n $0+1=1<\infty$\nמשפר: $d[w]=1$, $p[w]=s$.
+    remove graph
+    remove matrix
+    remove queue
     graph
       s -> x : 2
       s -> w : 1
@@ -91,27 +83,18 @@ column
       title : תור הקדימויות Q
   step : $w$ יוצא מהתור, עם $d[w]=1$. אבל:\n $\delta(s,w)=2-2=0$\nוהוא עוד לא מסודר.
     graph
-      s -> x : 2
-      s -> w : 1
-      x -> w : -2
-      w -> t : 2
-      style s -> x, s -> w bold color green text-color green
+      remove ring s
       style s color neutral-500
       ring w color orange
-      layout grid
-        s  .  x  .  .
-        .  .  .  .  .
-        .  .  w  .  t
     matrix
-      $0$ $2$ $1$ $\infty$
-      - s s -
-      cols [s, x, w, t]
-      rows [d, p]
-      headers plain
+      remove highlight (0,2)
+      remove highlight (1,2)
     queue
-      [x:2, t:∞]
-      title : תור הקדימויות Q
+      dequeue
   step : Relax על $(w,t)$:\n $1+2=3<\infty$\nמשפר: $d[t]=3$, $p[t]=w$.
+    remove graph
+    remove matrix
+    remove queue
     graph
       s -> x : 2
       s -> w : 1
@@ -137,91 +120,36 @@ column
       title : תור הקדימויות Q
   step : $x$ יוצא מהתור, עם $d[x]=2$.
     graph
-      s -> x : 2
-      s -> w : 1
-      x -> w : -2
-      w -> t : 2
-      style s -> x, s -> w, w -> t bold color green text-color green
-      style s, w color neutral-500
+      remove ring w
+      style w color neutral-500
       ring x color orange
-      layout grid
-        s  .  x  .  .
-        .  .  .  .  .
-        .  .  w  .  t
     matrix
-      $0$ $2$ $1$ $3$
-      - s s w
-      cols [s, x, w, t]
-      rows [d, p]
-      headers plain
+      remove highlight (0,3)
+      remove highlight (1,3)
     queue
-      [t:3]
-      title : תור הקדימויות Q
+      dequeue
   step : Relax על $(x,w)$:\n $2-2=0<1$\nמשפר: $d[w]=0$, $p[w]=x$. אבל $w$ כבר יצא, ולא יעשה שוב Relax על $(w,t)$.
     graph
-      s -> x : 2
-      s -> w : 1
-      x -> w : -2
-      w -> t : 2
+      remove style s -> x, s -> w, w -> t
       style s -> x, x -> w, w -> t bold color green text-color green
-      style s, w color neutral-500
-      ring x color orange
-      layout grid
-        s  .  x  .  .
-        .  .  .  .  .
-        .  .  w  .  t
     matrix
-      $0$ $2$ $0$ $3$
-      - s x w
-      cols [s, x, w, t]
-      rows [d, p]
-      headers plain
+      (d,w) = $0$
+      (p,w) = x
       highlight (0,2) color orange
       highlight (1,2) color orange
-    queue
-      [t:3]
-      title : תור הקדימויות Q
   step : $t$ יוצא מהתור, עם $d[t]=3$.
     graph
-      s -> x : 2
-      s -> w : 1
-      x -> w : -2
-      w -> t : 2
-      style s -> x, x -> w, w -> t bold color green text-color green
-      style s, w, x color neutral-500
+      remove ring x
+      style x color neutral-500
       ring t color orange
-      layout grid
-        s  .  x  .  .
-        .  .  .  .  .
-        .  .  w  .  t
     matrix
-      $0$ $2$ $0$ $3$
-      - s x w
-      cols [s, x, w, t]
-      rows [d, p]
-      headers plain
+      remove highlight (0,2)
+      remove highlight (1,2)
     queue
-      []
-      title : תור הקדימויות Q
+      dequeue
   step : $d[t]=3$, אבל המסלול $s, x, w, t$ שוקל:\n $2-2+2=2$
     graph
-      s -> x : 2
-      s -> w : 1
-      x -> w : -2
-      w -> t : 2
-      style s -> x, x -> w, w -> t bold color green text-color green
+      remove style s, w, x
+      remove ring t
       style t color red
-      layout grid
-        s  .  x  .  .
-        .  .  .  .  .
-        .  .  w  .  t
-    matrix
-      $0$ $2$ $0$ $3$
-      - s x w
-      cols [s, x, w, t]
-      rows [d, p]
-      headers plain
-    queue
-      []
-      title : תור הקדימויות Q
 ```

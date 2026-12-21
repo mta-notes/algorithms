@@ -11,12 +11,9 @@ graph
     note v below : $d[v]=12$
     style s -> v bold color blue text-color blue
   step : שואלים אם מתקיים:\n $12 > 5+3$\nכן. הקשת $(u,v)$ משפרת.
-    note u above : $d[u]=5$
-    note v below : $d[v]=12$
-    style s -> v bold color blue text-color blue
-    style u -> v bold color orange text-color orange
+    style u -> v bold color orange text-color orange once
   step : מאמצים את המסלול דרך $u$: $d[v]=8$, $p[v]=u$.
-    note u above : $d[u]=5$
+    remove style s -> v
     note v below : $d[v]=8$
     style s -> u, u -> v bold color green text-color green
     style v color green

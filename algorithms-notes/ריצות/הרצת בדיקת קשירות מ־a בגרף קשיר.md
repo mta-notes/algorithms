@@ -8,35 +8,30 @@ graph
     a  b  e
     c  d  .
   step : הריצה מתחילה ב־$a$, והוא מאפיר.
-    style b, c, d, e opaque color white
+    style b, c, d, e opaque color white once
     style a opaque color neutral-500
   step : $a$ מגלה את $b$: קשת עץ $a \to b$.
     remove a -- b
     a -> b
-    style c, d, e opaque color white
-    style a, b opaque color neutral-500
+    style c, d, e opaque color white once
+    style b opaque color neutral-500
     style a -> b bold color green
   step : השכן הראשון של $b$ הוא $a$, ו־$a$ כבר אפור, ולכן $b$ מגלה את $d$.
     remove b -- d
     b -> d
-    style c, e opaque color white
-    style a, b, d opaque color neutral-500
-    style a -> b, b -> d bold color green
+    style c, e opaque color white once
+    style d opaque color neutral-500
+    style b -> d bold color green
   step : $d$ רואה את $b$, שהוא כבר אפור, ולכן מגלה את $c$.
     remove c -- d
     d -> c
     style e opaque color white
-    style a, b, c, d opaque color neutral-500
-    style a -> b, b -> d, d -> c bold color green
+    style a, b, c, d opaque color neutral-500 once
+    style d -> c bold color green
   step : שני השכנים של $c$, שהם $a$ ו־$d$, כבר אפורים, ולכן $c$ משחיר.
-    style e opaque color white
-    style a, b, d opaque color neutral-500
     style c opaque color black
-    style a -> b, b -> d, d -> c bold color green
   step : הרקורסיה חוזרת ל־$d$, שמגלה את $e$.
-    style e opaque color white
-    style a, b, d opaque color neutral-500
-    style c opaque color black
+    remove style a -> b, b -> d, d -> c
     style d -> c bold color green/40
     style a -> b, b -> d bold color green
     then
@@ -45,15 +40,12 @@ graph
     style e opaque color neutral-500
     style d -> e bold color green
   step : השכן היחיד של $e$, שהוא $d$, אפור, ולכן $e$ משחיר מיד.
-    style a, b, d opaque color neutral-500
-    style c, e opaque color black
-    style d -> c bold color green/40
-    style a -> b, b -> d, d -> e bold color green
+    remove style e
+    style e opaque color black
+    style a -> b, b -> d, d -> e bold color green once
   step : הרקורסיה חוזרת מ־$e$ עד $a$. בכל קודקוד בדרך כבר אין שכנים לבדוק ($c$, השכן האחרון של $a$, כבר שחור), ולכן הוא משחיר, והקשת שהובילה אליו מחווירה. העץ מכיל את כל חמשת הקודקודים.
-    style a, b, d opaque color neutral-500
-    style c, e opaque color black
-    style d -> c, d -> e bold color green/40
-    style a -> b, b -> d bold color green
+    remove style d -> e
+    style d -> e bold color green/40
     then
     style d opaque color black
     style b -> d bold color green/40
