@@ -46,7 +46,7 @@ url: shortest-paths/41-a-star
 
 ---
 
-```sketcode
+```sketchbit
 graph
   u -> p : $\sqrt{5}$
   u -> w : $\sqrt{2}$
@@ -181,7 +181,7 @@ $$
 
 ---
 
-```sketcode
+```sketchbit
 graph
   s -> a : $\sqrt{2}$
   s -> c : $\sqrt{2}$

@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : $s$ מקבל 0, ונכנס לתור. בינתיים כל השאר אינסוף.

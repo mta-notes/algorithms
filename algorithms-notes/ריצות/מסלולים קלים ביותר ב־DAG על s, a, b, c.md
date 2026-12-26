@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : המיון הטופולוגי: $s, b, a, c$. אחריו האתחול.

@@ -85,7 +85,7 @@ url: shortest-paths/39-dijkstra
 
 > **הערה של ניב:** זה היה רק בהקלטה, אבל לא במצגת (הדוגמה הזו).
 
-```sketcode
+```sketchbit
 graph
   s -> a : 10
   s -> c : 5
@@ -121,7 +121,7 @@ graph
 
 > **הערה של ניב:** זה חומר שמופיע רק בשקופיות.
 
-```sketcode
+```sketchbit
 graph
   s -> x : 4
   x -> s : 2
@@ -311,7 +311,7 @@ $$
 
 > **הערה של ניב:** זה היה רק בהקלטה, אבל לא במצגת (הדוגמה הזו).
 
-```sketcode
+```sketchbit
 graph
   s -> a : 2
   s -> b : 1
@@ -342,7 +342,7 @@ graph
 
 > **הערה של ניב:** זה חומר שמופיע רק בשקופיות.
 
-```sketcode
+```sketchbit
 graph
   s -> x : 2
   s -> w : 1

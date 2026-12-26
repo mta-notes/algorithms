@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 graph
   s ..> u
   u -> v : 3

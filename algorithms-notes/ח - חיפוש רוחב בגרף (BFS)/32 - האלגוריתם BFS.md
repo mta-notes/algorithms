@@ -56,7 +56,7 @@ url: bfs/32-the-bfs-algorithm
 [!שאלה]
 הריצו את BFS מ־$s$:
 
-```sketcode
+```sketchbit
 graph
   a -> s
   s -> b, c
@@ -82,7 +82,7 @@ graph
 [!שאלה]
 הריצו את BFS מ־$s$ על הגרף הלא מכוון הבא:
 
-```sketcode
+```sketchbit
 graph
   s -- b
   b -- a, c, d
@@ -200,7 +200,7 @@ graph
 
 הציור הבא מתאים לחלק 1 של שלב המעבר בהוכחה: מסלול קצר ביותר מ־$s$ ל־$v$, ו־$u$ הקודקוד שלפני $v$ במסלול.
 
-```sketcode
+```sketchbit
 graph
   s ..> u
   u -> v : $1$

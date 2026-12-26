@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 row
   step : הריצה הראשונה, על $G$. כל הקודקודים עוד לבנים.
     graph

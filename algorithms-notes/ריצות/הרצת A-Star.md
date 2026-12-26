@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : האתחול: $d[s]=0$, וגם:\n $q[s]=0+h(s)=\sqrt{5}$\nכל השאר אינסוף.

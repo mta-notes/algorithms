@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : האתחול. ב־BFS מ־$s$: רמה 0 היא $s$, רמה 1 היא $a$ ו־$b$, רמה 2 היא $v$.

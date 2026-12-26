@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : האתחול, $\delta_0$: 0 על האלכסון, המשקל של כל קשת, ואינסוף בשאר.

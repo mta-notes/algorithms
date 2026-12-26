@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 BOOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# The folder of the diagram notes (one run of an algorithm, as a Sketcode block with steps, in each note). It is
+# The folder of the diagram notes (one run of an algorithm, as a SketchBit block with steps, in each note). It is
 # not a topic: its name has no "L - " prefix. It must not open with "ת " either: Git skips those folders.
 DIAGRAMS = "ריצות"
 
@@ -60,7 +60,7 @@ def natural(s):
 
 
 def diagram_problems():
-    """The diagram notes: each holds only Sketcode blocks, and each is embedded in a part of the book."""
+    """The diagram notes: each holds only SketchBit blocks, and each is embedded in a part of the book."""
     problems = []
     folder = os.path.join(BOOK, DIAGRAMS)
     if not os.path.isdir(folder):
@@ -81,7 +81,7 @@ def diagram_problems():
             if line.strip().startswith("```"):
                 fence = not fence
             elif not fence and line.strip():
-                problems.append(f"{rel}: a diagram note holds only ```sketcode blocks, but it has: {line[:50]}")
+                problems.append(f"{rel}: a diagram note holds only ```sketchbit blocks, but it has: {line[:50]}")
                 break
         if fence:
             problems.append(f"{rel}: unclosed code fence")
@@ -318,7 +318,7 @@ for i, line in enumerate(lines):
             if heading not in target_cache[note]:
                 report(f"broken link to a heading in another note: {note}#{heading}", i)
 
-# Embedded diagram notes: a run of an algorithm is a Sketcode block with steps, kept in a note of its own in the
+# Embedded diagram notes: a run of an algorithm is a SketchBit block with steps, kept in a note of its own in the
 # diagrams folder and embedded in the part with ![[<diagrams folder>/<note>]], alone on its line. The site importer
 # puts the note's blocks in place of the line, as Obsidian does.
 for i, line in enumerate(lines):
@@ -650,10 +650,10 @@ for i, line in enumerate(lines):
     if re.search(r"[\u0590-\u05FF]-[\u0590-\u05FFX0-9]", no_math) or re.search(r"(^|\s)[בלמהוכש]-", no_math):
         report(f"regular hyphen instead of maqaf: {line[:70]}", i)
 
-# Diagrams are Sketcode, never Mermaid
+# Diagrams are SketchBit, never Mermaid
 for i, line in enumerate(lines):
     if line.strip().lstrip("> ").startswith("```mermaid"):
-        report("mermaid block: draw it with Sketcode instead", i)
+        report("mermaid block: draw it with SketchBit instead", i)
 
 # No references to the slides/reader in reader-facing text (allowed only inside ==...== check markers,
 # and in a note of Niv's, which says whether something was only in the slides or only in the recording)

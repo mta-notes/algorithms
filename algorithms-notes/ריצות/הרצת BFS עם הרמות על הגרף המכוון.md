@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : $L[0]$ מקבל רק את $s$, ו־$d[s]=0$. כל השאר אינסוף.

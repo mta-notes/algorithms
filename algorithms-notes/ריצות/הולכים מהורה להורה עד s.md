@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 graph
   v0[$v_0$] -> v1[$v_1$] : $p$
   v1 -> v2[$v_2$] : $p$

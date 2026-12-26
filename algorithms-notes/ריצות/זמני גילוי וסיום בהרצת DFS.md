@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 row
   align start
   step : $a$ הוא הראשון שהתגלה, בזמן 1.

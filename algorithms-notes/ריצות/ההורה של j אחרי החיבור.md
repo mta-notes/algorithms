@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 graph
   i -> 11
   11 -> 8

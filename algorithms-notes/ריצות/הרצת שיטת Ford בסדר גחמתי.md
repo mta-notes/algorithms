@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : יש לי בסך הכול שלושה קודקודים, $s$, $a$ ו־$b$.\n $d[s] = 0$, $d[a] = d[b] = \infty$, וכל ההורים NULL.

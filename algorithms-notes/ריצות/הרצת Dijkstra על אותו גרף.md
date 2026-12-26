@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : אותו גרף, עם Dijkstra: התור מסודר לפי $d$ בלבד.

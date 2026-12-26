@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 graph
   u1[$u_1$] -> v : 5
   u2[$u_2$] -> v : 6

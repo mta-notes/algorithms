@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 graph
   v -- a, b, c, e
   a -- b

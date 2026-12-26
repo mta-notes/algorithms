@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : האתחול: $d[0]=0$, וכל השאר אינסוף.

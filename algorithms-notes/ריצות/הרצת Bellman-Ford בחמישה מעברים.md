@@ -1,4 +1,4 @@
-```sketcode
+```sketchbit
 column
   gap 30
   step : האתחול. סדר הקשתות בכל מעבר: $(b,e)$, $(a,b)$, $(d,a)$, $(c,d)$, $(s,c)$, $(s,a)$, $(d,e)$, $(b,d)$.
